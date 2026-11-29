@@ -1,0 +1,2085 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { 
+  BookOpen, Brain, PlusCircle, BarChart3, CheckCircle, XCircle, 
+  Sparkles, ChevronRight, Clock, ShieldAlert, BookMarked, Search, 
+  FilePlus, RefreshCw, Trash2, Download, Upload, AlertCircle, Award, Zap, Play, RotateCcw, Moon, Sun, Key, Flame, EyeOff
+} from 'lucide-react';
+
+// --- SUBJECT DEFINITIONS WITH MECEE PG WEIGHTAGE ---
+const SUBJECT_CATEGORIES = {
+  BASIC_SCIENCES: "Basic Medical Sciences",
+  CLINICAL: "Clinical Subjects",
+  CPD: "CPD & Health Management"
+};
+
+const SUBJECTS = [
+  // Basic Sciences (75 Marks)
+  { id: 'anatomy', name: 'Anatomy', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 12, icon: '🦴' },
+  { id: 'physiology', name: 'Physiology', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 12, icon: '⚡' },
+  { id: 'pathology', name: 'Pathology', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 10, icon: '🔬' },
+  { id: 'pharmacology', name: 'Pharmacology', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 10, icon: '💊' },
+  { id: 'biochemistry', name: 'Biochemistry', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 8, icon: '🧪' },
+  { id: 'microbiology', name: 'Microbiology', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 8, icon: '🧫' },
+  { id: 'community_med', name: 'Community Medicine & Research', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 10, icon: '📊' },
+  { id: 'forensic', name: 'Forensic Medicine', category: SUBJECT_CATEGORIES.BASIC_SCIENCES, weight: 5, icon: '⚖️' },
+  
+  // Clinical Subjects (115 Marks)
+  { id: 'medicine', name: 'Internal Medicine & Allied', category: SUBJECT_CATEGORIES.CLINICAL, weight: 18, icon: '🩺' },
+  { id: 'surgery', name: 'General Surgery & Allied', category: SUBJECT_CATEGORIES.CLINICAL, weight: 18, icon: '🔪' },
+  { id: 'obgyn', name: 'Obstetrics & Gynecology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 12, icon: '🤱' },
+  { id: 'pediatrics', name: 'Pediatrics', category: SUBJECT_CATEGORIES.CLINICAL, weight: 12, icon: '👶' },
+  { id: 'orthopedics', name: 'Orthopedics', category: SUBJECT_CATEGORIES.CLINICAL, weight: 10, icon: '🦾' },
+  { id: 'ent', name: 'ENT', category: SUBJECT_CATEGORIES.CLINICAL, weight: 10, icon: '👂' },
+  { id: 'ophthalmology', name: 'Ophthalmology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '👁️' },
+  { id: 'anesthesia', name: 'Anesthesiology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '💉' },
+  { id: 'psychiatry', name: 'Psychiatry', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🧠' },
+  { id: 'radiology', name: 'Radiology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🩻' },
+  { id: 'dermatology', name: 'Dermatology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🧴' },
+
+  // CPD & Health Management (10 Marks)
+  { id: 'cpd', name: 'Medical Ethics, Patient Safety & BCLS', category: SUBJECT_CATEGORIES.CPD, weight: 10, icon: '🏥' }
+];
+
+// --- INITIAL HIGH-YIELD QUESTION BANK ---
+const INITIAL_QUESTIONS = [
+  {
+    id: 'q-1',
+    subject: 'Internal Medicine & Allied',
+    stem: 'A 58-year-old male with a history of chronic alcoholism presents with confusion, ataxia, and ophthalmoplegia. Which of the following must be administered BEFORE giving intravenous dextrose to prevent irreversible neurological damage?',
+    options: ['Pyridoxine (Vitamin B6)', 'Thiamine (Vitamin B1)', 'Cyanocobalamin (Vitamin B12)', 'Folic Acid'],
+    correctIndex: 1,
+    explanation: 'Wernicke encephalopathy presents with the classic triad of confusion, ataxia, and ophthalmoplegia due to Thiamine (Vitamin B1) deficiency. Administering glucose before thiamine rapidly depletes remaining thiamine stores needed for pyruvate dehydrogenase, precipitating acute fatal Wernicke-Korsakoff syndrome.',
+    distractors: {
+      0: 'Pyridoxine (B6) deficiency causes peripheral neuropathy and sideroblastic anemia, typically associated with Isoniazid therapy.',
+      2: 'Vitamin B12 deficiency leads to subacute combined degeneration of the spinal cord and megaloblastic anemia over months/years.',
+      3: 'Folic acid deficiency causes megaloblastic anemia without neurological symptoms.'
+    }
+  },
+  {
+    id: 'q-2',
+    subject: 'Pediatrics',
+    stem: 'A 3-year-old boy is brought to the emergency department in Kathmandu with high-grade fever, muffled "hot-potato" voice, drooling, and sitting in a tripod position. Auscultation reveals inspiratory stridor. What is the most appropriate immediate next step in management?',
+    options: ['Throat examination using a tongue depressor', 'Immediate lateral neck X-ray in the radiology suite', 'Securing the airway in the operating room', 'Nebulized racemic epinephrine and oral dexamethasone'],
+    correctIndex: 2,
+    explanation: 'The clinical presentation is classic for Acute Epiglottitis (commonly caused by H. influenzae type b in unvaccinated children). Securing the airway in a controlled setting (OR) with anesthesia and ENT backup is the absolute priority.',
+    distractors: {
+      0: 'Visualizing the pharynx with a tongue depressor can trigger fatal laryngospasm and complete airway obstruction.',
+      1: 'Never send an unstable child with suspected epiglottitis away from direct resuscitation supervision for imaging.',
+      3: 'Nebulized epinephrine and dexamethasone are first-line for Viral Croup (Laryngotracheobronchitis), not bacterial epiglottitis.'
+    }
+  },
+  {
+    id: 'q-3',
+    subject: 'Obstetrics & Gynecology',
+    stem: 'A 28-year-old primigravida at 36 weeks of gestation presents with BP 160/110 mmHg, severe headache, and epigastric pain. While receiving intravenous Magnesium Sulfate, her deep tendon reflexes disappear and respiratory rate drops to 8 breaths/min. What is the specific antidote?',
+    options: ['Naloxone', 'Calcium Gluconate', 'Flumazenil', 'Protamine Sulfate'],
+    correctIndex: 1,
+    explanation: 'Loss of patellar reflexes (occurring at Mg levels 8–10 mEq/L) followed by respiratory depression (12–15 mEq/L) are hallmark signs of Magnesium Sulfate toxicity. The immediate antidote is 10 mL of 10% Calcium Gluconate given slowly IV.',
+    distractors: {
+      0: 'Naloxone is a competitive opioid receptor antagonist used for opioid overdose.',
+      2: 'Flumazenil is a GABA-A receptor antagonist used for benzodiazepine toxicity.',
+      3: 'Protamine sulfate reverses unfractionated heparin anticoagulation.'
+    }
+  },
+  {
+    id: 'q-4',
+    subject: 'General Surgery & Allied',
+    stem: 'A 45-year-old female presents with right upper quadrant pain, fever with chills, and jaundice. On examination, she is hypotensive (BP 80/50 mmHg) and lethargic. What is this pentad of clinical findings known as?',
+    options: ['Charcot triad', 'Reynolds pentad', 'Murphy sign', 'Courvoisier law'],
+    correctIndex: 1,
+    explanation: 'Acute suppurative (ascending) cholangitis classically presents with Charcot triad (fever, RUQ pain, jaundice). When septic shock (hypotension) and altered mental status are added, it is termed Reynolds pentad, requiring urgent biliary decompression.',
+    distractors: {
+      0: 'Charcot triad includes only fever, RUQ pain, and jaundice without shock or CNS depression.',
+      2: 'Murphy sign is inspiratory arrest during deep palpation of the RUQ, indicative of acute cholecystitis.',
+      3: 'Courvoisier law states that a palpable, non-tender gallbladder in a jaundiced patient is unlikely to be due to gallstones (suggests periampullary malignancy).'
+    }
+  },
+  {
+    id: 'q-5',
+    subject: 'Pathology',
+    stem: 'A biopsy of an enlarged, painless cervical lymph node from a 24-year-old male reveals large binucleated cells with prominent eosinophilic nucleoli surrounded by a clear halo ("owl-eye" appearance). These cells typically stain positive for which immunohistochemical markers?',
+    options: ['CD15 and CD30', 'CD20 and BCL-2', 'CD3 and CD5', 'S-100 and HMB-45'],
+    correctIndex: 0,
+    explanation: 'Reed-Sternberg cells ("owl-eye" cells) are pathognomonic for Classical Hodgkin Lymphoma. They characteristically express CD15 and CD30 and are negative for CD45 and CD20.',
+    distractors: {
+      1: 'CD20 and BCL-2 positivity is characteristic of Follicular Lymphoma (associated with t(14;18)).',
+      2: 'CD3 is a pan-T-cell marker; CD5 co-expression with CD20 is typical of CLL/SLL and Mantle Cell Lymphoma.',
+      3: 'S-100 and HMB-45 are diagnostic markers for Malignant Melanoma.'
+    }
+  },
+  {
+    id: 'q-6',
+    subject: 'Pharmacology',
+    stem: 'A patient started on multidrug therapy for pulmonary tuberculosis develops numbness and tingling in a "stocking-glove" distribution in both feet. Which drug is responsible, and what is the mechanism?',
+    options: ['Rifampicin – hepatic enzyme induction', 'Isoniazid – competitive inhibition of pyridoxine phosphokinase', 'Ethambutol – chelation of zinc in the optic nerve', 'Pyrazinamide – inhibition of renal uric acid excretion'],
+    correctIndex: 1,
+    explanation: 'Isoniazid (INH) structurally resembles pyridoxine (Vitamin B6) and inhibits pyridoxine phosphokinase, leading to depletion of active pyridoxal-5-phosphate (PLP) and causing peripheral neuropathy.',
+    distractors: {
+      0: 'Rifampicin causes orange-red discoloration of body secretions and potent CYP450 induction.',
+      2: 'Ethambutol causes dose-dependent retrobulbar optic neuritis (loss of red-green color discrimination).',
+      3: 'Pyrazinamide causes hyperuricemia, gouty arthritis, and hepatotoxicity.'
+    }
+  },
+  {
+    id: 'q-7',
+    subject: 'Medical Ethics, Patient Safety & BCLS',
+    stem: 'According to standard Adult Basic Cardiac Life Support (BCLS) guidelines, what is the recommended chest compression depth and rate for an unresponsive adult in cardiac arrest?',
+    options: ['At least 2 inches (5 cm) at a rate of 100–120/min', '1.5 inches (4 cm) at a rate of 80–100/min', 'At least 3 inches (7.5 cm) at a rate of 120–140/min', '1 inch (2.5 cm) at a rate of 60–80/min'],
+    correctIndex: 0,
+    explanation: 'High-quality adult CPR requires chest compressions at a rate of 100 to 120 per minute to a depth of at least 2 inches (5 cm) but not exceeding 2.4 inches (6 cm), allowing complete chest recoil.',
+    distractors: {
+      1: 'Insufficient depth and rate fail to generate adequate coronary perfusion pressure.',
+      2: 'Compressions deeper than 2.4 inches (6 cm) significantly increase the risk of rib fractures and internal organ trauma.',
+      3: 'This depth and rate are completely inadequate for adult resuscitation.'
+    }
+  },
+  {
+    id: 'q-8',
+    subject: 'Anatomy',
+    stem: 'A patient sustains a fracture of the surgical neck of the humerus. Which nerve and artery are most likely to be injured together?',
+    options: ['Radial nerve and profunda brachii artery', 'Axillary nerve and posterior circumflex humeral artery', 'Median nerve and brachial artery', 'Ulnar nerve and superior ulnar collateral artery'],
+    correctIndex: 1,
+    explanation: 'The axillary nerve and posterior circumflex humeral artery wind around the surgical neck of the humerus through the quadrangular space. Injury causes deltoid paralysis and loss of sensation over the regimental badge area.',
+    distractors: {
+      0: 'The radial nerve and profunda brachii artery run in the spiral (radial) groove at the mid-shaft of the humerus.',
+      2: 'The median nerve and brachial artery are vulnerable in supracondylar fractures of the humerus.',
+      3: 'The ulnar nerve is injured in fractures of the medial epicondyle of the humerus.'
+    }
+  },
+  {
+    id: 'q-9',
+    subject: 'Community Medicine & Research',
+    stem: 'A diagnostic screening test for a rare disease has a sensitivity of 95% and a specificity of 90%. If the prevalence of the disease in the population increases from 1% to 10%, how will the Positive Predictive Value (PPV) change?',
+    options: ['PPV will decrease significantly', 'PPV will increase significantly', 'PPV will remain unchanged', 'Sensitivity will decrease'],
+    correctIndex: 1,
+    explanation: 'Positive Predictive Value (PPV) is directly proportional to disease prevalence. As prevalence increases, the proportion of true positives among all positive test results rises substantially. Sensitivity and specificity are intrinsic properties of the test and do not change with prevalence.',
+    distractors: {
+      0: 'Negative Predictive Value (NPV) decreases as prevalence increases, whereas PPV increases.',
+      2: 'Only sensitivity and specificity remain constant across different population prevalences.',
+      3: 'Sensitivity is an intrinsic characteristic of the diagnostic test independent of disease prevalence.'
+    }
+  },
+  {
+    id: 'q-10',
+    subject: 'Orthopedics',
+    stem: 'A 10-year-old child falls on an outstretched hand and presents with a painful, swollen elbow. Radiograph shows a displaced supracondylar fracture of the humerus. Absence of the radial pulse with a pale, cold hand indicates injury to which vessel?',
+    options: ['Radial artery', 'Brachial artery', 'Subclavian artery', 'Ulnar artery'],
+    correctIndex: 1,
+    explanation: 'In extension-type supracondylar fractures of the humerus, the proximal humeral fragment displaces anteriorly, directly compressing or lacerating the brachial artery and median nerve (anterior interosseous branch).',
+    distractors: {
+      0: 'The radial artery arises distally at the cubital fossa.',
+      2: 'The subclavian artery is located beneath the clavicle and is injured in clavicular/first rib trauma.',
+      3: 'The ulnar artery bifurcates distal to the elbow joint.'
+    }
+  }
+];
+
+// --- INITIAL HIGH-YIELD ONE-LINERS & BUZZWORDS ---
+const INITIAL_HIGH_YIELD = [
+  {
+    id: 'hy-1',
+    subject: 'Pediatrics',
+    topic: 'Neonatology & Respiratory',
+    title: 'Viral Croup vs. Acute Epiglottitis',
+    buzzwords: 'Steeple sign (Croup) vs. Thumbprint sign (Epiglottitis)',
+    goldStandard: 'Clinical diagnosis; X-ray only if airway is completely stable',
+    treatmentOfChoice: 'Croup: Dexamethasone + Nebulized Epinephrine | Epiglottitis: Secure airway in OR + IV Ceftriaxone',
+    pearl: 'Barking seal-like cough = Parainfluenza virus type 1 (Croup). Drooling + Tripod posture + Muffled voice = H. influenzae type b (Epiglottitis).'
+  },
+  {
+    id: 'hy-2',
+    subject: 'Internal Medicine & Allied',
+    topic: 'Cardiology',
+    title: 'Infective Endocarditis Pearls',
+    buzzwords: 'Janeway lesions (painless palms/soles), Osler nodes (painful finger pads), Roth spots (retinal hemorrhages)',
+    goldStandard: 'Transesophageal Echocardiography (TEE) + 3 sets of blood cultures',
+    treatmentOfChoice: 'Native valve empirical: Vancomycin + Ceftriaxone',
+    pearl: 'Most common overall & acute IE cause: Staph aureus. Subacute IE: Strep viridans. IV drug abusers: Staph aureus (Tricuspid valve). Colon cancer association: Strep gallolyticus (bovis).'
+  },
+  {
+    id: 'hy-3',
+    subject: 'Obstetrics & Gynecology',
+    topic: 'High-Risk Pregnancy',
+    title: 'Preeclampsia & Eclampsia Management',
+    buzzwords: 'BP ≥140/90 after 20 weeks + Proteinuria/End-organ damage; HELLP syndrome',
+    goldStandard: '24-hour urine protein ≥300 mg or Protein/Creatinine ratio ≥0.3',
+    treatmentOfChoice: 'Definitive: Delivery | Seizure prophylaxis: Pritchard regimen (MgSO4)',
+    pearl: 'First sign of MgSO4 toxicity is loss of patellar deep tendon reflex. Antidote is 10 mL of 10% Calcium Gluconate IV.'
+  },
+  {
+    id: 'hy-4',
+    subject: 'General Surgery & Allied',
+    topic: 'Hepatobiliary Surgery',
+    title: 'Charcot Triad & Reynolds Pentad',
+    buzzwords: 'Fever + RUQ Pain + Jaundice + Hypotension + Altered Sensorium',
+    goldStandard: 'MRCP (diagnostic) / ERCP (diagnostic + therapeutic)',
+    treatmentOfChoice: 'IV fluids + Broad-spectrum antibiotics + Urgent biliary drainage (ERCP)',
+    pearl: 'Ascending cholangitis is caused by biliary obstruction (most commonly choledocholithiasis) leading to stasis and Gram-negative bacterial infection (E. coli).'
+  },
+  {
+    id: 'hy-5',
+    subject: 'Pathology',
+    topic: 'Hematopathology',
+    title: 'Key Translocations in Leukemias & Lymphomas',
+    buzzwords: 'Auer rods (AML M3), Smudge cells (CLL), Owl-eye cells (Hodgkin)',
+    goldStandard: 'Bone marrow biopsy with flow cytometry & cytogenetics',
+    treatmentOfChoice: 'APL (M3): All-trans retinoic acid (ATRA) + Arsenic trioxide | CML: Imatinib',
+    pearl: 't(9;22) = CML (BCR-ABL); t(15;17) = AML M3 (PML-RARA); t(8;14) = Burkitt Lymphoma (c-MYC); t(14;18) = Follicular Lymphoma (BCL-2).'
+  },
+  {
+    id: 'hy-6',
+    subject: 'Pharmacology',
+    topic: 'Antidotes & Toxicology',
+    title: 'Must-Know MECEE-PG Specific Antidotes',
+    buzzwords: 'Pinpoint pupils + Bradypnea = Opioids; Garlic breath = Organophosphates',
+    goldStandard: 'Clinical toxidrome recognition + Serum drug levels',
+    treatmentOfChoice: 'Paracetamol: N-acetylcysteine | Organophosphate: Atropine + Pralidoxime',
+    pearl: 'Beta-blocker overdose: Glucagon. Iron overdose: Deferoxamine. Digoxin toxicity: Digibind (Fab fragments). Methanol/Ethylene glycol: Fomepizole.'
+  }
+];
+
+const SYS_PROMPT = "You are a senior medical professor preparing high-yield content for the Nepal Medical Education Commission (MECEE-PG) postgraduate entrance exam. Be accurate and exam-focused.";
+
+const resolveSubject = (v) => {
+  if (!v) return null;
+  const t = String(v).toLowerCase().trim();
+  const hit = SUBJECTS.find(x => x.name.toLowerCase() === t || x.id === t || x.name.toLowerCase().includes(t) || t.includes(x.name.toLowerCase().split(' ')[0]));
+  return hit ? hit.name : null;
+};
+
+// Flexible bulk-import parser: accepts [..] or {questions:[..]}; answer as index (0-3) or letter (A-D) or option text
+function parseQuestions(data, defaultSubject) {
+  const arr = Array.isArray(data) ? data : (data?.questions || data?.mcqs || []);
+  let skipped = 0;
+  const out = [];
+  arr.forEach((q, i) => {
+    const stem = q.stem || q.question || q.q;
+    let opts = q.options || q.choices;
+    if (opts && !Array.isArray(opts) && typeof opts === 'object') opts = ['A', 'B', 'C', 'D'].map(k => opts[k] ?? opts[k.toLowerCase()]);
+    if (!stem || !Array.isArray(opts) || opts.length !== 4 || opts.some(o => !String(o ?? '').trim())) { skipped++; return; }
+    let ci = q.correctIndex ?? q.answerIndex ?? q.correct ?? q.answer;
+    if (typeof ci === 'string') {
+      const t = ci.trim();
+      const L = 'ABCD'.indexOf(t.toUpperCase());
+      ci = t.length === 1 && L >= 0 ? L : opts.findIndex(o => String(o).trim() === t);
+    }
+    if (!Number.isInteger(ci) || ci < 0 || ci > 3) { skipped++; return; }
+    let d = q.distractors || q.whyWrong || {};
+    if (Array.isArray(d)) d = Object.fromEntries(d.map((t, k) => [k, t]));
+    out.push({
+      id: `imp-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+      subject: resolveSubject(q.subject) || defaultSubject,
+      stem: String(stem).trim(),
+      options: opts.map(o => String(o).trim()),
+      correctIndex: ci,
+      explanation: q.explanation || q.rationale || '',
+      distractors: d
+    });
+  });
+  return { out, skipped };
+}
+
+const Q_SCHEMA_PROPS = {
+  stem: { type: "STRING" },
+  options: { type: "ARRAY", items: { type: "STRING" } },
+  correctIndex: { type: "INTEGER" },
+  explanation: { type: "STRING" },
+  distractor0: { type: "STRING" }, distractor1: { type: "STRING" },
+  distractor2: { type: "STRING" }, distractor3: { type: "STRING" }
+};
+const Q_REQUIRED = ["stem", "options", "correctIndex", "explanation", "distractor0", "distractor1", "distractor2", "distractor3"];
+
+const THEME_CSS = String.raw`
+.mx-root{isolation:isolate;background:transparent!important}
+.mx-root::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60rem 40rem at 10% -10%,rgba(99,102,241,.18),transparent),radial-gradient(50rem 40rem at 100% 10%,rgba(236,72,153,.10),transparent),#f8fafc}
+.mx-dark::before{background:radial-gradient(60rem 40rem at 10% -10%,rgba(99,102,241,.38),transparent),radial-gradient(50rem 40rem at 100% 10%,rgba(236,72,153,.22),transparent),radial-gradient(40rem 30rem at 50% 110%,rgba(6,182,212,.18),transparent),#070816}
+@keyframes mxFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.animate-fadeIn,.mx-root main>div{animation:mxFade .35s ease both}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+.mx-root header{backdrop-filter:blur(14px);background:rgba(15,23,42,.85)!important}
+.mx-root .bg-indigo-600{background-image:linear-gradient(135deg,#6366f1,#a855f7)}
+.mx-root .bg-indigo-600:hover{filter:brightness(1.1)}
+.mx-root nav .bg-indigo-600{box-shadow:0 0 18px rgba(139,92,246,.55)}
+.mx-root .bg-white{backdrop-filter:blur(10px)}
+.mx-root .rounded-2xl{transition:transform .2s,box-shadow .2s}
+.mx-root .grid>.rounded-2xl:hover{transform:translateY(-3px);box-shadow:0 14px 34px -12px rgba(99,102,241,.45)}
+.mx-root button:active{transform:scale(.98)}
+.mx-blur{filter:blur(6px);user-select:none;transition:filter .25s}
+.mx-dark .bg-white{background:rgba(255,255,255,.055)!important}
+.mx-dark .bg-slate-50,.mx-dark .bg-slate-50\/60,.mx-dark .bg-slate-50\/70{background:rgba(255,255,255,.04)!important}
+.mx-dark .bg-slate-100,.mx-dark .bg-slate-800{background:rgba(255,255,255,.09)!important}
+.mx-dark button.bg-slate-900,.mx-dark div.bg-slate-900{background:rgba(255,255,255,.12)!important}
+.mx-dark .border-slate-100,.mx-dark .border-slate-200,.mx-dark .border-slate-300,.mx-dark .border-slate-200\/80{border-color:rgba(255,255,255,.12)!important}
+.mx-dark .text-slate-900,.mx-dark .text-slate-800{color:#f1f5f9!important}
+.mx-dark .text-slate-700,.mx-dark .text-slate-600{color:#cbd5e1!important}
+.mx-dark .text-slate-500{color:#94a3b8!important}
+.mx-dark .bg-indigo-50,.mx-dark .bg-indigo-100,.mx-dark .bg-indigo-50\/50,.mx-dark .bg-indigo-50\/40{background:rgba(99,102,241,.18)!important}
+.mx-dark .text-indigo-950,.mx-dark .text-indigo-800,.mx-dark .text-indigo-700{color:#c7d2fe!important}
+.mx-dark .text-indigo-600{color:#a5b4fc!important}
+.mx-dark .border-indigo-200,.mx-dark .border-indigo-300{border-color:rgba(129,140,248,.4)!important}
+.mx-dark .bg-emerald-50,.mx-dark .bg-emerald-100,.mx-dark .bg-emerald-50\/70{background:rgba(16,185,129,.16)!important}
+.mx-dark .text-emerald-950,.mx-dark .text-emerald-900,.mx-dark .text-emerald-800,.mx-dark .text-emerald-700{color:#6ee7b7!important}
+.mx-dark .border-emerald-200,.mx-dark .border-emerald-400,.mx-dark .border-emerald-500,.mx-dark .border-emerald-200\/80{border-color:rgba(52,211,153,.45)!important}
+.mx-dark .bg-rose-50,.mx-dark .bg-rose-100{background:rgba(244,63,94,.16)!important}
+.mx-dark .text-rose-950,.mx-dark .text-rose-800,.mx-dark .text-rose-700{color:#fda4af!important}
+.mx-dark .border-rose-200,.mx-dark .border-rose-400,.mx-dark .border-rose-500{border-color:rgba(251,113,133,.45)!important}
+.mx-dark .bg-amber-50,.mx-dark .bg-amber-50\/70{background:rgba(245,158,11,.15)!important}
+.mx-dark .text-amber-950,.mx-dark .text-amber-900{color:#fcd34d!important}
+.mx-dark .border-amber-200,.mx-dark .border-amber-200\/80{border-color:rgba(251,191,36,.4)!important}
+.mx-dark select,.mx-dark textarea,.mx-dark input:not([type=radio]):not([type=file]){background:rgba(255,255,255,.06)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.14)!important}
+.mx-dark option{background:#0f172a;color:#f1f5f9}
+.mx-dark ::placeholder{color:#64748b}
+`;
+
+export default function App() {
+  // Navigation & Global State
+  const [activeTab, setActiveTab] = useState('practice'); // practice, exam, ai_gen, qbank, high_yield, analytics
+  const [questions, setQuestions] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mecee_questions_v2');
+      return saved ? JSON.parse(saved) : INITIAL_QUESTIONS;
+    } catch {
+      return INITIAL_QUESTIONS;
+    }
+  });
+
+  const [highYieldNotes, setHighYieldNotes] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mecee_hy_notes_v2');
+      return saved ? JSON.parse(saved) : INITIAL_HIGH_YIELD;
+    } catch {
+      return INITIAL_HIGH_YIELD;
+    }
+  });
+
+  const [stats, setStats] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mecee_stats_v2');
+      return saved ? JSON.parse(saved) : { attempted: 0, correct: 0, wrong: 0, bySubject: {} };
+    } catch {
+      return { attempted: 0, correct: 0, wrong: 0, bySubject: {} };
+    }
+  });
+
+  // Save state changes to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem('mecee_questions_v2', JSON.stringify(questions));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [questions]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mecee_hy_notes_v2', JSON.stringify(highYieldNotes));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [highYieldNotes]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('mecee_stats_v2', JSON.stringify(stats));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [stats]);
+
+  // --- THEME, API KEY, STREAK ---
+  const [dark, setDark] = useState(() => { try { return localStorage.getItem('mecee_dark') !== '0'; } catch { return true; } });
+  const [geminiKey, setGeminiKey] = useState(() => { try { return localStorage.getItem('mecee_gkey') || ''; } catch { return ''; } });
+  const [showKey, setShowKey] = useState(false);
+  const [streak, setStreak] = useState(0);
+  useEffect(() => {
+    try { localStorage.setItem('mecee_dark', dark ? '1' : '0'); localStorage.setItem('mecee_gkey', geminiKey); } catch (e) { console.error(e); }
+  }, [dark, geminiKey]);
+
+  const callGeminiJson = async (prompt, schema) => {
+    const key = geminiKey.trim();
+    if (!key) throw new Error('NOKEY');
+    let lastErr;
+    for (let a = 0; a < 3; a++) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            systemInstruction: { parts: [{ text: SYS_PROMPT }] },
+            generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json();
+        return JSON.parse(d.candidates[0].content.parts[0].text);
+      } catch (e) {
+        lastErr = e;
+        await new Promise(r => setTimeout(r, 1000 * 2 ** a));
+      }
+    }
+    throw lastErr;
+  };
+
+  // --- PRACTICE MODE STATE ---
+  const [practiceSubject, setPracticeSubject] = useState('All');
+  const [currentQIndex, setCurrentQIndex] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null); // Remains null until user taps an option
+
+  const filteredPracticeQuestions = useMemo(() => {
+    if (practiceSubject === 'All') return questions;
+    return questions.filter(q => q.subject === practiceSubject);
+  }, [questions, practiceSubject]);
+
+  const activeQuestion = filteredPracticeQuestions[currentQIndex] || filteredPracticeQuestions[0];
+
+  const handlePracticeSubjectChange = (subj) => {
+    setPracticeSubject(subj);
+    setCurrentQIndex(0);
+    setSelectedOption(null);
+  };
+
+  const handleSelectPracticeOption = (idx) => {
+    if (selectedOption !== null || !activeQuestion) return; // Prevent re-answering
+    setSelectedOption(idx);
+
+    const isCorrect = idx === activeQuestion.correctIndex;
+    setStreak(st => (isCorrect ? st + 1 : 0));
+    setStats(prev => {
+      const subj = activeQuestion.subject;
+      const prevSubj = prev.bySubject[subj] || { attempted: 0, correct: 0 };
+      return {
+        attempted: prev.attempted + 1,
+        correct: prev.correct + (isCorrect ? 1 : 0),
+        wrong: prev.wrong + (isCorrect ? 0 : 1),
+        bySubject: {
+          ...prev.bySubject,
+          [subj]: {
+            attempted: prevSubj.attempted + 1,
+            correct: prevSubj.correct + (isCorrect ? 1 : 0)
+          }
+        }
+      };
+    });
+  };
+
+  const handleNextPracticeQuestion = () => {
+    setSelectedOption(null);
+    setCurrentQIndex(prev => (prev + 1) % filteredPracticeQuestions.length);
+  };
+
+  // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
+  useEffect(() => {
+    if (activeTab !== 'practice') return;
+    const h = (e) => {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const k = e.key.length === 1 && 'abcd1234'.includes(e.key.toLowerCase()) ? 'abcd1234'.indexOf(e.key.toLowerCase()) % 4 : -1;
+      if (k >= 0) handleSelectPracticeOption(k);
+      else if ((e.key === 'Enter' || e.key === 'ArrowRight') && selectedOption !== null) handleNextPracticeQuestion();
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
+
+  // --- TIMED EXAM MODE STATE ---
+  const [examConfigCount, setExamConfigCount] = useState(10);
+  const [examSubject, setExamSubject] = useState('All');
+  const [examNeg, setExamNeg] = useState(0.25);
+  const [examSecPerQ, setExamSecPerQ] = useState(60);
+  const [examStatus, setExamStatus] = useState('idle'); // idle, running, submitted
+  const [examQuestions, setExamQuestions] = useState([]);
+  const [examAnswers, setExamAnswers] = useState({}); // { qIndex: optionIndex }
+  const [examCurrentIdx, setExamCurrentIdx] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(0); // seconds
+
+  const startTimedExam = () => {
+    const pool = examSubject === 'All' ? questions : questions.filter(q => q.subject === examSubject);
+    if (!pool.length) return;
+    const shuffled = [...pool].sort(() => 0.5 - Math.random());
+    const count = Math.min(examConfigCount, shuffled.length);
+    const selected = shuffled.slice(0, count);
+    setExamQuestions(selected);
+    setExamAnswers({});
+    setExamCurrentIdx(0);
+    // MECEE-PG pace: ~54 seconds per question (180 mins for 200 Qs) -> 60s per question for practice
+    setTimeLeft(Math.round(count * examSecPerQ));
+    setExamStatus('running');
+  };
+
+  const submitTimedExam = () => {
+    setExamStatus('submitted');
+    // Update overall stats from exam
+    let addCorrect = 0;
+    let addWrong = 0;
+    const updatedBySubj = { ...stats.bySubject };
+
+    examQuestions.forEach((q, idx) => {
+      const ans = examAnswers[idx];
+      if (ans !== undefined) {
+        const isCorrect = ans === q.correctIndex;
+        if (isCorrect) addCorrect++;
+        else addWrong++;
+
+        const s = updatedBySubj[q.subject] || { attempted: 0, correct: 0 };
+        updatedBySubj[q.subject] = {
+          attempted: s.attempted + 1,
+          correct: s.correct + (isCorrect ? 1 : 0)
+        };
+      }
+    });
+
+    if (addCorrect + addWrong > 0) {
+      setStats(prev => ({
+        attempted: prev.attempted + addCorrect + addWrong,
+        correct: prev.correct + addCorrect,
+        wrong: prev.wrong + addWrong,
+        bySubject: updatedBySubj
+      }));
+    }
+  };
+
+  useEffect(() => {
+    if (examStatus !== 'running') return;
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          submitTimedExam();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [examStatus]);
+
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  const examScoreSummary = useMemo(() => {
+    if (examStatus !== 'submitted') return null;
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+    examQuestions.forEach((q, idx) => {
+      const ans = examAnswers[idx];
+      if (ans === undefined) unattempted++;
+      else if (ans === q.correctIndex) correct++;
+      else wrong++;
+    });
+    // MECEE-PG Scoring: +1.0 for correct, -0.25 for incorrect
+    const netScore = correct * 1.0 - wrong * examNeg;
+    const maxScore = examQuestions.length * 1.0;
+    return { correct, wrong, unattempted, netScore, maxScore };
+  }, [examStatus, examQuestions, examAnswers, examNeg]);
+
+  // --- AI QUESTION GENERATOR STATE ---
+  const [aiSubject, setAiSubject] = useState(SUBJECTS[8].name); // Internal Medicine
+  const [aiTopic, setAiTopic] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [aiGeneratedQuestion, setAiGeneratedQuestion] = useState(null);
+  const [aiSelectedOption, setAiSelectedOption] = useState(null);
+  const [aiSavedNotice, setAiSavedNotice] = useState(false);
+
+  const generateAiQuestion = async () => {
+    setAiLoading(true);
+    setAiError('');
+    setAiGeneratedQuestion(null);
+    setAiSelectedOption(null);
+    setAiSavedNotice(false);
+
+    const promptText = `Generate 1 high-yield, clinical-vignette style Multiple Choice Question (MCQ) tailored for the Nepal MECEE-PG (MD/MS) medical entrance examination.
+Subject: ${aiSubject}
+${aiTopic.trim() ? `Specific Topic Focus: ${aiTopic.trim()}` : ''}
+Requirements:
+- 4 realistic, single-best-answer options.
+- Detailed explanation of why the correct option is right.
+- Specific distractor analysis explaining why each of the other 3 incorrect options is wrong.`;
+
+    const payload = {
+      contents: [{ parts: [{ text: promptText }] }],
+      systemInstruction: {
+        parts: [{ text: "You are a senior medical professor preparing high-yield clinical vignette MCQs for the Nepal Medical Education Commission (MECEE-PG) postgraduate entrance exam." }]
+      },
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            stem: { type: "STRING" },
+            options: {
+              type: "ARRAY",
+              items: { type: "STRING" }
+            },
+            correctIndex: { type: "INTEGER" },
+            explanation: { type: "STRING" },
+            distractor0: { type: "STRING" },
+            distractor1: { type: "STRING" },
+            distractor2: { type: "STRING" },
+            distractor3: { type: "STRING" }
+          },
+          required: ["stem", "options", "correctIndex", "explanation", "distractor0", "distractor1", "distractor2", "distractor3"]
+        }
+      }
+    };
+
+    const apiKey = geminiKey.trim();
+    if (!apiKey) {
+      setAiError('Add your free Gemini API key using the key button in the header first.');
+      setAiLoading(false);
+      return;
+    }
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    let attempt = 0;
+    const maxRetries = 4;
+    let success = false;
+
+    while (attempt <= maxRetries && !success) {
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) throw new Error("Empty model response");
+
+        const parsed = JSON.parse(rawJson);
+        const formattedQ = {
+          id: `ai-${Date.now()}`,
+          subject: aiSubject,
+          stem: parsed.stem,
+          options: parsed.options.slice(0, 4),
+          correctIndex: Math.min(Math.max(0, parsed.correctIndex), 3),
+          explanation: parsed.explanation,
+          distractors: {
+            0: parsed.distractor0,
+            1: parsed.distractor1,
+            2: parsed.distractor2,
+            3: parsed.distractor3
+          }
+        };
+        setAiGeneratedQuestion(formattedQ);
+        success = true;
+      } catch (err) {
+        attempt++;
+        if (attempt > maxRetries) {
+          setAiError('Unable to reach the AI Question Generator right now. Please check your connection and try again.');
+        } else {
+          await new Promise(r => setTimeout(r, Math.pow(2, attempt - 1) * 1000));
+        }
+      }
+    }
+    setAiLoading(false);
+  };
+
+  const saveAiQuestionToBank = () => {
+    if (!aiGeneratedQuestion || aiSavedNotice) return;
+    setQuestions(prev => [aiGeneratedQuestion, ...prev]);
+    setAiSavedNotice(true);
+  };
+
+  // --- CUSTOM Q-BANK BUILDER STATE ---
+  const [newQSubject, setNewQSubject] = useState(SUBJECTS[8].name);
+  const [newQStem, setNewQStem] = useState('');
+  const [newQOpts, setNewQOpts] = useState(['', '', '', '']);
+  const [newQCorrect, setNewQCorrect] = useState(0);
+  const [newQExplanation, setNewQExplanation] = useState('');
+  const [newQDistractors, setNewQDistractors] = useState(['', '', '', '']);
+  const [qBankBanner, setQBankBanner] = useState('');
+
+  const handleAddCustomQuestion = (e) => {
+    e.preventDefault();
+    if (!newQStem.trim() || newQOpts.some(o => !o.trim())) {
+      setQBankBanner('Please fill in the question stem and all 4 options.');
+      return;
+    }
+    const created = {
+      id: `custom-${Date.now()}`,
+      subject: newQSubject,
+      stem: newQStem.trim(),
+      options: newQOpts.map(o => o.trim()),
+      correctIndex: Number(newQCorrect),
+      explanation: newQExplanation.trim() || 'High-yield concept added to custom Q-Bank.',
+      distractors: {
+        0: newQDistractors[0].trim() || 'Incorrect option.',
+        1: newQDistractors[1].trim() || 'Incorrect option.',
+        2: newQDistractors[2].trim() || 'Incorrect option.',
+        3: newQDistractors[3].trim() || 'Incorrect option.'
+      }
+    };
+    setQuestions(prev => [created, ...prev]);
+    setNewQStem('');
+    setNewQOpts(['', '', '', '']);
+    setNewQExplanation('');
+    setNewQDistractors(['', '', '', '']);
+    setQBankBanner('Question added successfully to your Q-Bank!');
+    setTimeout(() => setQBankBanner(''), 4000);
+  };
+
+  const handleExportJson = () => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", `mecee-pg-qbank-${new Date().toISOString().slice(0, 10)}.json`);
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+  };
+
+  // --- AI BATCH GENERATOR (auto-saves to Q-Bank) ---
+  const [aiBatchN, setAiBatchN] = useState(5);
+  const [aiBatchLoading, setAiBatchLoading] = useState(false);
+  const [aiBatchNote, setAiBatchNote] = useState('');
+  const generateAiBatch = async () => {
+    setAiBatchLoading(true);
+    setAiBatchNote('');
+    try {
+      const res = await callGeminiJson(
+        `Generate ${aiBatchN} DISTINCT clinical-vignette style MCQs for Nepal MECEE-PG.\nSubject: ${aiSubject}\n${aiTopic.trim() ? `Topic focus: ${aiTopic.trim()}\n` : ''}Each: 4 options, one best answer, detailed explanation, and a reason why each other option is wrong (distractor0..3; for the correct index write "Correct").`,
+        { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: Q_SCHEMA_PROPS, required: Q_REQUIRED } } }, required: ['items'] }
+      );
+      const made = (res.items || []).filter(p => p.stem && Array.isArray(p.options) && p.options.length >= 4).map((p, i) => ({
+        id: `ai-${Date.now()}-${i}`,
+        subject: aiSubject,
+        stem: p.stem,
+        options: p.options.slice(0, 4),
+        correctIndex: Math.min(Math.max(0, p.correctIndex), 3),
+        explanation: p.explanation,
+        distractors: { 0: p.distractor0, 1: p.distractor1, 2: p.distractor2, 3: p.distractor3 }
+      }));
+      setQuestions(prev => [...made, ...prev]);
+      setAiBatchNote(`Added ${made.length} AI questions to ${aiSubject}. Review them in Practice.`);
+    } catch (e) {
+      setAiBatchNote(e.message === 'NOKEY' ? 'Add your Gemini API key (key button in header) first.' : 'AI request failed. Check your key / connection and retry.');
+    }
+    setAiBatchLoading(false);
+  };
+
+  // --- BULK IMPORT ---
+  const [pasteJson, setPasteJson] = useState('');
+  const flashBanner = (msg) => { setQBankBanner(msg); setTimeout(() => setQBankBanner(''), 6000); };
+  const mergeImported = (list) => {
+    const seen = new Set(questions.map(q => q.stem.trim().toLowerCase()));
+    let dupes = 0;
+    const fresh = [];
+    list.forEach(q => {
+      const k = q.stem.toLowerCase();
+      if (seen.has(k)) { dupes++; return; }
+      seen.add(k);
+      fresh.push(q);
+    });
+    if (fresh.length) setQuestions(prev => [...fresh, ...prev]);
+    return { added: fresh.length, dupes };
+  };
+  const handleImportJson = async (e) => {
+    const files = [...(e.target.files || [])];
+    e.target.value = '';
+    if (!files.length) return;
+    let all = [], skipped = 0, failed = 0;
+    for (const f of files) {
+      try {
+        const { out, skipped: sk } = parseQuestions(JSON.parse(await f.text()), newQSubject);
+        all = all.concat(out);
+        skipped += sk;
+      } catch { failed++; }
+    }
+    const { added, dupes } = mergeImported(all);
+    flashBanner(`Imported ${added} • ${dupes} duplicates ignored • ${skipped} invalid skipped${failed ? ` • ${failed} unreadable file(s)` : ''}`);
+  };
+  const handlePasteImport = () => {
+    try {
+      const { out, skipped } = parseQuestions(JSON.parse(pasteJson), newQSubject);
+      const { added, dupes } = mergeImported(out);
+      setPasteJson('');
+      flashBanner(`Imported ${added} • ${dupes} duplicates ignored • ${skipped} invalid skipped`);
+    } catch { flashBanner('Invalid JSON. Use the template as a guide.'); }
+  };
+  const downloadTemplate = () => {
+    const tpl = [{
+      subject: 'Pediatrics',
+      stem: 'Your clinical vignette here...',
+      options: ['Option A', 'Option B', 'Option C', 'Option D'],
+      correctIndex: 1,
+      explanation: 'Why the correct answer is right.',
+      distractors: { 0: 'Why A is wrong', 2: 'Why C is wrong', 3: 'Why D is wrong' }
+    }];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(tpl, null, 2)], { type: 'application/json' }));
+    a.download = 'mecee-import-template.json';
+    a.click();
+  };
+
+  // --- HIGH-YIELD REVISION STATE ---
+  const [hySubjectFilter, setHySubjectFilter] = useState('All');
+  const [hySearch, setHySearch] = useState('');
+  const [hyTopic, setHyTopic] = useState('All');
+  const [hyRecall, setHyRecall] = useState(false);
+  const [hyRevealed, setHyRevealed] = useState({});
+  const [hyAiSubject, setHyAiSubject] = useState('Internal Medicine & Allied');
+  const [hyAiTopic, setHyAiTopic] = useState('');
+  const [hyAiCount, setHyAiCount] = useState(6);
+  const [hyAiLoading, setHyAiLoading] = useState(false);
+  const [hyAiNote, setHyAiNote] = useState('');
+  const [showHyForm, setShowHyForm] = useState(false);
+  const [hyForm, setHyForm] = useState({
+    subject: 'Internal Medicine & Allied',
+    topic: '',
+    title: '',
+    buzzwords: '',
+    goldStandard: '',
+    treatmentOfChoice: '',
+    pearl: ''
+  });
+
+  const filteredHighYield = useMemo(() => {
+    return highYieldNotes.filter(note => {
+      const matchesSubject = hySubjectFilter === 'All' || note.subject === hySubjectFilter;
+      const q = hySearch.toLowerCase();
+      const matchesSearch = !q || 
+        note.title.toLowerCase().includes(q) ||
+        note.topic.toLowerCase().includes(q) ||
+        note.buzzwords.toLowerCase().includes(q) ||
+        note.pearl.toLowerCase().includes(q) ||
+        note.treatmentOfChoice.toLowerCase().includes(q);
+      return matchesSubject && matchesSearch && (hyTopic === 'All' || note.topic === hyTopic);
+    });
+  }, [highYieldNotes, hySubjectFilter, hySearch, hyTopic]);
+
+  const generateAiHighYield = async () => {
+    setHyAiLoading(true);
+    setHyAiNote('');
+    try {
+      const props = { topic: { type: 'STRING' }, title: { type: 'STRING' }, buzzwords: { type: 'STRING' }, goldStandard: { type: 'STRING' }, treatmentOfChoice: { type: 'STRING' }, pearl: { type: 'STRING' } };
+      const res = await callGeminiJson(
+        `Create ${hyAiCount} concise MECEE-PG high-yield revision cards for ${hyAiSubject}${hyAiTopic.trim() ? `, focused on: ${hyAiTopic.trim()}` : ''}. Each card: sub-topic, title, classic buzzwords/signs/triads, gold-standard investigation, treatment/drug of choice, and a one-line exam pearl packed with must-know facts.`,
+        { type: 'OBJECT', properties: { cards: { type: 'ARRAY', items: { type: 'OBJECT', properties: props, required: Object.keys(props) } } }, required: ['cards'] }
+      );
+      const cards = (res.cards || []).map((c, i) => ({ id: `hy-ai-${Date.now()}-${i}`, subject: hyAiSubject, ...c }));
+      setHighYieldNotes(prev => [...cards, ...prev]);
+      setHyAiNote(`Added ${cards.length} cards to ${hyAiSubject}.`);
+    } catch (e) {
+      setHyAiNote(e.message === 'NOKEY' ? 'Add your Gemini API key (key button in header) first.' : 'AI request failed. Check your key / connection and retry.');
+    }
+    setHyAiLoading(false);
+  };
+
+  const handleAddHighYield = (e) => {
+    e.preventDefault();
+    if (!hyForm.title.trim() || !hyForm.pearl.trim()) return;
+    const newNote = {
+      id: `hy-${Date.now()}`,
+      subject: hyForm.subject,
+      topic: hyForm.topic.trim() || 'High-Yield Core',
+      title: hyForm.title.trim(),
+      buzzwords: hyForm.buzzwords.trim() || 'Classic clinical presentation',
+      goldStandard: hyForm.goldStandard.trim() || 'Clinical & diagnostic confirmation',
+      treatmentOfChoice: hyForm.treatmentOfChoice.trim() || 'Standard first-line protocol',
+      pearl: hyForm.pearl.trim()
+    };
+    setHighYieldNotes(prev => [newNote, ...prev]);
+    setHyForm({
+      subject: 'Internal Medicine & Allied',
+      topic: '',
+      title: '',
+      buzzwords: '',
+      goldStandard: '',
+      treatmentOfChoice: '',
+      pearl: ''
+    });
+    setShowHyForm(false);
+  };
+
+  const resetAnalytics = () => {
+    setStats({ attempted: 0, correct: 0, wrong: 0, bySubject: {} });
+  };
+
+  // --- HELPER: RENDER OPTION BUTTONS (NEUTRAL UNTIL ANSWERED) ---
+  const renderOptionCard = (optText, idx, chosenIdx, correctIdx, onSelect, revealMode) => {
+    const letters = ['A', 'B', 'C', 'D'];
+    const isAnswered = revealMode && chosenIdx !== null && chosenIdx !== undefined;
+    const isSelected = chosenIdx === idx;
+    const isCorrect = idx === correctIdx;
+
+    let cardStyle = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+    let badgeStyle = 'bg-slate-100 text-slate-700';
+
+    if (!revealMode) {
+      // During Timed Exam before submission: show neutral indigo highlight for selected answer only
+      if (isSelected) {
+        cardStyle = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-600/20';
+        badgeStyle = 'bg-indigo-600 text-white';
+      }
+    } else if (isAnswered) {
+      // Practice mode or Post-Exam review: reveal correct in green and wrong selection in red
+      if (isCorrect) {
+        cardStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20';
+        badgeStyle = 'bg-emerald-600 text-white';
+      } else if (isSelected && !isCorrect) {
+        cardStyle = 'border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-500/20';
+        badgeStyle = 'bg-rose-600 text-white';
+      } else {
+        cardStyle = 'border-slate-200 bg-slate-50/70 text-slate-500';
+      }
+    }
+
+    return (
+      <button
+        key={idx}
+        type="button"
+        onClick={() => onSelect(idx)}
+        disabled={revealMode && isAnswered}
+        className={`w-full text-left p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ${cardStyle} ${revealMode && isAnswered ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}`}
+      >
+        <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${badgeStyle}`}>
+          {letters[idx]}
+        </span>
+        <span className="flex-1 font-medium text-sm sm:text-base leading-snug">{optText}</span>
+        {revealMode && isAnswered && isCorrect && (
+          <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+        )}
+        {revealMode && isAnswered && isSelected && !isCorrect && (
+          <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+        )}
+      </button>
+    );
+  };
+
+  return (
+    <div className={`mx-root ${dark ? 'mx-dark' : ''} min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col`}>
+      <style>{THEME_CSS}</style>
+      {/* TOP NAVIGATION HEADER */}
+      <header className="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg shadow-inner">
+                M+
+              </div>
+              <div>
+                <h1 className="font-bold text-base sm:text-lg leading-tight tracking-tight">MECEE-PG Master</h1>
+                <p className="text-[11px] text-slate-400">Nepal MD/MS Rapid Revision & Q-Bank</p>
+              </div>
+            </div>
+            <div className="md:hidden text-xs bg-slate-800 px-2.5 py-1 rounded-lg text-indigo-300 font-semibold">
+              {questions.length} MCQs
+            </div>
+          </div>
+
+          {/* NAVIGATION TABS */}
+          <nav className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+            {[
+              { id: 'practice', label: 'Practice', icon: BookOpen },
+              { id: 'exam', label: 'Timed Exam', icon: Clock },
+              { id: 'high_yield', label: 'High-Yield', icon: Zap },
+              { id: 'ai_gen', label: 'AI Generator', icon: Sparkles },
+              { id: 'qbank', label: 'Build Q-Bank', icon: PlusCircle },
+              { id: 'analytics', label: 'Analytics', icon: BarChart3 }
+            ].map(tab => {
+              const Icon = tab.icon;
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                    active
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {streak > 1 && (
+              <span className="flex items-center gap-1 text-xs font-extrabold text-amber-300 bg-amber-500/15 px-2.5 py-1.5 rounded-xl">
+                <Flame className="w-4 h-4" /> {streak}
+              </span>
+            )}
+            <button onClick={() => setShowKey(v => !v)} title="Gemini API key" className={`p-2 rounded-xl ${geminiKey ? 'text-emerald-300' : 'text-amber-300'} hover:bg-slate-800`}>
+              <Key className="w-4 h-4" />
+            </button>
+            <button onClick={() => setDark(d => !d)} title="Toggle theme" className="p-2 rounded-xl text-slate-300 hover:bg-slate-800">
+              {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {showKey && (
+        <div className="max-w-6xl mx-auto w-full px-4 pt-4">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row gap-2 sm:items-center">
+            <Key className="w-4 h-4 text-indigo-600 shrink-0" />
+            <input type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)} placeholder="Paste your Gemini API key (stored only in this browser)" className="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="text-xs font-bold text-indigo-600 whitespace-nowrap">Get free key →</a>
+          </div>
+        </div>
+      )}
+
+      {/* MAIN CONTENT AREA */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+        
+        {/* =========================================================
+            TAB 1: PRACTICE MODE (NEUTRAL UNTIL SELECTED)
+           ========================================================= */}
+        {activeTab === 'practice' && (
+          <div className="space-y-5">
+            {/* Subject Filter & Progress Bar */}
+            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 flex-1">
+                <BookMarked className="w-5 h-5 text-indigo-600 shrink-0" />
+                <select
+                  value={practiceSubject}
+                  onChange={(e) => handlePracticeSubjectChange(e.target.value)}
+                  className="w-full sm:w-auto bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="All">All Subjects ({questions.length} Qs)</option>
+                  {SUBJECTS.map(s => {
+                    const count = questions.filter(q => q.subject === s.name).length;
+                    return (
+                      <option key={s.id} value={s.name}>
+                        {s.icon} {s.name} ({count} Qs • Wt: {s.weight})
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+
+              <div className="flex items-center justify-between sm:justify-end gap-3 text-sm">
+                <span className="font-semibold text-slate-600">
+                  Question {filteredPracticeQuestions.length > 0 ? currentQIndex + 1 : 0} of {filteredPracticeQuestions.length}
+                </span>
+                <button
+                  onClick={handleNextPracticeQuestion}
+                  disabled={filteredPracticeQuestions.length <= 1}
+                  className="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 disabled:opacity-40 flex items-center gap-1"
+                >
+                  <span>Skip / Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Active Question Card */}
+            {activeQuestion ? (
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
+                    {activeQuestion.subject}
+                  </span>
+                  <span className="text-xs text-slate-500 font-medium">
+                    Single Best Answer · ⌨ A–D / Enter
+                  </span>
+                </div>
+
+                <div className="p-5 sm:p-7 space-y-6">
+                  <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                    {activeQuestion.stem}
+                  </p>
+
+                  {/* Options List */}
+                  <div className="space-y-3">
+                    {activeQuestion.options.map((opt, idx) =>
+                      renderOptionCard(
+                        opt,
+                        idx,
+                        selectedOption,
+                        activeQuestion.correctIndex,
+                        handleSelectPracticeOption,
+                        true
+                      )
+                    )}
+                  </div>
+
+                  {/* Explanation & Distractor Analysis (Revealed ONLY after option click) */}
+                  {selectedOption !== null && (
+                    <div className="mt-6 pt-6 border-t border-slate-200 space-y-4 animate-fadeIn">
+                      <div className={`p-4 rounded-xl border ${selectedOption === activeQuestion.correctIndex ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/70 border-amber-200'}`}>
+                        <div className="flex items-center gap-2 font-bold text-sm mb-1.5 text-slate-900">
+                          <Brain className="w-4 h-4 text-indigo-600" />
+                          <span>High-Yield Concept & Explanation</span>
+                        </div>
+                        <p className="text-sm text-slate-700 leading-relaxed">
+                          {activeQuestion.explanation}
+                        </p>
+                      </div>
+
+                      {/* Why Other Options Are Incorrect */}
+                      {activeQuestion.distractors && (
+                        <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2.5">
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                            Why Other Options Are Incorrect
+                          </h4>
+                          <div className="space-y-2">
+                            {activeQuestion.options.map((opt, idx) => {
+                              if (idx === activeQuestion.correctIndex) return null;
+                              const letters = ['A', 'B', 'C', 'D'];
+                              const reason = activeQuestion.distractors[idx] || 'Does not fit the primary clinical presentation.';
+                              return (
+                                <div key={idx} className="text-xs sm:text-sm text-slate-700 flex items-start gap-2">
+                                  <span className="font-bold text-rose-600 shrink-0">Option {letters[idx]}:</span>
+                                  <span>{reason}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="flex justify-end pt-2">
+                        <button
+                          onClick={handleNextPracticeQuestion}
+                          className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm flex items-center gap-2 transition-all"
+                        >
+                          <span>Next Question</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                <p className="text-slate-600 font-medium mb-4">No questions available for this subject yet.</p>
+                <button
+                  onClick={() => setActiveTab('ai_gen')}
+                  className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold"
+                >
+                  Generate Questions with AI
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* =========================================================
+            TAB 2: TIMED EXAM MODE (+1.0 / -0.25 MECEE SIMULATION)
+           ========================================================= */}
+        {activeTab === 'exam' && (
+          <div className="space-y-5">
+            {examStatus === 'idle' && (
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 max-w-2xl mx-auto text-center space-y-6">
+                <div className="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mx-auto">
+                  <Clock className="w-8 h-8" />
+                </div>
+                <div className="space-y-2">
+                  <h2 className="text-2xl font-extrabold text-slate-900">MECEE-PG Timed Mock Simulator</h2>
+                  <p className="text-sm text-slate-600">
+                    Test your speed and accuracy under real Nepal Medical Education Commission exam rules. Answers and explanations remain hidden until you submit.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3 text-left bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
+                  <div>
+                    <span className="text-slate-500 block">Correct Answer</span>
+                    <span className="font-bold text-emerald-600">+1.00 Mark</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">Wrong Answer</span>
+                    <span className="font-bold text-rose-600">-{examNeg.toFixed(2)} Mark</span>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">Unattempted</span>
+                    <span className="font-bold text-slate-700">0.00 Mark</span>
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-3 text-left">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Subject</label>
+                    <select value={examSubject} onChange={(e) => setExamSubject(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
+                      <option value="All">Mixed – All Subjects</option>
+                      {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name} ({questions.filter(q => q.subject === s.name).length})</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Negative Marking</label>
+                    <select value={examNeg} onChange={(e) => setExamNeg(Number(e.target.value))} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
+                      <option value={0}>None (0)</option>
+                      <option value={0.25}>−0.25 (MECEE)</option>
+                      <option value={0.33}>−0.33 (1/3)</option>
+                      <option value={0.5}>−0.5</option>
+                      <option value={1}>−1 (Hardcore)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Time / Question</label>
+                    <select value={examSecPerQ} onChange={(e) => setExamSecPerQ(Number(e.target.value))} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
+                      <option value={54}>54 s (real exam pace)</option>
+                      <option value={60}>60 s</option>
+                      <option value={90}>90 s</option>
+                      <option value={30}>30 s (rapid fire)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-left">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Select Number of Questions (Available: {examSubject === 'All' ? questions.length : questions.filter(q => q.subject === examSubject).length})
+                  </label>
+                  <div className="grid grid-cols-4 gap-3">
+                    {[10, 25, 50, 100].map(num => (
+                      <button
+                        key={num}
+                        type="button"
+                        onClick={() => setExamConfigCount(num)}
+                        className={`py-3 rounded-xl font-bold text-sm border-2 transition-all ${
+                          examConfigCount === num
+                            ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                        }`}
+                      >
+                        {num} Qs
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={startTimedExam}
+                  className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all"
+                >
+                  <Play className="w-5 h-5" />
+                  <span>Start Timed Exam Now</span>
+                </button>
+              </div>
+            )}
+
+            {examStatus === 'running' && examQuestions[examCurrentIdx] && (
+              <div className="space-y-4">
+                {/* Exam Sticky Status Bar */}
+                <div className="bg-slate-900 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-md">
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-bold uppercase bg-indigo-600 px-2.5 py-1 rounded-lg">
+                      Q {examCurrentIdx + 1} / {examQuestions.length}
+                    </span>
+                    <span className="text-xs text-slate-300 hidden sm:inline">
+                      Answered: {Object.keys(examAnswers).length} of {examQuestions.length}
+                    </span>
+                  </div>
+
+                  <div className={`flex items-center gap-2 font-mono text-lg font-extrabold px-3 py-1 rounded-xl ${timeLeft < 60 ? 'bg-rose-600 animate-pulse' : 'bg-slate-800 text-amber-400'}`}>
+                    <Clock className="w-4 h-4" />
+                    <span>{formatTime(timeLeft)}</span>
+                  </div>
+
+                  <button
+                    onClick={submitTimedExam}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow"
+                  >
+                    Submit Exam
+                  </button>
+                </div>
+
+                {/* Question Palette Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                  {examQuestions.map((_, i) => {
+                    const isAnswered = examAnswers[i] !== undefined;
+                    const isCurrent = i === examCurrentIdx;
+                    return (
+                      <button
+                        key={i}
+                        onClick={() => setExamCurrentIdx(i)}
+                        className={`w-9 h-9 rounded-xl text-xs font-bold shrink-0 border transition-all ${
+                          isCurrent
+                            ? 'border-indigo-600 bg-indigo-600 text-white'
+                            : isAnswered
+                            ? 'border-indigo-200 bg-indigo-100 text-indigo-800'
+                            : 'border-slate-200 bg-white text-slate-600'
+                        }`}
+                      >
+                        {i + 1}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Current Exam Question Card */}
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                      {examQuestions[examCurrentIdx].subject}
+                    </span>
+                    {examAnswers[examCurrentIdx] !== undefined && (
+                      <button
+                        onClick={() => {
+                          const copy = { ...examAnswers };
+                          delete copy[examCurrentIdx];
+                          setExamAnswers(copy);
+                        }}
+                        className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
+                      >
+                        Clear Selection
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                    {examQuestions[examCurrentIdx].stem}
+                  </p>
+
+                  <div className="space-y-3">
+                    {examQuestions[examCurrentIdx].options.map((opt, idx) =>
+                      renderOptionCard(
+                        opt,
+                        idx,
+                        examAnswers[examCurrentIdx],
+                        examQuestions[examCurrentIdx].correctIndex,
+                        (chosen) => setExamAnswers(prev => ({ ...prev, [examCurrentIdx]: chosen })),
+                        false // Do NOT reveal answers until exam is submitted
+                      )
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button
+                      onClick={() => setExamCurrentIdx(prev => Math.max(0, prev - 1))}
+                      disabled={examCurrentIdx === 0}
+                      className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold disabled:opacity-40"
+                    >
+                      Previous
+                    </button>
+
+                    {examCurrentIdx < examQuestions.length - 1 ? (
+                      <button
+                        onClick={() => setExamCurrentIdx(prev => prev + 1)}
+                        className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1"
+                      >
+                        <span>Save & Next</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    ) : (
+                      <button
+                        onClick={submitTimedExam}
+                        className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold"
+                      >
+                        Finish & Submit Exam
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {examStatus === 'submitted' && examScoreSummary && (
+              <div className="space-y-6">
+                {/* Score Summary Banner */}
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Exam Scorecard</span>
+                      <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
+                        Net Score: {examScoreSummary.netScore.toFixed(2)} / {examScoreSummary.maxScore.toFixed(2)}
+                      </h2>
+                    </div>
+                    <button
+                      onClick={() => setExamStatus('idle')}
+                      className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold flex items-center gap-2 self-start"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Take Another Exam</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4 pt-6 text-center">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <span className="text-2xl font-extrabold text-emerald-700">{examScoreSummary.correct}</span>
+                      <span className="block text-xs font-bold text-emerald-800 mt-1">Correct (+{examScoreSummary.correct})</span>
+                    </div>
+                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                      <span className="text-2xl font-extrabold text-rose-700">{examScoreSummary.wrong}</span>
+                      <span className="block text-xs font-bold text-rose-800 mt-1">Wrong (-{(examScoreSummary.wrong * examNeg).toFixed(2)})</span>
+                    </div>
+                    <div className="p-4 rounded-xl bg-slate-100 border border-slate-200">
+                      <span className="text-2xl font-extrabold text-slate-700">{examScoreSummary.unattempted}</span>
+                      <span className="block text-xs font-bold text-slate-600 mt-1">Skipped (0.00)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Post-Exam Detailed Review */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-slate-900">Detailed Solution & Distractor Review</h3>
+                  {examQuestions.map((q, idx) => {
+                    const userAns = examAnswers[idx];
+                    const letters = ['A', 'B', 'C', 'D'];
+                    return (
+                      <div key={q.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                            Q{idx + 1} • {q.subject}
+                          </span>
+                          <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
+                            userAns === undefined
+                              ? 'bg-slate-100 text-slate-600'
+                              : userAns === q.correctIndex
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-rose-100 text-rose-800'
+                          }`}>
+                            {userAns === undefined
+                              ? 'Unattempted (0)'
+                              : userAns === q.correctIndex
+                              ? 'Correct (+1.0)'
+                              : `Your Ans: ${letters[userAns]} (-${examNeg})`}
+                          </span>
+                        </div>
+
+                        <p className="font-semibold text-slate-900 text-sm sm:text-base">{q.stem}</p>
+
+                        <div className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                          {q.options.map((opt, oIdx) => (
+                            <div
+                              key={oIdx}
+                              className={`p-3 rounded-xl border ${
+                                oIdx === q.correctIndex
+                                  ? 'bg-emerald-50 border-emerald-400 font-bold text-emerald-950'
+                                  : oIdx === userAns
+                                  ? 'bg-rose-50 border-rose-400 text-rose-950'
+                                  : 'bg-slate-50 border-slate-200 text-slate-600'
+                              }`}
+                            >
+                              <span className="font-bold mr-1.5">{letters[oIdx]}.</span>
+                              {opt}
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                          <p><strong className="text-slate-900">Explanation:</strong> {q.explanation}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* =========================================================
+            TAB 3: HIGH-YIELD REVISION (ONE-LINERS & BUZZWORDS)
+           ========================================================= */}
+        {activeTab === 'high_yield' && (
+          <div className="space-y-5">
+            {/* Search, Filter & Add Header */}
+            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <Zap className="w-5 h-5 text-amber-500" />
+                    <span>High-Yield One-Liners & Buzzwords</span>
+                  </h2>
+                  <p className="text-xs text-slate-500">Rapid last-minute recall pearls organized by MECEE-PG subjects</p>
+                </div>
+                <button
+                  onClick={() => setShowHyForm(!showHyForm)}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 self-start"
+                >
+                  <FilePlus className="w-4 h-4" />
+                  <span>{showHyForm ? 'Close Form' : 'Add High-Yield Note'}</span>
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                <div className="relative">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <input
+                    type="text"
+                    value={hySearch}
+                    onChange={(e) => setHySearch(e.target.value)}
+                    placeholder="Search buzzwords, signs, drugs, or topics..."
+                    className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <select
+                  value={hySubjectFilter}
+                  onChange={(e) => { setHySubjectFilter(e.target.value); setHyTopic('All'); }}
+                  className="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="All">All Subjects ({highYieldNotes.length} Cards)</option>
+                  {SUBJECTS.map(s => (
+                    <option key={s.id} value={s.name}>{s.icon} {s.name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* AI generator + topic chips + recall mode */}
+            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5"><Sparkles className="w-4 h-4" /> Generate cards with AI</span>
+                <button onClick={() => { setHyRecall(v => !v); setHyRevealed({}); }} className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 border ${hyRecall ? 'bg-indigo-600 text-white border-transparent' : 'border-slate-300 text-slate-700'}`}>
+                  <EyeOff className="w-3.5 h-3.5" /> Recall mode {hyRecall ? 'ON' : 'OFF'}
+                </button>
+              </div>
+              <div className="grid sm:grid-cols-4 gap-2">
+                <select value={hyAiSubject} onChange={(e) => setHyAiSubject(e.target.value)} className="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50 sm:col-span-1">
+                  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name}</option>)}
+                </select>
+                <input value={hyAiTopic} onChange={(e) => setHyAiTopic(e.target.value)} placeholder="Topic (optional) e.g. Nephrology" className="border border-slate-300 rounded-xl px-3 py-2 text-xs bg-slate-50 sm:col-span-2" />
+                <select value={hyAiCount} onChange={(e) => setHyAiCount(Number(e.target.value))} className="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50">
+                  {[4, 6, 8, 10].map(n => <option key={n} value={n}>{n} cards</option>)}
+                </select>
+              </div>
+              <button onClick={generateAiHighYield} disabled={hyAiLoading} className="w-full py-2.5 rounded-xl bg-indigo-600 disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2">
+                {hyAiLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
+                <span>{hyAiLoading ? 'Writing high-yield cards…' : 'Generate High-Yield Cards'}</span>
+              </button>
+              {hyAiNote && <p className="text-xs font-semibold text-slate-700">{hyAiNote}</p>}
+              {(() => {
+                const topics = [...new Set(highYieldNotes.filter(n => hySubjectFilter === 'All' || n.subject === hySubjectFilter).map(n => n.topic))];
+                return topics.length > 1 && (
+                  <div className="flex gap-2 flex-wrap pt-1">
+                    {['All', ...topics].map(t => (
+                      <button key={t} onClick={() => setHyTopic(t)} className={`px-3 py-1 rounded-full text-[11px] font-bold border ${hyTopic === t ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}>{t}</button>
+                    ))}
+                  </div>
+                );
+              })()}
+            </div>
+
+            {/* Add High-Yield Note Form */}
+            {showHyForm && (
+              <form onSubmit={handleAddHighYield} className="bg-white p-5 rounded-2xl border-2 border-indigo-200 shadow-sm space-y-4">
+                <h3 className="font-bold text-slate-900 text-base">Create Custom High-Yield Flashcard</h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Subject</label>
+                    <select
+                      value={hyForm.subject}
+                      onChange={(e) => setHyForm({ ...hyForm, subject: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    >
+                      {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Sub-Topic</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Cardiology, Cranial Nerves..."
+                      value={hyForm.topic}
+                      onChange={(e) => setHyForm({ ...hyForm, topic: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Card Title *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g., Nephrotic vs Nephritic Syndrome"
+                      value={hyForm.title}
+                      onChange={(e) => setHyForm({ ...hyForm, title: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Classic Buzzwords / Triads</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., RBC casts, Smoky urine, Periorbital edema"
+                      value={hyForm.buzzwords}
+                      onChange={(e) => setHyForm({ ...hyForm, buzzwords: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Gold Standard Investigation</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Renal Biopsy with Immunofluorescence"
+                      value={hyForm.goldStandard}
+                      onChange={(e) => setHyForm({ ...hyForm, goldStandard: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-600 mb-1">Treatment / Drug of Choice</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., Corticosteroids (Minimal Change Disease)"
+                      value={hyForm.treatmentOfChoice}
+                      onChange={(e) => setHyForm({ ...hyForm, treatmentOfChoice: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">High-Yield One-Liner Pearl *</label>
+                  <textarea
+                    required
+                    rows={2}
+                    placeholder="Key exam takeaway..."
+                    value={hyForm.pearl}
+                    onChange={(e) => setHyForm({ ...hyForm, pearl: e.target.value })}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowHyForm(false)}
+                    className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    Save High-Yield Card
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* High Yield Cards Grid */}
+            <div className="grid md:grid-cols-2 gap-4">
+              {filteredHighYield.map(note => (
+                <div key={note.id} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                        {note.subject}
+                      </span>
+                      <span className="flex items-center gap-2"><span className="text-xs font-semibold text-slate-500">{note.topic}</span><button type="button" title="Delete card" onClick={() => setHighYieldNotes(p => p.filter(n => n.id !== note.id))} className="text-slate-400 hover:text-rose-500"><Trash2 className="w-3.5 h-3.5" /></button></span>
+                    </div>
+
+                    <h3 className="text-base font-extrabold text-slate-900">{note.title}</h3>
+
+                    <div className="space-y-2 text-xs sm:text-sm">
+                      <div className="bg-amber-50 border border-amber-200/80 p-2.5 rounded-xl">
+                        <span className="font-bold text-amber-900">Buzzwords: </span>
+                        <span className="text-amber-950">{note.buzzwords}</span>
+                      </div>
+                      <div className="bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl">
+                        <span className="font-bold text-slate-800">Gold Standard: </span>
+                        <span className="text-slate-700">{note.goldStandard}</span>
+                      </div>
+                      <div className="bg-emerald-50 border border-emerald-200/80 p-2.5 rounded-xl">
+                        <span className="font-bold text-emerald-900">Tx / DOC: </span>
+                        <span className="text-emerald-950">{note.treatmentOfChoice}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div onClick={() => setHyRevealed(r => ({ ...r, [note.id]: true }))} className={`pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 ${hyRecall && !hyRevealed[note.id] ? 'mx-blur cursor-pointer' : ''}`}>
+                    <strong className="text-indigo-700">Exam Pearl: </strong>
+                    {note.pearl}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* =========================================================
+            TAB 4: AI QUESTION GENERATOR (GEMINI POWERED)
+           ========================================================= */}
+        {activeTab === 'ai_gen' && (
+          <div className="space-y-5 max-w-3xl mx-auto">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-extrabold text-slate-900">AI Clinical Vignette Generator</h2>
+                  <p className="text-xs text-slate-500">Generates board-style MCQs with full distractor analysis</p>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Target Subject</label>
+                  <select
+                    value={aiSubject}
+                    onChange={(e) => setAiSubject(e.target.value)}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-slate-50"
+                  >
+                    {SUBJECTS.map(s => (
+                      <option key={s.id} value={s.name}>{s.icon} {s.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">Specific Topic (Optional)</label>
+                  <input
+                    type="text"
+                    value={aiTopic}
+                    onChange={(e) => setAiTopic(e.target.value)}
+                    placeholder="e.g., Acute Pancreatitis, Brachial Plexus..."
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-slate-50"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={generateAiQuestion}
+                disabled={aiLoading}
+                className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
+              >
+                {aiLoading ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <span>Crafting Clinical Case & Distractors...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Generate New MECEE-PG Question</span>
+                  </>
+                )}
+              </button>
+
+              <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-3">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <span className="text-xs font-bold uppercase text-indigo-700">Batch mode · auto-saves to Q-Bank</span>
+                  <select value={aiBatchN} onChange={(e) => setAiBatchN(Number(e.target.value))} className="border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white">
+                    {[5, 10, 15].map(n => <option key={n} value={n}>{n} questions</option>)}
+                  </select>
+                </div>
+                <button onClick={generateAiBatch} disabled={aiBatchLoading} className="w-full py-2.5 rounded-xl bg-indigo-600 disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2">
+                  {aiBatchLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  <span>{aiBatchLoading ? 'Generating batch…' : `Generate ${aiBatchN} & Save`}</span>
+                </button>
+                {aiBatchNote && <p className="text-xs font-semibold text-slate-700">{aiBatchNote}</p>}
+              </div>
+
+              {aiError && (
+                <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{aiError}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Generated Question Preview (Neutral until answered!) */}
+            {aiGeneratedQuestion && (
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-lg">
+                    AI Generated • {aiGeneratedQuestion.subject}
+                  </span>
+                  <button
+                    onClick={saveAiQuestionToBank}
+                    disabled={aiSavedNotice}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 ${
+                      aiSavedNotice
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-slate-900 text-white hover:bg-slate-800'
+                    }`}
+                  >
+                    <CheckCircle className="w-3.5 h-3.5" />
+                    <span>{aiSavedNotice ? 'Saved to Q-Bank' : 'Save to Q-Bank'}</span>
+                  </button>
+                </div>
+
+                <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                  {aiGeneratedQuestion.stem}
+                </p>
+
+                <div className="space-y-3">
+                  {aiGeneratedQuestion.options.map((opt, idx) =>
+                    renderOptionCard(
+                      opt,
+                      idx,
+                      aiSelectedOption,
+                      aiGeneratedQuestion.correctIndex,
+                      (chosen) => setAiSelectedOption(chosen),
+                      true
+                    )
+                  )}
+                </div>
+
+                {aiSelectedOption !== null && (
+                  <div className="pt-4 border-t border-slate-200 space-y-3">
+                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-slate-800">
+                      <strong className="block text-emerald-900 mb-1">Explanation:</strong>
+                      {aiGeneratedQuestion.explanation}
+                    </div>
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs sm:text-sm">
+                      <strong className="block text-slate-700 uppercase text-xs">Why Other Options Are Incorrect:</strong>
+                      {aiGeneratedQuestion.options.map((_, idx) => {
+                        if (idx === aiGeneratedQuestion.correctIndex) return null;
+                        const letters = ['A', 'B', 'C', 'D'];
+                        return (
+                          <p key={idx} className="text-slate-700">
+                            <span className="font-bold text-rose-600">Option {letters[idx]}: </span>
+                            {aiGeneratedQuestion.distractors[idx]}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* =========================================================
+            TAB 5: CUSTOM Q-BANK BUILDER & JSON IMPORT/EXPORT
+           ========================================================= */}
+        {activeTab === 'qbank' && (
+          <div className="grid lg:grid-cols-3 gap-6">
+            {/* Left 2 Columns: Manual Entry Form */}
+            <form onSubmit={handleAddCustomQuestion} className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg font-extrabold text-slate-900">Add Custom MCQ to Q-Bank</h2>
+                <span className="text-xs font-semibold text-slate-500">Total Stored: {questions.length}</span>
+              </div>
+
+              {qBankBanner && (
+                <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold">
+                  {qBankBanner}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subject</label>
+                <select
+                  value={newQSubject}
+                  onChange={(e) => setNewQSubject(e.target.value)}
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-slate-50"
+                >
+                  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Clinical Stem / Question *</label>
+                <textarea
+                  required
+                  rows={3}
+                  value={newQStem}
+                  onChange={(e) => setNewQStem(e.target.value)}
+                  placeholder="Enter clinical vignette or direct question..."
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <label className="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer Selection *</label>
+                {['A', 'B', 'C', 'D'].map((letter, idx) => (
+                  <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="correctOptionRadio"
+                        checked={newQCorrect === idx}
+                        onChange={() => setNewQCorrect(idx)}
+                        className="w-4 h-4 text-indigo-600"
+                      />
+                      <span className="font-bold text-xs text-slate-700">Option {letter} {newQCorrect === idx && '(Correct Answer)'}</span>
+                    </div>
+                    <input
+                      type="text"
+                      required
+                      value={newQOpts[idx]}
+                      onChange={(e) => {
+                        const copy = [...newQOpts];
+                        copy[idx] = e.target.value;
+                        setNewQOpts(copy);
+                      }}
+                      placeholder={`Enter text for Option ${letter}`}
+                      className="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
+                    />
+                    {newQCorrect !== idx && (
+                      <input
+                        type="text"
+                        value={newQDistractors[idx]}
+                        onChange={(e) => {
+                          const copy = [...newQDistractors];
+                          copy[idx] = e.target.value;
+                          setNewQDistractors(copy);
+                        }}
+                        placeholder={`Optional: Why is Option ${letter} incorrect?`}
+                        className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white text-slate-600"
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Detailed Explanation</label>
+                <textarea
+                  rows={2}
+                  value={newQExplanation}
+                  onChange={(e) => setNewQExplanation(e.target.value)}
+                  placeholder="Explain the core medical concept behind the right answer..."
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm"
+              >
+                Add Question to Q-Bank
+              </button>
+            </form>
+
+            {/* Right Column: Bulk Import / Export & Backup */}
+            <div className="space-y-5">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <h3 className="font-extrabold text-slate-900 text-base">Bulk Share & Backup (JSON)</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Export your entire question bank to share with friends on WhatsApp/Telegram, or import a JSON question file.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleExportJson}
+                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Export Q-Bank (.JSON)</span>
+                </button>
+
+                <label className="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                  <Upload className="w-4 h-4" />
+                  <span>Bulk Import (.JSON, multi-file)</span>
+                  <input type="file" accept=".json" multiple onChange={handleImportJson} className="hidden" />
+                </label>
+                <p className="text-[11px] text-slate-500">Select several files at once. Accepts an array or {"{questions:[...]}"}; answer as index, letter or text. Duplicates are skipped; missing subjects use the one chosen in the form.</p>
+                <textarea
+                  rows={4}
+                  value={pasteJson}
+                  onChange={(e) => setPasteJson(e.target.value)}
+                  placeholder="…or paste JSON here (e.g. from ChatGPT / Gemini)"
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono"
+                />
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={handlePasteImport} disabled={!pasteJson.trim()} className="py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40">Import Pasted</button>
+                  <button type="button" onClick={downloadTemplate} className="py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">Get Template</button>
+                </div>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+                <h3 className="font-extrabold text-slate-900 text-sm">MECEE-PG Blueprint</h3>
+                <div className="space-y-2 text-xs text-slate-600">
+                  <div className="flex justify-between py-1 border-b border-slate-100">
+                    <span>Clinical Subjects</span>
+                    <span className="font-bold text-slate-900">115 Marks</span>
+                  </div>
+                  <div className="flex justify-between py-1 border-b border-slate-100">
+                    <span>Basic Medical Sciences</span>
+                    <span className="font-bold text-slate-900">75 Marks</span>
+                  </div>
+                  <div className="flex justify-between py-1">
+                    <span>CPD, Ethics & BCLS</span>
+                    <span className="font-bold text-slate-900">10 Marks</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* =========================================================
+            TAB 6: PERFORMANCE ANALYTICS
+           ========================================================= */}
+        {activeTab === 'analytics' && (
+          <div className="space-y-6">
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                <div>
+                  <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <Award className="w-6 h-6 text-indigo-600" />
+                    <span>MECEE-PG Readiness Analytics</span>
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">Cumulative tracking across Practice & Timed Exam sessions</p>
+                </div>
+                <button
+                  onClick={resetAnalytics}
+                  className="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold flex items-center gap-1.5 self-start"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Reset Stats</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-xs font-bold text-slate-500 uppercase">Total Attempted</span>
+                  <span className="block text-2xl font-extrabold text-slate-900 mt-1">{stats.attempted}</span>
+                </div>
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <span className="text-xs font-bold text-emerald-700 uppercase">Correct</span>
+                  <span className="block text-2xl font-extrabold text-emerald-700 mt-1">{stats.correct}</span>
+                </div>
+                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                  <span className="text-xs font-bold text-rose-700 uppercase">Incorrect</span>
+                  <span className="block text-2xl font-extrabold text-rose-700 mt-1">{stats.wrong}</span>
+                </div>
+                <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+                  <span className="text-xs font-bold text-indigo-700 uppercase">Accuracy</span>
+                  <span className="block text-2xl font-extrabold text-indigo-700 mt-1">
+                    {stats.attempted > 0 ? Math.round((stats.correct / stats.attempted) * 100) : 0}%
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Subject Breakdown Table */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <h3 className="font-extrabold text-slate-900 text-base">Subject-Wise Accuracy & MECEE Weightage</h3>
+              <div className="space-y-3">
+                {SUBJECTS.map(subj => {
+                  const sData = stats.bySubject[subj.name] || { attempted: 0, correct: 0 };
+                  const pct = sData.attempted > 0 ? Math.round((sData.correct / sData.attempted) * 100) : 0;
+                  return (
+                    <div key={subj.id} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <span className="font-semibold text-slate-800">
+                          {subj.icon} {subj.name} <span className="text-slate-400 font-normal">(Wt: {subj.weight})</span>
+                        </span>
+                        <span className="font-bold text-slate-700">
+                          {sData.correct}/{sData.attempted} ({pct}%)
+                        </span>
+                      </div>
+                      <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${
+                            pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-indigo-500'
+                          }`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
