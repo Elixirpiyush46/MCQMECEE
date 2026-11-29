@@ -4,7 +4,7 @@ import {
   Sparkles, ChevronRight, Clock, ShieldAlert, BookMarked, Search, 
   FilePlus, RefreshCw, Trash2, Download, Upload, AlertCircle, Award, Zap, Play, RotateCcw, Moon, Sun, Key, Flame, EyeOff, Bookmark
 } from 'lucide-react';
-
+import questionBankData from './questionbank.json';
 // --- SUBJECT DEFINITIONS WITH MECEE PG WEIGHTAGE ---
 const SUBJECT_CATEGORIES = {
   BASIC_SCIENCES: "Basic Medical Sciences",
@@ -354,17 +354,33 @@ export default function App() {
   return <AppErrorBoundary><AppInner /></AppErrorBoundary>;
 }
 
+const rawList = Array.isArray(questionBankData)
+  ? questionBankData
+  : Array.isArray(questionBankData?.questions)
+  ? questionBankData.questions
+  : [];
+
+const DEFAULT_QUESTIONS = rawList.map((q, idx) => ({
+  id: q.id || `bank-${idx + 1}`,
+  subject: q.subject || 'Internal Medicine & Allied',
+  stem: q.stem || q.question || '',
+  options: Array.isArray(q.options) ? q.options : [],
+  correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : 0,
+  explanation: q.explanation || '',
+  distractors: q.distractors || {}
+}));
 function AppInner() {
   // Navigation & Global State
   const [activeTab, setActiveTab] = useState('practice'); // practice, exam, ai_gen, qbank, high_yield, analytics
-  const [questions, setQuestions] = useState(() => {
-    try {
-      const saved = localStorage.getItem('mecee_questions_v2');
-      return saved ? JSON.parse(saved) : INITIAL_QUESTIONS;
-    } catch {
-      return INITIAL_QUESTIONS;
-    }
-  });
+ const [questions, setQuestions] = useState(() => {
+  try {
+    const saved = localStorage.getItem('mecee_questions_v3');
+    const parsed = saved ? JSON.parse(saved) : null;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_QUESTIONS;
+  } catch {
+    return DEFAULT_QUESTIONS;
+  }
+});
 
   const [highYieldNotes, setHighYieldNotes] = useState(() => {
     try {
@@ -387,7 +403,7 @@ function AppInner() {
   // Save state changes to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('mecee_questions_v2', JSON.stringify(questions));
+      localStorage.setItem('mecee_questions_v3', JSON.stringify(questions));
     } catch (e) {
       console.error(e);
     }
