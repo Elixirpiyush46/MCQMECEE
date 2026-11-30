@@ -398,6 +398,9 @@ const DEFAULT_QUESTIONS = rawList.map((q, idx) => ({
   explanation: q.explanation || '',
   distractors: q.distractors || {}
 }));
+
+const CORE_QUESTION_IDS = new Set(DEFAULT_QUESTIONS.map((q) => String(q.id)));
+
 function QBankBuilderTab({
   SUBJECTS,
   questions,
@@ -427,9 +430,9 @@ function QBankBuilderTab({
   const letters = ['A', 'B', 'C', 'D'];
   const customOrImported = questions.filter(
     (q) => String(q.id).startsWith('custom-') || String(q.id).startsWith('imp-')
-    );
-     const visibleManageableQuestions = (manageableQuestions || []).filter(
-  (q) => String(q.id).startsWith('custom-') || String(q.id).startsWith('imp-')
+  );
+  const visibleManageableQuestions = (manageableQuestions || []).filter(
+    (q) => String(q.id).startsWith('custom-') || String(q.id).startsWith('imp-')
   );
 
   return (
@@ -547,97 +550,98 @@ function QBankBuilderTab({
         {children}
       </div>
 
- {/* Manage Custom & Uploaded Questions */}
+      {/* Manage Custom & Uploaded Questions */}
       {/* Admin Question List: Collapsed by default until title is clicked */}
-         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
-  <button
-    type="button"
-    onClick={() => setShowCustomQuestionsList((prev) => !prev)}
-    className="w-full flex items-center justify-between gap-2 text-left group"
-  >
-    <div>
-      <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition">
-        Custom & Uploaded Questions ({visibleManageableQuestions.length})
-      </h3>
-      <p className="text-xs text-slate-500">
-        {isAdmin
-          ? (showCustomQuestionsList ? 'Click title to collapse list.' : 'Click title to view questions, open the Edit window, or Delete.')
-          : (showCustomQuestionsList ? 'Click title to collapse your uploaded questions.' : 'Click title to view, edit, or delete only questions you uploaded.')}
-      </p>
-    </div>
-    <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 shrink-0">
-      {showCustomQuestionsList ? 'Hide' : 'Show'}
-    </span>
-  </button>
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
+        <button
+          type="button"
+          onClick={() => setShowCustomQuestionsList((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 text-left group"
+        >
+          <div>
+            <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition">
+              Custom & Uploaded Questions ({visibleManageableQuestions.length})
+            </h3>
+            <p className="text-xs text-slate-500">
+              {isAdmin
+                ? (showCustomQuestionsList ? 'Click title to collapse list.' : 'Click title to view questions, open the Edit window, or Delete.')
+                : (showCustomQuestionsList ? 'Click title to collapse your uploaded questions.' : 'Click title to view, edit, or delete only questions you uploaded.')}
+            </p>
+          </div>
+          <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+            {showCustomQuestionsList ? 'Hide' : 'Show'}
+          </span>
+        </button>
 
-  {showCustomQuestionsList && (
-    visibleManageableQuestions.length === 0 ? (
-      <p className="text-xs text-slate-500 py-2">
-        No manageable custom or imported questions yet.
-      </p>
-    ) : (
-      <div className="space-y-3 max-h-96 overflow-y-auto pr-1 pt-2 border-t border-slate-100">
-        {visibleManageableQuestions.map((q) => {
-          const letters = ['A', 'B', 'C', 'D'];
-          return (
-            <div
-              key={q.id}
-              className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
-                    {q.subject}
-                  </span>
-                  <p className="text-sm font-bold text-slate-900">{q.stem}</p>
-                </div>
-                {canEditOrDeleteQuestion?.(q) && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => startEditQuestion(q)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteQuestion(q.id)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
-                {(q.options || []).map((opt, idx) => {
-                  const isRight = q.correctIndex === idx;
-                  return (
-                    <div
-                      key={idx}
-                      className={`px-2.5 py-1.5 rounded-lg border ${
-                        isRight
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-                          : 'bg-white border-slate-200 text-slate-700'
-                      }`}
-                    >
-                      {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
+        {showCustomQuestionsList && (
+          visibleManageableQuestions.length === 0 ? (
+            <p className="text-xs text-slate-500 py-2">
+              No manageable custom or imported questions yet.
+            </p>
+          ) : (
+            <div className="space-y-3 max-h-96 overflow-y-auto pr-1 pt-2 border-t border-slate-100">
+              {visibleManageableQuestions.map((q) => {
+                const letters = ['A', 'B', 'C', 'D'];
+                return (
+                  <div
+                    key={q.id}
+                    className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                          {q.subject}
+                        </span>
+                        <p className="text-sm font-bold text-slate-900">{q.stem}</p>
+                      </div>
+                      {canEditOrDeleteQuestion?.(q) && (
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => startEditQuestion(q)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteQuestion(q.id)}
+                            className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      )}
                     </div>
-                  );
-                })}
-              </div>
+
+                    <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                      {(q.options || []).map((opt, idx) => {
+                        const isRight = q.correctIndex === idx;
+                        return (
+                          <div
+                            key={idx}
+                            className={`px-2.5 py-1.5 rounded-lg border ${
+                              isRight
+                                ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                                : 'bg-white border-slate-200 text-slate-700'
+                            }`}
+                          >
+                            {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
+          )
+        )}
       </div>
-    )
-  )}
-</div>
     </div>
   );
 }
+
 function AppInner() {
   // Navigation & Global State
   const [authUser, setAuthUser] = useState(null);
@@ -680,11 +684,32 @@ function AppInner() {
     try {
       const saved = localStorage.getItem('mecee_questions_v3');
       const parsed = saved ? JSON.parse(saved) : null;
-      return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_QUESTIONS;
+      if (Array.isArray(parsed) && parsed.length >= DEFAULT_QUESTIONS.length) {
+        return parsed;
+      }
+      return DEFAULT_QUESTIONS;
     } catch {
       return DEFAULT_QUESTIONS;
     }
   });
+
+  useEffect(() => {
+    if (DEFAULT_QUESTIONS.length > 0) {
+      setLocalQuestions((prev) => {
+        if (!Array.isArray(prev) || prev.length < DEFAULT_QUESTIONS.length) {
+          const prevById = new Map((prev || []).map((q) => [String(q.id), q]));
+          const merged = DEFAULT_QUESTIONS.map((q) => ({
+            ...q,
+            ...(prevById.get(String(q.id)) || {})
+          }));
+          const defaultIds = new Set(DEFAULT_QUESTIONS.map((q) => String(q.id)));
+          const extras = (prev || []).filter((q) => !defaultIds.has(String(q.id)));
+          return [...merged, ...extras];
+        }
+        return prev;
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const qRef = query(collection(db, 'questions'), orderBy('createdAt', 'desc'));
@@ -721,22 +746,22 @@ function AppInner() {
       cloudQuestions.map((q) => String(q.stem || '').trim().toLowerCase()).filter(Boolean)
     );
     const localOnly = localQuestions.filter((q) => {
-      const isUploaded =
-        String(q.id).startsWith('custom-') ||
-        String(q.id).startsWith('imp-') ||
-        (q.createdBy && q.createdBy !== 'admin');
-      if (isUploaded) return false;
       const stemKey = String(q.stem || '').trim().toLowerCase();
       return !cloudIds.has(String(q.id)) && (!stemKey || !cloudStems.has(stemKey));
     });
     return [...cloudQuestions, ...localOnly];
   }, [cloudQuestions, localQuestions]);
 
-  const isUserUploaded = (q) =>
-    Boolean(q?.isCloud) ||
-    String(q?.id).startsWith('custom-') ||
-    String(q?.id).startsWith('imp-') ||
-    (q?.createdBy && q.createdBy !== 'admin');
+  const isUserUploaded = (q) => {
+    const id = String(q?.id || '');
+    if (CORE_QUESTION_IDS.has(id)) return false;
+    return (
+      Boolean(q?.isCloud) ||
+      id.startsWith('custom-') ||
+      id.startsWith('imp-') ||
+      (q?.createdBy && q.createdBy !== 'admin')
+    );
+  };
 
   const studyQuestions = coreOnlyMode
     ? questions.filter((q) => !isUserUploaded(q))
@@ -887,7 +912,6 @@ function AppInner() {
     setHyReview(false);
     setHyShow(false);
   }, [userScope]);
-
   // Save local core/seed questions to localStorage
   useEffect(() => {
     try {
@@ -956,21 +980,7 @@ function AppInner() {
     } catch (e) { console.error(e); }
   }, [missed, bookmarks, hySrs, userScope]);
   useEffect(() => { try { navigator.storage?.persist?.(); } catch (e) { console.error(e); } }, []);
-  useEffect(() => { // load permanent seed bank from /questionBank.json (works on Vite, GitHub Pages, etc.)
-    if (typeof fetch !== 'function') return;
-    fetch('./questionBank.json', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(seed => {
-        if (!seed) return;
-        if (Array.isArray(seed.questions) && seed.questions.length) setLocalQuestions(prev => mergeSeed(prev, seed.questions, [], true));
-        if (Array.isArray(seed.highYield) && seed.highYield.length) {
-          let del = [];
-          try { del = JSON.parse(localStorage.getItem(scopedKey('mecee_hy_deleted_v1')) || '[]'); } catch { /* ignore */ }
-          setHighYieldNotes(prev => mergeSeed(prev, seed.highYield, del));
-        }
-      })
-      .catch(() => {});
-  }, [userScope]);
+
   const toggleBookmark = (id) => setBookmarks(b => (b.includes(id) ? b.filter(x => x !== id) : [...b, id]));
   const rateHy = (id, grade) => { // 0 Again, 1 Hard, 2 Good, 3 Easy  (Leitner boxes: 0,1,3,7,14,30 days)
     setHySrs(sr => {
@@ -987,7 +997,7 @@ function AppInner() {
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null); // Remains null until user taps an option
 
- const filteredPracticeQuestions = useMemo(() => {
+  const filteredPracticeQuestions = useMemo(() => {
     let pool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
     if (practiceMode === 'missed') pool = pool.filter(q => missed[q.id]);
     if (practiceMode === 'bookmarked') pool = pool.filter(q => bookmarks.includes(q.id));
@@ -995,7 +1005,7 @@ function AppInner() {
   }, [studyQuestions, practiceSubject, practiceMode, missed, bookmarks]);
 
   const activeQuestion = filteredPracticeQuestions[currentQIndex] || filteredPracticeQuestions[0];
-const hasInitializedRandomRef = useRef(false);
+  const hasInitializedRandomRef = useRef(false);
   useEffect(() => {
     if (!hasInitializedRandomRef.current && filteredPracticeQuestions.length > 0) {
       const randomIdx = Math.floor(Math.random() * filteredPracticeQuestions.length);
@@ -1006,14 +1016,14 @@ const hasInitializedRandomRef = useRef(false);
   }, [filteredPracticeQuestions.length]);
 
   const handlePracticeSubjectChange = (subj) => {
-  setPracticeSubject(subj);
-  let nextPool = subj === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === subj);
-  if (practiceMode === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
-  if (practiceMode === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
-  const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
-  setCurrentQIndex(randomIdx);
-  setSelectedOption(null);
-};
+    setPracticeSubject(subj);
+    let nextPool = subj === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === subj);
+    if (practiceMode === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
+    if (practiceMode === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
+    const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
+    setCurrentQIndex(randomIdx);
+    setSelectedOption(null);
+  };
 
   const handleSelectPracticeOption = (idx) => {
     if (selectedOption !== null || !activeQuestion) return; // Prevent re-answering
@@ -1040,7 +1050,7 @@ const hasInitializedRandomRef = useRef(false);
     });
   };
 
- const handleNextPracticeQuestion = () => {
+  const handleNextPracticeQuestion = () => {
     const mastered = practiceMode === 'missed' && activeQuestion && selectedOption === activeQuestion.correctIndex;
     setSelectedOption(null);
 
@@ -1062,7 +1072,8 @@ const hasInitializedRandomRef = useRef(false);
     }
     setCurrentQIndex(randomIdx);
   };
- // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
+
+  // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
   useEffect(() => {
     if (activeTab !== 'practice') return;
     const h = (e) => {
