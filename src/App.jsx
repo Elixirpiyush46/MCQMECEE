@@ -547,7 +547,7 @@ function QBankBuilderTab({
         {children}
       </div>
 
-      {/* Manage Custom & Uploaded Questions */}
+ {/* Manage Custom & Uploaded Questions */}
       {/* Admin Question List: Collapsed by default until title is clicked */}
          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
   <button
@@ -675,7 +675,8 @@ function AppInner() {
   };
 
   const [activeTab, setActiveTab] = useState('practice'); // practice, exam, ai_gen, qbank, high_yield, analytics
-  const [questions, setQuestions] = useState(() => {
+  const [cloudQuestions, setCloudQuestions] = useState([]);
+  const [localQuestions, setLocalQuestions] = useState(() => {
     try {
       const saved = localStorage.getItem('mecee_questions_v3');
       const parsed = saved ? JSON.parse(saved) : null;
@@ -685,10 +686,57 @@ function AppInner() {
     }
   });
 
+  useEffect(() => {
+    const qRef = query(collection(db, 'questions'), orderBy('createdAt', 'desc'));
+    const unsub = onSnapshot(
+      qRef,
+      (snapshot) => {
+        const list = snapshot.docs.map((d) => {
+          const data = d.data() || {};
+          return {
+            id: d.id,
+            subject: data.subject || 'Internal Medicine & Allied',
+            stem: data.stem || '',
+            options: Array.isArray(data.options) ? data.options : [],
+            correctIndex: typeof data.correctIndex === 'number' ? data.correctIndex : 0,
+            explanation: data.explanation || '',
+            distractors: data.distractors || {},
+            createdBy: data.createdBy || '',
+            createdByName: data.createdByName || 'Peer Contributor',
+            isCloud: true
+          };
+        });
+        setCloudQuestions(list);
+      },
+      (err) => {
+        console.error('Firestore questions listener failed:', err);
+      }
+    );
+    return () => unsub();
+  }, []);
+
+  const questions = useMemo(() => {
+    const cloudIds = new Set(cloudQuestions.map((q) => String(q.id)));
+    const cloudStems = new Set(
+      cloudQuestions.map((q) => String(q.stem || '').trim().toLowerCase()).filter(Boolean)
+    );
+    const localOnly = localQuestions.filter((q) => {
+      const isUploaded =
+        String(q.id).startsWith('custom-') ||
+        String(q.id).startsWith('imp-') ||
+        (q.createdBy && q.createdBy !== 'admin');
+      if (isUploaded) return false;
+      const stemKey = String(q.stem || '').trim().toLowerCase();
+      return !cloudIds.has(String(q.id)) && (!stemKey || !cloudStems.has(stemKey));
+    });
+    return [...cloudQuestions, ...localOnly];
+  }, [cloudQuestions, localQuestions]);
+
   const isUserUploaded = (q) =>
-    String(q.id).startsWith('custom-') ||
-    String(q.id).startsWith('imp-') ||
-    (q.createdBy && q.createdBy !== 'admin');
+    Boolean(q?.isCloud) ||
+    String(q?.id).startsWith('custom-') ||
+    String(q?.id).startsWith('imp-') ||
+    (q?.createdBy && q.createdBy !== 'admin');
 
   const studyQuestions = coreOnlyMode
     ? questions.filter((q) => !isUserUploaded(q))
@@ -840,14 +888,14 @@ function AppInner() {
     setHyShow(false);
   }, [userScope]);
 
-  // Save state changes to localStorage
+  // Save local core/seed questions to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem('mecee_questions_v3', JSON.stringify(questions));
+      localStorage.setItem('mecee_questions_v3', JSON.stringify(localQuestions));
     } catch (e) {
       console.error(e);
     }
-  }, [questions]);
+  }, [localQuestions]);
 
   useEffect(() => {
     try {
@@ -914,7 +962,7 @@ function AppInner() {
       .then(r => (r.ok ? r.json() : null))
       .then(seed => {
         if (!seed) return;
-        if (Array.isArray(seed.questions) && seed.questions.length) setQuestions(prev => mergeSeed(prev, seed.questions, [], true));
+        if (Array.isArray(seed.questions) && seed.questions.length) setLocalQuestions(prev => mergeSeed(prev, seed.questions, [], true));
         if (Array.isArray(seed.highYield) && seed.highYield.length) {
           let del = [];
           try { del = JSON.parse(localStorage.getItem(scopedKey('mecee_hy_deleted_v1')) || '[]'); } catch { /* ignore */ }
@@ -1014,8 +1062,7 @@ const hasInitializedRandomRef = useRef(false);
     }
     setCurrentQIndex(randomIdx);
   };
-
-  // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
+ // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
   useEffect(() => {
     if (activeTab !== 'practice') return;
     const h = (e) => {
@@ -1209,9 +1256,8 @@ Requirements:
 
         const parsed = JSON.parse(rawJson);
         const formattedQ = {
-          id: `ai-${Date.now()}`,
           createdByName: currentUserName || 'AI Generator',
-          createdBy: currentUserId || 'ai',
+          createdBy: currentUserId || '',
           subject: aiSubject,
           stem: parsed.stem,
           options: parsed.options.slice(0, 4),
@@ -1238,10 +1284,28 @@ Requirements:
     setAiLoading(false);
   };
 
-  const saveAiQuestionToBank = () => {
+  const saveAiQuestionToBank = async () => {
     if (!aiGeneratedQuestion || aiSavedNotice) return;
-    setQuestions(prev => [aiGeneratedQuestion, ...prev]);
-    setAiSavedNotice(true);
+    const uid = user?.uid || currentUserId;
+    const authorName = user?.displayName || currentUserName;
+    if (!uid) return alert('Please sign in with Google to save to the shared Q-Bank.');
+    try {
+      await addDoc(collection(db, 'questions'), {
+        subject: aiGeneratedQuestion.subject,
+        stem: aiGeneratedQuestion.stem,
+        options: aiGeneratedQuestion.options,
+        correctIndex: aiGeneratedQuestion.correctIndex,
+        explanation: aiGeneratedQuestion.explanation,
+        distractors: aiGeneratedQuestion.distractors || {},
+        createdBy: uid,
+        createdByName: authorName,
+        createdAt: serverTimestamp()
+      });
+      setAiSavedNotice(true);
+    } catch (err) {
+      console.error('Failed to save AI question:', err);
+      alert('Failed to save to cloud: ' + (err?.message || err));
+    }
   };
 
 // --- CUSTOM Q-BANK BUILDER STATE ---
@@ -1253,10 +1317,10 @@ Requirements:
   const [newQDistractors, setNewQDistractors] = useState(['', '', '', '']);
   const [qBankBanner, setQBankBanner] = useState('');
   const [editingQId, setEditingQId] = useState(null);
-const [editQDraft, setEditQDraft] = useState(null);
-const [showCustomQuestionsList, setShowCustomQuestionsList] = useState(false);
+  const [editQDraft, setEditQDraft] = useState(null);
+  const [showCustomQuestionsList, setShowCustomQuestionsList] = useState(false);
 
-  const handleAddCustomQuestion = (e) => {
+  const handleAddCustomQuestion = async (e) => {
     e.preventDefault();
     if (!newQStem.trim() || newQOpts.some(o => !o.trim())) {
       setQBankBanner('Please fill in the question stem and all 4 options.');
@@ -1266,44 +1330,57 @@ const [showCustomQuestionsList, setShowCustomQuestionsList] = useState(false);
       setQBankBanner('Please explicitly select which option (A, B, C, or D) is correct.');
       return;
     }
-    const created = {
-      id: `custom-${Date.now()}`,
-      createdByName: currentUserName,
-      createdBy: currentUserId,
-      subject: newQSubject,
-      stem: newQStem.trim(),
-      options: newQOpts.map(o => o.trim()),
-      correctIndex: Number(newQCorrect),
-      explanation: newQExplanation.trim() || 'High-yield concept added to custom Q-Bank.',
-      distractors: {
-        0: newQDistractors[0].trim() || 'Incorrect option.',
-        1: newQDistractors[1].trim() || 'Incorrect option.',
-        2: newQDistractors[2].trim() || 'Incorrect option.',
-        3: newQDistractors[3].trim() || 'Incorrect option.'
-      }
-    };
-    setQuestions(prev => [created, ...prev]);
-    setNewQStem('');
-    setNewQOpts(['', '', '', '']);
-    setNewQCorrect('');
-    setNewQExplanation('');
-    setNewQDistractors(['', '', '', '']);
-    setQBankBanner('Question added successfully to your Q-Bank!');
-    setTimeout(() => setQBankBanner(''), 4000);
+    const uid = user?.uid || currentUserId;
+    const authorName = user?.displayName || currentUserName;
+    if (!uid) {
+      setQBankBanner('Please sign in with Google to add questions to the shared Q-Bank.');
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, 'questions'), {
+        createdByName: authorName,
+        createdBy: uid,
+        subject: newQSubject,
+        stem: newQStem.trim(),
+        options: newQOpts.map(o => o.trim()),
+        correctIndex: Number(newQCorrect),
+        explanation: newQExplanation.trim() || 'High-yield concept added to custom Q-Bank.',
+        distractors: {
+          0: newQDistractors[0].trim() || 'Incorrect option.',
+          1: newQDistractors[1].trim() || 'Incorrect option.',
+          2: newQDistractors[2].trim() || 'Incorrect option.',
+          3: newQDistractors[3].trim() || 'Incorrect option.'
+        },
+        createdAt: serverTimestamp()
+      });
+      setNewQStem('');
+      setNewQOpts(['', '', '', '']);
+      setNewQCorrect('');
+      setNewQExplanation('');
+      setNewQDistractors(['', '', '', '']);
+      setQBankBanner('Question published to the shared Q-Bank!');
+      setTimeout(() => setQBankBanner(''), 4000);
+    } catch (err) {
+      console.error('Failed to add custom question:', err);
+      setQBankBanner('Could not save question to cloud: ' + (err?.message || err));
+    }
   };
-const canEditOrDeleteQuestion = (q) => {
+
+  const canEditOrDeleteQuestion = (q) => {
     if (!q) return false;
     if (isAdmin) return true;
-    return Boolean(q.createdBy && q.createdBy !== 'admin' && q.createdBy === currentUserId);
+    const activeUid = user?.uid || currentUserId;
+    return Boolean(activeUid && q.createdBy && q.createdBy !== 'admin' && q.createdBy === activeUid);
   };
 
   const manageableQuestions = isAdmin
-    ? questions
-    : questions.filter((q) => q.createdBy && q.createdBy !== 'admin' && q.createdBy === currentUserId);
+    ? questions.filter(isUserUploaded)
+    : questions.filter((q) => canEditOrDeleteQuestion(q));
 
- const startEditQuestion = (q) => {
+  const startEditQuestion = (q) => {
     if (!canEditOrDeleteQuestion(q)) {
-      setQBankBanner('Only the admin can edit core questions; other users can edit only questions they uploaded.');
+      setQBankBanner('You can edit only questions that you uploaded.');
       return;
     }
     setEditingQId(q.id);
@@ -1318,13 +1395,19 @@ const canEditOrDeleteQuestion = (q) => {
         1: q.distractors?.[1] || '',
         2: q.distractors?.[2] || '',
         3: q.distractors?.[3] || ''
-      }
+      },
+      isCloud: Boolean(q.isCloud)
     });
   };
 
-  const handleSaveEditedQuestion = (e) => {
+  const handleSaveEditedQuestion = async (e) => {
     e.preventDefault();
     if (!editQDraft || !editingQId) return;
+    const targetQ = questions.find((q) => q.id === editingQId);
+    if (!canEditOrDeleteQuestion(targetQ)) {
+      setQBankBanner('You are not authorized to edit this question.');
+      return;
+    }
     if (!editQDraft.stem.trim() || editQDraft.options.some((o) => !String(o ?? '').trim())) {
       setQBankBanner('Please fill in the question stem and all 4 options before saving.');
       return;
@@ -1334,121 +1417,160 @@ const canEditOrDeleteQuestion = (q) => {
       return;
     }
 
-    setQuestions((prev) =>
-      prev.map((q) =>
-        q.id === editingQId
-          ? {
-              ...q,
-              subject: editQDraft.subject,
-              stem: editQDraft.stem.trim(),
-              options: editQDraft.options.map((o) => String(o).trim()),
-              correctIndex: Number(editQDraft.correctIndex),
-              explanation: editQDraft.explanation.trim(),
-              distractors: {
-                0: (editQDraft.distractors?.[0] || '').trim() || 'Incorrect option.',
-                1: (editQDraft.distractors?.[1] || '').trim() || 'Incorrect option.',
-                2: (editQDraft.distractors?.[2] || '').trim() || 'Incorrect option.',
-                3: (editQDraft.distractors?.[3] || '').trim() || 'Incorrect option.'
-              }
-            }
-          : q
-      )
-    );
-    setEditingQId(null);
-    setEditQDraft(null);
-    setQBankBanner('Updated question saved to your Q-Bank.');
-    setTimeout(() => setQBankBanner(''), 4000);
-  };
+    const updatedFields = {
+      subject: editQDraft.subject,
+      stem: editQDraft.stem.trim(),
+      options: editQDraft.options.map((o) => String(o).trim()),
+      correctIndex: Number(editQDraft.correctIndex),
+      explanation: editQDraft.explanation.trim(),
+      distractors: {
+        0: (editQDraft.distractors?.[0] || '').trim() || 'Incorrect option.',
+        1: (editQDraft.distractors?.[1] || '').trim() || 'Incorrect option.',
+        2: (editQDraft.distractors?.[2] || '').trim() || 'Incorrect option.',
+        3: (editQDraft.distractors?.[3] || '').trim() || 'Incorrect option.'
+      }
+    };
 
-  const handleDeleteQuestion = (qId) => {
-    setQuestions((prev) => prev.filter((q) => q.id !== qId));
-    if (editingQId === qId) {
+    try {
+      if (targetQ?.isCloud) {
+        await updateDoc(doc(db, 'questions', editingQId), updatedFields);
+      } else {
+        setLocalQuestions((prev) =>
+          prev.map((q) => (q.id === editingQId ? { ...q, ...updatedFields } : q))
+        );
+      }
       setEditingQId(null);
       setEditQDraft(null);
+      setQBankBanner('Updated question saved.');
+      setTimeout(() => setQBankBanner(''), 4000);
+    } catch (err) {
+      console.error('Failed to update question:', err);
+      setQBankBanner('Could not update question: ' + (err?.message || err));
     }
-    setQBankBanner('Question removed from Q-Bank.');
-    setTimeout(() => setQBankBanner(''), 4000);
+  };
+
+  const handleDeleteQuestion = async (qId) => {
+    const targetQ = questions.find((q) => q.id === qId);
+    if (!canEditOrDeleteQuestion(targetQ)) {
+      setQBankBanner('You can delete only questions that you uploaded.');
+      return;
+    }
+    try {
+      if (targetQ?.isCloud) {
+        await deleteDoc(doc(db, 'questions', qId));
+      } else {
+        setLocalQuestions((prev) => prev.filter((q) => q.id !== qId));
+      }
+      if (editingQId === qId) {
+        setEditingQId(null);
+        setEditQDraft(null);
+      }
+      setQBankBanner('Question removed.');
+      setTimeout(() => setQBankBanner(''), 4000);
+    } catch (err) {
+      console.error('Failed to delete question:', err);
+      setQBankBanner('Could not delete question: ' + (err?.message || err));
+    }
   };
 
   const handleExportBackup = () => {
-  if (!isAdmin) {
-    flashBanner('Only admins can export the permanent backup.');
-    return;
-  }
-  const blob = new Blob([JSON.stringify({ format: 'mecee-backup-v1', exportedAt: new Date().toISOString(), questions, highYield: highYieldNotes }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'questionBank.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-};
+    if (!isAdmin) {
+      flashBanner('Only admins can export the permanent backup.');
+      return;
+    }
+    const blob = new Blob([JSON.stringify({ format: 'mecee-backup-v1', exportedAt: new Date().toISOString(), questions, highYield: highYieldNotes }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'questionBank.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 
   const handleExportJson = () => {
-  if (!isAdmin) {
-    flashBanner('Only admins can export the question bank.');
-    return;
-  }
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
-  const dlAnchor = document.createElement('a');
-  dlAnchor.setAttribute("href", dataStr);
-  dlAnchor.setAttribute("download", `mecee-pg-qbank-${new Date().toISOString().slice(0, 10)}.json`);
-  document.body.appendChild(dlAnchor);
-  dlAnchor.click();
-  dlAnchor.remove();
-};
+    if (!isAdmin) {
+      flashBanner('Only admins can export the question bank.');
+      return;
+    }
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", `mecee-pg-qbank-${new Date().toISOString().slice(0, 10)}.json`);
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+  };
 
-  // --- AI BATCH GENERATOR (auto-saves to Q-Bank) ---
+  // --- AI BATCH GENERATOR (auto-saves to shared Q-Bank) ---
   const [aiBatchN, setAiBatchN] = useState(5);
   const [aiBatchLoading, setAiBatchLoading] = useState(false);
   const [aiBatchNote, setAiBatchNote] = useState('');
   const generateAiBatch = async () => {
     setAiBatchLoading(true);
     setAiBatchNote('');
+    const uid = user?.uid || currentUserId;
+    const authorName = user?.displayName || currentUserName;
+    if (!uid) {
+      setAiBatchNote('Sign in with Google first to save AI questions to the shared Q-Bank.');
+      setAiBatchLoading(false);
+      return;
+    }
     try {
       const res = await callGeminiJson(
         `Generate ${aiBatchN} DISTINCT clinical-vignette style MCQs for Nepal MECEE-PG.\nSubject: ${aiSubject}\n${aiTopic.trim() ? `Topic focus: ${aiTopic.trim()}\n` : ''}Each: 4 options, one best answer, detailed explanation, and a reason why each other option is wrong (distractor0..3; for the correct index write "Correct").`,
         { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: { type: 'OBJECT', properties: Q_SCHEMA_PROPS, required: Q_REQUIRED } } }, required: ['items'] }
       );
-      const made = (res.items || []).filter(p => p.stem && Array.isArray(p.options) && p.options.length >= 4).map((p, i) => ({
-        id: `ai-${Date.now()}-${i}`,
-        
-        createdByName: currentUserName || 'AI Generator',
-        createdBy: currentUserId || 'ai',
-        subject: aiSubject,
-        stem: p.stem,
-        options: p.options.slice(0, 4),
-        correctIndex: Math.min(Math.max(0, p.correctIndex), 3),
-        explanation: p.explanation,
-        distractors: { 0: p.distractor0, 1: p.distractor1, 2: p.distractor2, 3: p.distractor3 }
-      }));
-      setQuestions(prev => [...made, ...prev]);
-      setAiBatchNote(`Added ${made.length} AI questions to ${aiSubject}. Review them in Practice.`);
+      const validItems = (res.items || []).filter(p => p.stem && Array.isArray(p.options) && p.options.length >= 4);
+      for (const p of validItems) {
+        await addDoc(collection(db, 'questions'), {
+          createdByName: authorName,
+          createdBy: uid,
+          subject: aiSubject,
+          stem: p.stem,
+          options: p.options.slice(0, 4),
+          correctIndex: Math.min(Math.max(0, p.correctIndex), 3),
+          explanation: p.explanation,
+          distractors: { 0: p.distractor0, 1: p.distractor1, 2: p.distractor2, 3: p.distractor3 },
+          createdAt: serverTimestamp()
+        });
+      }
+      setAiBatchNote(`Published ${validItems.length} AI questions to ${aiSubject}.`);
     } catch (e) {
       setAiBatchNote(e.message === 'NOKEY' ? 'Add your Gemini API key (key button in header) first.' : 'AI request failed. Check your key / connection and retry.');
     }
     setAiBatchLoading(false);
   };
 
-  // --- BULK IMPORT ---
+  // --- BULK IMPORT (to shared Firestore Q-Bank) ---
   const [pasteJson, setPasteJson] = useState('');
   const flashBanner = (msg) => { setQBankBanner(msg); setTimeout(() => setQBankBanner(''), 6000); };
-  const mergeImported = (list) => {
+  const mergeImported = async (list) => {
+    const uid = user?.uid || currentUserId;
+    const authorName = user?.displayName || currentUserName;
+    if (!uid) {
+      return { added: 0, dupes: 0, error: 'Sign in with Google to import questions to the shared Q-Bank.' };
+    }
     const seen = new Set(questions.map(q => q.stem.trim().toLowerCase()));
     let dupes = 0;
-    const fresh = [];
-    list.forEach(q => {
+    let added = 0;
+    for (const q of list) {
       const k = q.stem.toLowerCase();
-      if (seen.has(k)) { dupes++; return; }
+      if (seen.has(k)) { dupes++; continue; }
       seen.add(k);
-      fresh.push({
-        ...q,
-        createdBy: q.createdBy || currentUserId || 'admin',
-        createdByName: q.createdByName || currentUserName
+      await addDoc(collection(db, 'questions'), {
+        subject: q.subject,
+        stem: q.stem,
+        options: q.options,
+        correctIndex: q.correctIndex,
+        explanation: q.explanation,
+        distractors: q.distractors || {},
+        createdBy: uid,
+        createdByName: authorName,
+        createdAt: serverTimestamp()
       });
-    });
-    if (fresh.length) setQuestions(prev => [...fresh, ...prev]);
-    return { added: fresh.length, dupes };
+      added++;
+    }
+    return { added, dupes, error: '' };
   };
   const handleImportJson = async (e) => {
     const files = [...(e.target.files || [])];
@@ -1466,15 +1588,17 @@ const canEditOrDeleteQuestion = (q) => {
         skipped += sk;
       } catch { failed++; }
     }
-    const { added, dupes } = mergeImported(all);
-    flashBanner(`Imported ${added} • ${dupes} duplicates ignored • ${skipped} invalid skipped${failed ? ` • ${failed} unreadable file(s)` : ''}`);
+    const { added, dupes, error } = await mergeImported(all);
+    if (error) return flashBanner(error);
+    flashBanner(`Imported ${added} to cloud • ${dupes} duplicates ignored • ${skipped} invalid skipped${failed ? ` • ${failed} unreadable file(s)` : ''}`);
   };
-  const handlePasteImport = () => {
+  const handlePasteImport = async () => {
     try {
       const { out, skipped } = parseQuestions(JSON.parse(pasteJson), newQSubject);
-      const { added, dupes } = mergeImported(out);
+      const { added, dupes, error } = await mergeImported(out);
+      if (error) return flashBanner(error);
       setPasteJson('');
-      flashBanner(`Imported ${added} • ${dupes} duplicates ignored • ${skipped} invalid skipped`);
+      flashBanner(`Imported ${added} to cloud • ${dupes} duplicates ignored • ${skipped} invalid skipped`);
     } catch { flashBanner('Invalid JSON. Use the template as a guide.'); }
   };
   const downloadTemplate = () => {
@@ -3222,103 +3346,91 @@ if (authLoading) {
                 </div>
             </div>
 
-            {/* Admin / User Question List: Role-Scoped */}
-            {(() => {
-              const isCustomOrImported = (q) =>
-                String(q.id).startsWith('custom-') ||
-                String(q.id).startsWith('imp-') ||
-                (q.createdBy && q.createdBy !== 'admin');
-
-              const boxQuestions = isAdmin
-                ? questions.filter(isCustomOrImported)
-                : questions.filter((q) => isCustomOrImported(q) && q.createdBy === currentUserId);
-
-              return (
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-extrabold text-slate-900">
-                        Custom & Uploaded Questions ({boxQuestions.length})
-                      </h3>
-                      <p className="text-xs text-slate-500">
-                        {isAdmin
-                          ? 'Admin view: click Edit to fix questions or answers, or Delete to remove them.'
-                          : 'You can view, edit, or delete only the questions you uploaded.'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {boxQuestions.length === 0 ? (
-                    <p className="text-xs text-slate-500 py-2">
-                      {isAdmin
-                        ? 'No custom or imported questions yet.'
-                        : 'You have not uploaded any custom questions yet.'}
-                    </p>
-                  ) : (
-                    <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
-                      {boxQuestions.map((q) => {
-                        const letters = ['A', 'B', 'C', 'D'];
-                        return (
-                          <div
-                            key={q.id}
-                            className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
-                          >
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="space-y-1">
-                                <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
-                                    {q.subject}
-                                  </span>
-                                  <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-                                    By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
-                                  </span>
-                                </div>
-                                <p className="text-sm font-bold text-slate-900">{q.stem}</p>
-                              </div>
-                              {canEditOrDeleteQuestion(q) && (
-                                <div className="flex items-center gap-2 shrink-0">
-                                  <button
-                                    type="button"
-                                    onClick={() => startEditQuestion(q)}
-                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
-                                  >
-                                    Edit
-                                  </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleDeleteQuestion(q.id)}
-                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
-                                  >
-                                    Delete
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                            <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
-                              {(q.options || []).map((opt, idx) => {
-                                const isRight = q.correctIndex === idx;
-                                return (
-                                  <div
-                                    key={idx}
-                                    className={`px-2.5 py-1.5 rounded-lg border ${
-                                      isRight
-                                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
-                                        : 'bg-white border-slate-200 text-slate-700'
-                                    }`}
-                                  >
-                                    {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+            {/* Custom & Uploaded Questions List: Uploader-Scoped Edit/Delete */}
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    Custom & Uploaded Questions ({manageableQuestions.length})
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {isAdmin
+                      ? 'Admin view: click Edit to fix questions or answers, or Delete to remove them.'
+                      : 'You can edit or delete only the questions you uploaded.'}
+                  </p>
                 </div>
-              );
-            })()}
+              </div>
+
+              {manageableQuestions.length === 0 ? (
+                <p className="text-xs text-slate-500 py-2">
+                  {isAdmin
+                    ? 'No custom or imported questions yet.'
+                    : 'You have not uploaded any custom questions yet.'}
+                </p>
+              ) : (
+                <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                  {manageableQuestions.map((q) => {
+                    const letters = ['A', 'B', 'C', 'D'];
+                    const canManage = canEditOrDeleteQuestion(q);
+                    return (
+                      <div
+                        key={q.id}
+                        className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                                {q.subject}
+                              </span>
+                              <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+                                By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Peer Contributor'}
+                              </span>
+                            </div>
+                            <p className="text-sm font-bold text-slate-900">{q.stem}</p>
+                          </div>
+                          {canManage && (
+                            <div className="flex items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => startEditQuestion(q)}
+                                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteQuestion(q.id)}
+                                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                          {(q.options || []).map((opt, idx) => {
+                            const isRight = q.correctIndex === idx;
+                            return (
+                              <div
+                                key={idx}
+                                className={`px-2.5 py-1.5 rounded-lg border ${
+                                  isRight
+                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                                    : 'bg-white border-slate-200 text-slate-700'
+                                }`}
+                              >
+                                {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
 
             {/* Edit Window (Modal) */}
             {editingQId && editQDraft && (
