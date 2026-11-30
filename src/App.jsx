@@ -1,10 +1,31 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  auth,
+  db,
+  signInWithGoogle,
+  signOutUser,
+  onAuthStateChanged,
+  isAdminUser
+} from './firebase';
 import { 
   BookOpen, Brain, PlusCircle, BarChart3, CheckCircle, XCircle, 
   Sparkles, ChevronRight, Clock, ShieldAlert, BookMarked, Search, 
   FilePlus, RefreshCw, Trash2, Download, Upload, AlertCircle, Award, Zap, Play, RotateCcw, Moon, Sun, Key, Flame, EyeOff, Bookmark
 } from 'lucide-react';
 import questionBankData from './questionbank.json';
+import {
+  addDoc,
+  arrayRemove,
+  arrayUnion,
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc
+} from 'firebase/firestore';
 // --- SUBJECT DEFINITIONS WITH MECEE PG WEIGHTAGE ---
 const SUBJECT_CATEGORIES = {
   BASIC_SCIENCES: "Basic Medical Sciences",
@@ -349,6 +370,14 @@ class AppErrorBoundary extends React.Component {
     return this.props.children;
   }
 }
+const pickRandomQuestion = (pool, currentId = null) => {
+  if (!pool || pool.length === 0) return null;
+  if (pool.length === 1) return pool[0];
+
+  const candidates = currentId ? pool.filter((q) => q.id !== currentId) : pool;
+  const source = candidates.length > 0 ? candidates : pool;
+  return source[Math.floor(Math.random() * source.length)];
+};
 
 export default function App() {
   return <AppErrorBoundary><AppInner /></AppErrorBoundary>;
@@ -369,18 +398,416 @@ const DEFAULT_QUESTIONS = rawList.map((q, idx) => ({
   explanation: q.explanation || '',
   distractors: q.distractors || {}
 }));
+function QBankBuilderTab({
+  SUBJECTS,
+  questions,
+  qBankBanner,
+  newQSubject,
+  setNewQSubject,
+  newQStem,
+  setNewQStem,
+  newQOpts,
+  setNewQOpts,
+  newQCorrect,
+  setNewQCorrect,
+  newQExplanation,
+  setNewQExplanation,
+  newQDistractors,
+  setNewQDistractors,
+  handleAddCustomQuestion,
+  editingQId,
+  setEditingQId,
+  editQDraft,
+  setEditQDraft,
+  startEditQuestion,
+  handleSaveEditedQuestion,
+  handleDeleteQuestion,
+  children
+}) {
+  const letters = ['A', 'B', 'C', 'D'];
+  const customOrImported = questions.filter(
+    (q) => String(q.id).startsWith('custom-') || String(q.id).startsWith('imp-')
+    );
+     const visibleManageableQuestions = (manageableQuestions || []).filter(
+  (q) => String(q.id).startsWith('custom-') || String(q.id).startsWith('imp-')
+  );
+
+  return (
+    <div className="space-y-6">
+      <div className="grid lg:grid-cols-3 gap-6">
+        {/* Left 2 Columns: Manual Entry Form */}
+        <form onSubmit={handleAddCustomQuestion} className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-extrabold text-slate-900">Add Custom MCQ to Q-Bank</h2>
+            <span className="text-xs font-semibold text-slate-500">Total Stored: {questions.length}</span>
+          </div>
+
+          {qBankBanner && (
+            <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold">
+              {qBankBanner}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subject</label>
+            <select
+              value={newQSubject}
+              onChange={(e) => setNewQSubject(e.target.value)}
+              className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-slate-50"
+            >
+              {SUBJECTS.map((s) => (
+                <option key={s.id} value={s.name}>{s.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Clinical Stem / Question *</label>
+            <textarea
+              required
+              rows={3}
+              value={newQStem}
+              onChange={(e) => setNewQStem(e.target.value)}
+              placeholder="Enter clinical vignette or direct question..."
+              className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label className="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer Selection *</label>
+              <span className={`text-xs font-bold ${newQCorrect === '' ? 'text-amber-700' : 'text-emerald-700'}`}>
+                {newQCorrect === '' ? 'No answer selected yet' : `Correct: Option ${letters[newQCorrect]}`}
+              </span>
+            </div>
+
+            {letters.map((letter, idx) => (
+              <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="correctOptionRadio"
+                    checked={newQCorrect === idx}
+                    onChange={() => setNewQCorrect(idx)}
+                    className="w-4 h-4 text-indigo-600"
+                  />
+                  <span className="font-bold text-xs text-slate-700">
+                    Option {letter} {newQCorrect === idx && '(Correct Answer)'}
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  required
+                  value={newQOpts[idx]}
+                  onChange={(e) => {
+                    const copy = [...newQOpts];
+                    copy[idx] = e.target.value;
+                    setNewQOpts(copy);
+                  }}
+                  placeholder={`Enter text for Option ${letter}`}
+                  className="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
+                />
+                {newQCorrect !== idx && (
+                  <input
+                    type="text"
+                    value={newQDistractors[idx]}
+                    onChange={(e) => {
+                      const copy = [...newQDistractors];
+                      copy[idx] = e.target.value;
+                      setNewQDistractors(copy);
+                    }}
+                    placeholder={`Optional: Why is Option ${letter} incorrect?`}
+                    className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white text-slate-600"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Detailed Explanation</label>
+            <textarea
+              rows={2}
+              value={newQExplanation}
+              onChange={(e) => setNewQExplanation(e.target.value)}
+              placeholder="Explain the core medical concept behind the right answer..."
+              className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm"
+          >
+            Add Question to Q-Bank
+          </button>
+        </form>
+
+        {/* Right Column: JSON Import / Export */}
+        {children}
+      </div>
+
+      {/* Manage Custom & Uploaded Questions */}
+      {/* Admin Question List: Collapsed by default until title is clicked */}
+         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
+  <button
+    type="button"
+    onClick={() => setShowCustomQuestionsList((prev) => !prev)}
+    className="w-full flex items-center justify-between gap-2 text-left group"
+  >
+    <div>
+      <h3 className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition">
+        Custom & Uploaded Questions ({visibleManageableQuestions.length})
+      </h3>
+      <p className="text-xs text-slate-500">
+        {isAdmin
+          ? (showCustomQuestionsList ? 'Click title to collapse list.' : 'Click title to view questions, open the Edit window, or Delete.')
+          : (showCustomQuestionsList ? 'Click title to collapse your uploaded questions.' : 'Click title to view, edit, or delete only questions you uploaded.')}
+      </p>
+    </div>
+    <span className="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 shrink-0">
+      {showCustomQuestionsList ? 'Hide' : 'Show'}
+    </span>
+  </button>
+
+  {showCustomQuestionsList && (
+    visibleManageableQuestions.length === 0 ? (
+      <p className="text-xs text-slate-500 py-2">
+        No manageable custom or imported questions yet.
+      </p>
+    ) : (
+      <div className="space-y-3 max-h-96 overflow-y-auto pr-1 pt-2 border-t border-slate-100">
+        {visibleManageableQuestions.map((q) => {
+          const letters = ['A', 'B', 'C', 'D'];
+          return (
+            <div
+              key={q.id}
+              className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                    {q.subject}
+                  </span>
+                  <p className="text-sm font-bold text-slate-900">{q.stem}</p>
+                </div>
+                {canEditOrDeleteQuestion?.(q) && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => startEditQuestion(q)}
+                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteQuestion(q.id)}
+                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                {(q.options || []).map((opt, idx) => {
+                  const isRight = q.correctIndex === idx;
+                  return (
+                    <div
+                      key={idx}
+                      className={`px-2.5 py-1.5 rounded-lg border ${
+                        isRight
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                          : 'bg-white border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    )
+  )}
+</div>
+    </div>
+  );
+}
 function AppInner() {
   // Navigation & Global State
+  const [authUser, setAuthUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState('');
+  const currentUserId = authUser?.uid || '';
+  const currentUserName = authUser?.displayName || 'Peer Contributor';
+  const isAdmin = Boolean(authUser && isAdminUser(authUser));
+  const [coreOnlyMode, setCoreOnlyMode] = useState(false);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setAuthUser(currentUser || null);
+      setAuthLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleGoogleSignIn = async () => {
+    setAuthError('');
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      setAuthError(err?.message || 'Google sign-in failed. Please try again.');
+    }
+  };
+
+  const handleSignOut = async () => {
+    setAuthError('');
+    try {
+      await signOutUser();
+    } catch (err) {
+      setAuthError(err?.message || 'Sign-out failed.');
+    }
+  };
+
   const [activeTab, setActiveTab] = useState('practice'); // practice, exam, ai_gen, qbank, high_yield, analytics
- const [questions, setQuestions] = useState(() => {
-  try {
-    const saved = localStorage.getItem('mecee_questions_v3');
-    const parsed = saved ? JSON.parse(saved) : null;
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_QUESTIONS;
-  } catch {
-    return DEFAULT_QUESTIONS;
-  }
-});
+  const [questions, setQuestions] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mecee_questions_v3');
+      const parsed = saved ? JSON.parse(saved) : null;
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_QUESTIONS;
+    } catch {
+      return DEFAULT_QUESTIONS;
+    }
+  });
+
+  const isUserUploaded = (q) =>
+    String(q.id).startsWith('custom-') ||
+    String(q.id).startsWith('imp-') ||
+    (q.createdBy && q.createdBy !== 'admin');
+
+  const studyQuestions = coreOnlyMode
+    ? questions.filter((q) => !isUserUploaded(q))
+    : questions;
+
+  const [user, setUser] = useState(null);
+  const userScope = user?.uid || authUser?.uid || 'guest';
+  const scopedKey = (base) => `${base}_${userScope}`;
+  const loadScopedLS = (base, fallback) => {
+    try {
+      const scoped = localStorage.getItem(scopedKey(base));
+      if (scoped !== null) return JSON.parse(scoped);
+      if (userScope === 'guest') {
+        const legacy = localStorage.getItem(base);
+        if (legacy !== null) return JSON.parse(legacy);
+      }
+      return fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const [sharedNotes, setSharedNotes] = useState([]);
+  const [sharedForm, setSharedForm] = useState({
+    subject: SUBJECTS[0]?.name || 'Anatomy',
+    topic: '',
+    title: '',
+    buzzwords: '',
+    goldStandard: '',
+    treatmentOfChoice: '',
+    pearl: '',
+  });
+  const [sharedUploading, setSharedUploading] = useState(false);
+  const [commentDrafts, setCommentDrafts] = useState({});
+  const [openComments, setOpenComments] = useState({});
+  const [openLikes, setOpenLikes] = useState({});
+  const [expandedHyIds, setExpandedHyIds] = useState({});
+  const toggleHyCard = (id) =>
+    setExpandedHyIds((prev) => ({ ...prev, [id]: !prev[id] }));
+
+  useEffect(() => {
+    const unsubAuth = onAuthStateChanged(auth, (currentUser) => setUser(currentUser));
+    return () => unsubAuth();
+  }, []);
+
+  useEffect(() => {
+    const q = query(collection(db, 'shared_notes'), orderBy('createdAt', 'desc'));
+    const unsubNotes = onSnapshot(q, (snapshot) => {
+      const liveList = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      setSharedNotes(liveList);
+    });
+    return () => unsubNotes();
+  }, []);
+
+  const handleGoogleLogin = () => signInWithPopup(auth, googleProvider);
+  const handleLogout = () => signOut(auth);
+  const publishSharedNote = async (noteData) => {
+    if (!user) return alert('Please sign in with Google first.');
+    await addDoc(collection(db, 'shared_notes'), {
+      subject: noteData.subject,
+      topic: noteData.topic || 'General',
+      title: noteData.title,
+      buzzwords: noteData.buzzwords || '',
+      goldStandard: noteData.goldStandard || '',
+      treatmentOfChoice: noteData.treatmentOfChoice || '',
+      pearl: noteData.pearl,
+      likedBy: [],
+      comments: [],
+      authorId: user.uid,
+      authorName: user.displayName || 'Peer Contributor',
+      createdAt: serverTimestamp()
+    });
+  };
+
+  const removeSharedNote = async (noteId) => {
+    await deleteDoc(doc(db, 'shared_notes', noteId));
+  };
+
+  const toggleLikeNote = async (note) => {
+    if (!user) return alert('Please sign in with Google to like.');
+    try {
+      const noteRef = doc(db, 'shared_notes', note.id);
+      const currentLikes = Array.isArray(note.likedBy) ? note.likedBy : [];
+      const existingLike = currentLikes.find((item) =>
+        typeof item === 'string' ? item === user.uid : item?.uid === user.uid
+      );
+
+      if (existingLike) {
+        await updateDoc(noteRef, {
+          likedBy: arrayRemove(existingLike)
+        });
+      } else {
+        await updateDoc(noteRef, {
+          likedBy: arrayUnion({
+            uid: user.uid,
+            name: user.displayName || 'Peer Contributor'
+          })
+        });
+      }
+    } catch (err) {
+      console.error('Like failed:', err);
+      alert('Like failed: ' + (err.message || err));
+    }
+  };
+
+  const addCommentToNote = async (noteId, text) => {
+    if (!user) return alert('Please sign in with Google to comment.');
+    const clean = text.trim();
+    if (!clean) return;
+    const noteRef = doc(db, 'shared_notes', noteId);
+    await updateDoc(noteRef, {
+      comments: arrayUnion({
+        id: `${Date.now()}_${user.uid}`,
+        authorId: user.uid,
+        authorName: user.displayName || 'Peer Contributor',
+        text: clean
+      })
+    });
+  };
 
   const [highYieldNotes, setHighYieldNotes] = useState(() => {
     try {
@@ -391,14 +818,27 @@ function AppInner() {
     }
   });
 
-  const [stats, setStats] = useState(() => {
-    try {
-      const saved = localStorage.getItem('mecee_stats_v2');
-      return saved ? JSON.parse(saved) : { attempted: 0, correct: 0, wrong: 0, bySubject: {} };
-    } catch {
-      return { attempted: 0, correct: 0, wrong: 0, bySubject: {} };
-    }
-  });
+  const emptyStats = { attempted: 0, correct: 0, wrong: 0, bySubject: {} };
+  const [stats, setStats] = useState(() => loadScopedLS('mecee_stats_v2', emptyStats));
+
+  // --- MISSED QUESTIONS, BOOKMARKS, SPACED REPETITION ---
+  const [missed, setMissed] = useState(() => loadScopedLS('mecee_missed_v1', {}));   // { qId: {count,last} }
+  const [bookmarks, setBookmarks] = useState(() => loadScopedLS('mecee_bm_v1', [])); // [qId]
+  const [hySrs, setHySrs] = useState(() => loadScopedLS('mecee_hysrs_v1', {}));      // { noteId: {box,due} }
+  const [practiceMode, setPracticeMode] = useState('all'); // all | missed | bookmarked
+  const [hyReview, setHyReview] = useState(false);
+  const [hyShow, setHyShow] = useState(false);
+  const submitRef = useRef(null);
+
+  useEffect(() => {
+    setStats(loadScopedLS('mecee_stats_v2', emptyStats));
+    setMissed(loadScopedLS('mecee_missed_v1', {}));
+    setBookmarks(loadScopedLS('mecee_bm_v1', []));
+    setHySrs(loadScopedLS('mecee_hysrs_v1', {}));
+    setPracticeMode('all');
+    setHyReview(false);
+    setHyShow(false);
+  }, [userScope]);
 
   // Save state changes to localStorage
   useEffect(() => {
@@ -419,11 +859,11 @@ function AppInner() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('mecee_stats_v2', JSON.stringify(stats));
+      localStorage.setItem(scopedKey('mecee_stats_v2'), JSON.stringify(stats));
     } catch (e) {
       console.error(e);
     }
-  }, [stats]);
+  }, [stats, userScope]);
 
   // --- THEME, API KEY, STREAK ---
   const [dark, setDark] = useState(() => { try { return localStorage.getItem('mecee_dark') !== '0'; } catch { return true; } });
@@ -460,22 +900,13 @@ function AppInner() {
     throw lastErr;
   };
 
-  // --- MISSED QUESTIONS, BOOKMARKS, SPACED REPETITION ---
-  const loadLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-  const [missed, setMissed] = useState(() => loadLS('mecee_missed_v1', {}));   // { qId: {count,last} }
-  const [bookmarks, setBookmarks] = useState(() => loadLS('mecee_bm_v1', [])); // [qId]
-  const [hySrs, setHySrs] = useState(() => loadLS('mecee_hysrs_v1', {}));      // { noteId: {box,due} }
-  const [practiceMode, setPracticeMode] = useState('all'); // all | missed | bookmarked
-  const [hyReview, setHyReview] = useState(false);
-  const [hyShow, setHyShow] = useState(false);
-  const submitRef = useRef(null);
   useEffect(() => {
     try {
-      localStorage.setItem('mecee_missed_v1', JSON.stringify(missed));
-      localStorage.setItem('mecee_bm_v1', JSON.stringify(bookmarks));
-      localStorage.setItem('mecee_hysrs_v1', JSON.stringify(hySrs));
+      localStorage.setItem(scopedKey('mecee_missed_v1'), JSON.stringify(missed));
+      localStorage.setItem(scopedKey('mecee_bm_v1'), JSON.stringify(bookmarks));
+      localStorage.setItem(scopedKey('mecee_hysrs_v1'), JSON.stringify(hySrs));
     } catch (e) { console.error(e); }
-  }, [missed, bookmarks, hySrs]);
+  }, [missed, bookmarks, hySrs, userScope]);
   useEffect(() => { try { navigator.storage?.persist?.(); } catch (e) { console.error(e); } }, []);
   useEffect(() => { // load permanent seed bank from /questionBank.json (works on Vite, GitHub Pages, etc.)
     if (typeof fetch !== 'function') return;
@@ -486,12 +917,12 @@ function AppInner() {
         if (Array.isArray(seed.questions) && seed.questions.length) setQuestions(prev => mergeSeed(prev, seed.questions, [], true));
         if (Array.isArray(seed.highYield) && seed.highYield.length) {
           let del = [];
-          try { del = JSON.parse(localStorage.getItem('mecee_hy_deleted_v1') || '[]'); } catch { /* ignore */ }
+          try { del = JSON.parse(localStorage.getItem(scopedKey('mecee_hy_deleted_v1')) || '[]'); } catch { /* ignore */ }
           setHighYieldNotes(prev => mergeSeed(prev, seed.highYield, del));
         }
       })
       .catch(() => {});
-  }, []);
+  }, [userScope]);
   const toggleBookmark = (id) => setBookmarks(b => (b.includes(id) ? b.filter(x => x !== id) : [...b, id]));
   const rateHy = (id, grade) => { // 0 Again, 1 Hard, 2 Good, 3 Easy  (Leitner boxes: 0,1,3,7,14,30 days)
     setHySrs(sr => {
@@ -508,20 +939,33 @@ function AppInner() {
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null); // Remains null until user taps an option
 
-  const filteredPracticeQuestions = useMemo(() => {
-    let pool = practiceSubject === 'All' ? questions : questions.filter(q => q.subject === practiceSubject);
+ const filteredPracticeQuestions = useMemo(() => {
+    let pool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
     if (practiceMode === 'missed') pool = pool.filter(q => missed[q.id]);
     if (practiceMode === 'bookmarked') pool = pool.filter(q => bookmarks.includes(q.id));
     return pool;
-  }, [questions, practiceSubject, practiceMode, missed, bookmarks]);
+  }, [studyQuestions, practiceSubject, practiceMode, missed, bookmarks]);
 
   const activeQuestion = filteredPracticeQuestions[currentQIndex] || filteredPracticeQuestions[0];
+const hasInitializedRandomRef = useRef(false);
+  useEffect(() => {
+    if (!hasInitializedRandomRef.current && filteredPracticeQuestions.length > 0) {
+      const randomIdx = Math.floor(Math.random() * filteredPracticeQuestions.length);
+      setCurrentQIndex(randomIdx);
+      setSelectedOption(null);
+      hasInitializedRandomRef.current = true;
+    }
+  }, [filteredPracticeQuestions.length]);
 
   const handlePracticeSubjectChange = (subj) => {
-    setPracticeSubject(subj);
-    setCurrentQIndex(0);
-    setSelectedOption(null);
-  };
+  setPracticeSubject(subj);
+  let nextPool = subj === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === subj);
+  if (practiceMode === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
+  if (practiceMode === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
+  const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
+  setCurrentQIndex(randomIdx);
+  setSelectedOption(null);
+};
 
   const handleSelectPracticeOption = (idx) => {
     if (selectedOption !== null || !activeQuestion) return; // Prevent re-answering
@@ -548,15 +992,27 @@ function AppInner() {
     });
   };
 
-  const handleNextPracticeQuestion = () => {
+ const handleNextPracticeQuestion = () => {
     const mastered = practiceMode === 'missed' && activeQuestion && selectedOption === activeQuestion.correctIndex;
     setSelectedOption(null);
+
     if (mastered) { // answered correctly in review mode -> drops out of the missed list
       setMissed(m => { const c = { ...m }; delete c[activeQuestion.id]; return c; });
-      setCurrentQIndex(i => i % Math.max(1, filteredPracticeQuestions.length - 1));
+      const remainingCount = Math.max(0, filteredPracticeQuestions.length - 1);
+      setCurrentQIndex(remainingCount > 0 ? Math.floor(Math.random() * remainingCount) : 0);
       return;
     }
-    setCurrentQIndex(prev => (prev + 1) % filteredPracticeQuestions.length);
+
+    if (filteredPracticeQuestions.length <= 1) {
+      setCurrentQIndex(0);
+      return;
+    }
+
+    let randomIdx = Math.floor(Math.random() * filteredPracticeQuestions.length);
+    if (randomIdx === currentQIndex) {
+      randomIdx = (randomIdx + 1) % filteredPracticeQuestions.length;
+    }
+    setCurrentQIndex(randomIdx);
   };
 
   // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
@@ -584,7 +1040,7 @@ function AppInner() {
   const [timeLeft, setTimeLeft] = useState(0); // seconds
 
   const startTimedExam = () => {
-    const pool = examSubject === 'All' ? questions : questions.filter(q => q.subject === examSubject);
+    const pool = examSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === examSubject);
     if (!pool.length) return;
     const shuffled = [...pool].sort(() => 0.5 - Math.random());
     const count = Math.min(examConfigCount, shuffled.length);
@@ -754,6 +1210,8 @@ Requirements:
         const parsed = JSON.parse(rawJson);
         const formattedQ = {
           id: `ai-${Date.now()}`,
+          createdByName: currentUserName || 'AI Generator',
+          createdBy: currentUserId || 'ai',
           subject: aiSubject,
           stem: parsed.stem,
           options: parsed.options.slice(0, 4),
@@ -786,14 +1244,17 @@ Requirements:
     setAiSavedNotice(true);
   };
 
-  // --- CUSTOM Q-BANK BUILDER STATE ---
+// --- CUSTOM Q-BANK BUILDER STATE ---
   const [newQSubject, setNewQSubject] = useState(SUBJECTS[8].name);
   const [newQStem, setNewQStem] = useState('');
   const [newQOpts, setNewQOpts] = useState(['', '', '', '']);
-  const [newQCorrect, setNewQCorrect] = useState(0);
+  const [newQCorrect, setNewQCorrect] = useState('');
   const [newQExplanation, setNewQExplanation] = useState('');
   const [newQDistractors, setNewQDistractors] = useState(['', '', '', '']);
   const [qBankBanner, setQBankBanner] = useState('');
+  const [editingQId, setEditingQId] = useState(null);
+const [editQDraft, setEditQDraft] = useState(null);
+const [showCustomQuestionsList, setShowCustomQuestionsList] = useState(false);
 
   const handleAddCustomQuestion = (e) => {
     e.preventDefault();
@@ -801,8 +1262,14 @@ Requirements:
       setQBankBanner('Please fill in the question stem and all 4 options.');
       return;
     }
+    if (newQCorrect === '' || newQCorrect === null || newQCorrect === undefined) {
+      setQBankBanner('Please explicitly select which option (A, B, C, or D) is correct.');
+      return;
+    }
     const created = {
       id: `custom-${Date.now()}`,
+      createdByName: currentUserName,
+      createdBy: currentUserId,
       subject: newQSubject,
       stem: newQStem.trim(),
       options: newQOpts.map(o => o.trim()),
@@ -818,31 +1285,118 @@ Requirements:
     setQuestions(prev => [created, ...prev]);
     setNewQStem('');
     setNewQOpts(['', '', '', '']);
+    setNewQCorrect('');
     setNewQExplanation('');
     setNewQDistractors(['', '', '', '']);
     setQBankBanner('Question added successfully to your Q-Bank!');
     setTimeout(() => setQBankBanner(''), 4000);
   };
+const canEditOrDeleteQuestion = (q) => {
+    if (!q) return false;
+    if (isAdmin) return true;
+    return Boolean(q.createdBy && q.createdBy !== 'admin' && q.createdBy === currentUserId);
+  };
+
+  const manageableQuestions = isAdmin
+    ? questions
+    : questions.filter((q) => q.createdBy && q.createdBy !== 'admin' && q.createdBy === currentUserId);
+
+ const startEditQuestion = (q) => {
+    if (!canEditOrDeleteQuestion(q)) {
+      setQBankBanner('Only the admin can edit core questions; other users can edit only questions they uploaded.');
+      return;
+    }
+    setEditingQId(q.id);
+    setEditQDraft({
+      subject: q.subject,
+      stem: q.stem,
+      options: Array.isArray(q.options) ? [...q.options] : ['', '', '', ''],
+      correctIndex: typeof q.correctIndex === 'number' ? q.correctIndex : '',
+      explanation: q.explanation || '',
+      distractors: {
+        0: q.distractors?.[0] || '',
+        1: q.distractors?.[1] || '',
+        2: q.distractors?.[2] || '',
+        3: q.distractors?.[3] || ''
+      }
+    });
+  };
+
+  const handleSaveEditedQuestion = (e) => {
+    e.preventDefault();
+    if (!editQDraft || !editingQId) return;
+    if (!editQDraft.stem.trim() || editQDraft.options.some((o) => !String(o ?? '').trim())) {
+      setQBankBanner('Please fill in the question stem and all 4 options before saving.');
+      return;
+    }
+    if (editQDraft.correctIndex === '' || editQDraft.correctIndex === null || editQDraft.correctIndex === undefined) {
+      setQBankBanner('Please select the correct option (A, B, C, or D).');
+      return;
+    }
+
+    setQuestions((prev) =>
+      prev.map((q) =>
+        q.id === editingQId
+          ? {
+              ...q,
+              subject: editQDraft.subject,
+              stem: editQDraft.stem.trim(),
+              options: editQDraft.options.map((o) => String(o).trim()),
+              correctIndex: Number(editQDraft.correctIndex),
+              explanation: editQDraft.explanation.trim(),
+              distractors: {
+                0: (editQDraft.distractors?.[0] || '').trim() || 'Incorrect option.',
+                1: (editQDraft.distractors?.[1] || '').trim() || 'Incorrect option.',
+                2: (editQDraft.distractors?.[2] || '').trim() || 'Incorrect option.',
+                3: (editQDraft.distractors?.[3] || '').trim() || 'Incorrect option.'
+              }
+            }
+          : q
+      )
+    );
+    setEditingQId(null);
+    setEditQDraft(null);
+    setQBankBanner('Updated question saved to your Q-Bank.');
+    setTimeout(() => setQBankBanner(''), 4000);
+  };
+
+  const handleDeleteQuestion = (qId) => {
+    setQuestions((prev) => prev.filter((q) => q.id !== qId));
+    if (editingQId === qId) {
+      setEditingQId(null);
+      setEditQDraft(null);
+    }
+    setQBankBanner('Question removed from Q-Bank.');
+    setTimeout(() => setQBankBanner(''), 4000);
+  };
 
   const handleExportBackup = () => {
-    const blob = new Blob([JSON.stringify({ format: 'mecee-backup-v1', exportedAt: new Date().toISOString(), questions, highYield: highYieldNotes }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'questionBank.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  };
+  if (!isAdmin) {
+    flashBanner('Only admins can export the permanent backup.');
+    return;
+  }
+  const blob = new Blob([JSON.stringify({ format: 'mecee-backup-v1', exportedAt: new Date().toISOString(), questions, highYield: highYieldNotes }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'questionBank.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
 
   const handleExportJson = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
-    const dlAnchor = document.createElement('a');
-    dlAnchor.setAttribute("href", dataStr);
-    dlAnchor.setAttribute("download", `mecee-pg-qbank-${new Date().toISOString().slice(0, 10)}.json`);
-    document.body.appendChild(dlAnchor);
-    dlAnchor.click();
-    dlAnchor.remove();
-  };
+  if (!isAdmin) {
+    flashBanner('Only admins can export the question bank.');
+    return;
+  }
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(questions, null, 2));
+  const dlAnchor = document.createElement('a');
+  dlAnchor.setAttribute("href", dataStr);
+  dlAnchor.setAttribute("download", `mecee-pg-qbank-${new Date().toISOString().slice(0, 10)}.json`);
+  document.body.appendChild(dlAnchor);
+  dlAnchor.click();
+  dlAnchor.remove();
+};
 
   // --- AI BATCH GENERATOR (auto-saves to Q-Bank) ---
   const [aiBatchN, setAiBatchN] = useState(5);
@@ -858,6 +1412,9 @@ Requirements:
       );
       const made = (res.items || []).filter(p => p.stem && Array.isArray(p.options) && p.options.length >= 4).map((p, i) => ({
         id: `ai-${Date.now()}-${i}`,
+        
+        createdByName: currentUserName || 'AI Generator',
+        createdBy: currentUserId || 'ai',
         subject: aiSubject,
         stem: p.stem,
         options: p.options.slice(0, 4),
@@ -884,7 +1441,11 @@ Requirements:
       const k = q.stem.toLowerCase();
       if (seen.has(k)) { dupes++; return; }
       seen.add(k);
-      fresh.push(q);
+      fresh.push({
+        ...q,
+        createdBy: q.createdBy || currentUserId || 'admin',
+        createdByName: q.createdByName || currentUserName
+      });
     });
     if (fresh.length) setQuestions(prev => [...fresh, ...prev]);
     return { added: fresh.length, dupes };
@@ -1066,6 +1627,40 @@ Requirements:
     );
   };
 
+if (authLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-700 text-sm font-semibold">
+        Checking Google sign-in status...
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+        <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm p-6 space-y-4 text-center">
+          <h1 className="text-xl font-extrabold text-slate-900">Sign In Required</h1>
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Sign in with your Google account to access the Q-Bank, practice exams, and study tools.
+          </p>
+          {authError && (
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+              {authError}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition"
+          >
+            Continue with Google
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+
   return (
     <div className={`mx-root ${dark ? 'mx-dark' : ''} min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col`}>
       <style>{THEME_CSS}</style>
@@ -1128,6 +1723,14 @@ Requirements:
             <button onClick={() => setDark(d => !d)} title="Toggle theme" className="p-2 rounded-xl text-slate-300 hover:bg-slate-800">
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title={authUser?.email || 'Sign out'}
+              className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white transition"
+            >
+              Sign Out
+            </button>
           </div>
         </div>
       </header>
@@ -1154,21 +1757,21 @@ Requirements:
             <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-1">
                 <BookMarked className="w-5 h-5 text-indigo-600 shrink-0" />
-                <select
-                  value={practiceSubject}
-                  onChange={(e) => handlePracticeSubjectChange(e.target.value)}
-                  className="w-full sm:w-auto bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                >
-                  <option value="All">All Subjects ({questions.length} Qs)</option>
-                  {SUBJECTS.map(s => {
-                    const count = questions.filter(q => q.subject === s.name).length;
-                    return (
-                      <option key={s.id} value={s.name}>
-                        {s.icon} {s.name} ({count} Qs • Wt: {s.weight})
-                      </option>
-                    );
-                  })}
-                </select>
+               <select
+  value={practiceSubject}
+  onChange={(e) => handlePracticeSubjectChange(e.target.value)}
+  className="w-full sm:w-auto bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+>
+  <option value="All">All Subjects ({studyQuestions.length} Qs)</option>
+  {SUBJECTS.map(s => {
+    const count = studyQuestions.filter(q => q.subject === s.name).length;
+    return (
+      <option key={s.id} value={s.name}>
+        {s.icon} {s.name} ({count} Qs • Wt: {s.weight})
+      </option>
+    );
+  })}
+</select>
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-3 text-sm">
@@ -1186,27 +1789,62 @@ Requirements:
               </div>
             </div>
 
-            {/* Review modes */}
-            <div className="flex items-center gap-2 flex-wrap">
-              {[
-                { id: 'all', label: 'All questions' },
-                { id: 'missed', label: `Review wrong answers (${Object.keys(missed).filter(id => questions.some(q => q.id === id)).length})` },
-                { id: 'bookmarked', label: `Bookmarked (${bookmarks.filter(id => questions.some(q => q.id === id)).length})` }
-              ].map(m => (
-                <button key={m.id} onClick={() => { setPracticeMode(m.id); setCurrentQIndex(0); setSelectedOption(null); }} className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${practiceMode === m.id ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}>
-                  {m.label}
-                </button>
-              ))}
-              {practiceMode === 'missed' && <span className="text-[11px] text-slate-500">Answer correctly once and it leaves this list.</span>}
+           {/* Review modes */}
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
+               {[
+  { id: 'all', label: 'All questions' },
+  { id: 'missed', label: `Review wrong answers (${Object.keys(missed).filter(id => studyQuestions.some(q => q.id === id)).length})` },
+  { id: 'bookmarked', label: `Bookmarked (${bookmarks.filter(id => studyQuestions.some(q => q.id === id)).length})` }
+].map(m => (
+  <button
+    key={m.id}
+    onClick={() => {
+      setPracticeMode(m.id);
+      let nextPool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
+      if (m.id === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
+      if (m.id === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
+      const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
+      setCurrentQIndex(randomIdx);
+      setSelectedOption(null);
+    }}
+    className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${practiceMode === m.id ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}
+  >
+    {m.label}
+  </button>
+))}
+                {practiceMode === 'missed' && <span className="text-[11px] text-slate-500">Answer correctly once and it leaves this list.</span>}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCoreOnlyMode((prev) => !prev);
+                  setCurrentQIndex(0);
+                  setSelectedOption(null);
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+                  coreOnlyMode
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }`}
+              >
+                {coreOnlyMode ? 'Core Questions Only: ON' : 'Core Questions Only: OFF'}
+              </button>
             </div>
 
             {/* Active Question Card */}
             {activeQuestion ? (
               <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
-                    {activeQuestion.subject}
-                  </span>
+                <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
+                      {activeQuestion.subject}
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+  By {activeQuestion.createdByName || (activeQuestion.createdBy === currentUserId ? currentUserName : activeQuestion.createdBy) || 'Core Bank'}
+</span>
+                  </div>
                   <span className="flex items-center gap-3">
                     {missed[activeQuestion.id] && <span className="text-[11px] font-bold text-rose-600">Missed ×{missed[activeQuestion.id].count}</span>}
                     <span className="text-xs text-slate-500 font-medium hidden sm:inline">Single Best Answer · ⌨ A–D / Enter</span>
@@ -1333,9 +1971,9 @@ Requirements:
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Subject</label>
                     <select value={examSubject} onChange={(e) => setExamSubject(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
-                      <option value="All">Mixed – All Subjects</option>
-                      {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name} ({questions.filter(q => q.subject === s.name).length})</option>)}
-                    </select>
+  <option value="All">Mixed – All Subjects ({studyQuestions.length})</option>
+  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name} ({studyQuestions.filter(q => q.subject === s.name).length})</option>)}
+</select>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Negative Marking</label>
@@ -1360,8 +1998,8 @@ Requirements:
 
                 <div className="space-y-2 text-left">
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-                    Select Number of Questions (Available: {examSubject === 'All' ? questions.length : questions.filter(q => q.subject === examSubject).length})
-                  </label>
+  Select Number of Questions (Available: {examSubject === 'All' ? studyQuestions.length : studyQuestions.filter(q => q.subject === examSubject).length})
+</label>
                   <div className="grid grid-cols-4 gap-3">
                     {[10, 25, 50, 100].map(num => (
                       <button
@@ -1442,22 +2080,27 @@ Requirements:
                 {/* Current Exam Question Card */}
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-                      {examQuestions[examCurrentIdx].subject}
-                    </span>
-                    {examAnswers[examCurrentIdx] !== undefined && (
-                      <button
-                        onClick={() => {
-                          const copy = { ...examAnswers };
-                          delete copy[examCurrentIdx];
-                          setExamAnswers(copy);
-                        }}
-                        className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
-                      >
-                        Clear Selection
-                      </button>
-                    )}
-                  </div>
+  <div className="flex items-center gap-2 flex-wrap">
+    <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+      {examQuestions[examCurrentIdx].subject}
+    </span>
+    <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+      By {examQuestions[examCurrentIdx].createdByName || (examQuestions[examCurrentIdx].createdBy === currentUserId ? currentUserName : examQuestions[examCurrentIdx].createdBy) || 'Core Bank'}
+    </span>
+  </div>
+  {examAnswers[examCurrentIdx] !== undefined && (
+    <button
+      onClick={() => {
+        const copy = { ...examAnswers };
+        delete copy[examCurrentIdx];
+        setExamAnswers(copy);
+      }}
+      className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
+    >
+      Clear Selection
+    </button>
+  )}
+</div>
 
                   <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
                     {examQuestions[examCurrentIdx].stem}
@@ -1542,7 +2185,7 @@ Requirements:
                   </div>
                 </div>
 
-                {/* Post-Exam Detailed Review */}
+               {/* Post-Exam Detailed Review */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Detailed Solution & Distractor Review</h3>
                   {examQuestions.map((q, idx) => {
@@ -1550,10 +2193,15 @@ Requirements:
                     const letters = ['A', 'B', 'C', 'D'];
                     return (
                       <div key={q.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-                            Q{idx + 1} • {q.subject}
-                          </span>
+  <div className="flex items-center justify-between gap-2">
+    <div className="flex items-center gap-2 flex-wrap">
+      <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+        Q{idx + 1} • {q.subject}
+      </span>
+      <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+        By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
+      </span>
+    </div>
                           <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
                             userAns === undefined
                               ? 'bg-slate-100 text-slate-600'
@@ -1617,7 +2265,11 @@ Requirements:
                   <p className="text-xs text-slate-500">Rapid last-minute recall pearls organized by MECEE-PG subjects</p>
                 </div>
                 <button
-                  onClick={() => setShowHyForm(!showHyForm)}
+                  type="button"
+                  onClick={() => {
+                    if (!user) return handleGoogleLogin();
+                    setShowHyForm((prev) => !prev);
+                  }}
                   className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 self-start"
                 >
                   <FilePlus className="w-4 h-4" />
@@ -1650,56 +2302,55 @@ Requirements:
               </div>
             </div>
 
-            {/* AI generator + topic chips + recall mode */}
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5"><Sparkles className="w-4 h-4" /> Generate cards with AI</span>
-                <button onClick={() => { setHyRecall(v => !v); setHyRevealed({}); }} className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 border ${hyRecall ? 'bg-indigo-600 text-white border-transparent' : 'border-slate-300 text-slate-700'}`}>
-                  <EyeOff className="w-3.5 h-3.5" /> Recall mode {hyRecall ? 'ON' : 'OFF'}
-                </button>
-                <button onClick={() => { setHyReview(v => !v); setHyShow(false); }} className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 border ${hyReview ? 'bg-indigo-600 text-white border-transparent' : 'border-slate-300 text-slate-700'}`}>
-                  <RefreshCw className="w-3.5 h-3.5" /> Spaced review ({filteredHighYield.filter(n => !hySrs[n.id] || hySrs[n.id].due <= Date.now()).length} due)
-                </button>
-              </div>
-              <div className="grid sm:grid-cols-4 gap-2">
-                <select value={hyAiSubject} onChange={(e) => setHyAiSubject(e.target.value)} className="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50 sm:col-span-1">
-                  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name}</option>)}
-                </select>
-                <input value={hyAiTopic} onChange={(e) => setHyAiTopic(e.target.value)} placeholder="Topic (optional) e.g. Nephrology" className="border border-slate-300 rounded-xl px-3 py-2 text-xs bg-slate-50 sm:col-span-2" />
-                <select value={hyAiCount} onChange={(e) => setHyAiCount(Number(e.target.value))} className="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50">
-                  {[4, 6, 8, 10].map(n => <option key={n} value={n}>{n} cards</option>)}
-                </select>
-              </div>
-              <button onClick={generateAiHighYield} disabled={hyAiLoading} className="w-full py-2.5 rounded-xl bg-indigo-600 disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2">
-                {hyAiLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
-                <span>{hyAiLoading ? 'Writing high-yield cards…' : 'Generate High-Yield Cards'}</span>
-              </button>
-              {hyAiNote && <p className="text-xs font-semibold text-slate-700">{hyAiNote}</p>}
-              {(() => {
-                const topics = [...new Set(highYieldNotes.filter(n => hySubjectFilter === 'All' || n.subject === hySubjectFilter).map(n => n.topic))];
-                return topics.length > 1 && (
-                  <div className="flex gap-2 flex-wrap pt-1">
-                    {['All', ...topics].map(t => (
-                      <button key={t} onClick={() => setHyTopic(t)} className={`px-3 py-1 rounded-full text-[11px] font-bold border ${hyTopic === t ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}>{t}</button>
-                    ))}
-                  </div>
-                );
-              })()}
-            </div>
+            {/* Toggleable Community Publish Form */}
+            {showHyForm && user && (
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!sharedForm.title.trim() || !sharedForm.pearl.trim()) return;
+                  setSharedUploading(true);
+                  try {
+                    await publishSharedNote({
+                      ...sharedForm,
+                      topic: sharedForm.topic.trim(),
+                      title: sharedForm.title.trim(),
+                      buzzwords: sharedForm.buzzwords.trim(),
+                      goldStandard: sharedForm.goldStandard.trim(),
+                      treatmentOfChoice: sharedForm.treatmentOfChoice.trim(),
+                      pearl: sharedForm.pearl.trim()
+                    });
+                    setSharedForm((prev) => ({
+                      ...prev,
+                      topic: '',
+                      title: '',
+                      buzzwords: '',
+                      goldStandard: '',
+                      treatmentOfChoice: '',
+                      pearl: ''
+                    }));
+                    setShowHyForm(false);
+                  } finally {
+                    setSharedUploading(false);
+                  }
+                }}
+                className="bg-white p-5 rounded-2xl border-2 border-indigo-200 shadow-sm space-y-4 text-left"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-slate-900 text-base">Publish Flashcard to Community</h3>
+                  <span className="text-xs text-slate-500">Posting as {user.displayName}</span>
+                </div>
 
-            {/* Add High-Yield Note Form */}
-            {showHyForm && (
-              <form onSubmit={handleAddHighYield} className="bg-white p-5 rounded-2xl border-2 border-indigo-200 shadow-sm space-y-4">
-                <h3 className="font-bold text-slate-900 text-base">Create Custom High-Yield Flashcard</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-600 mb-1">Subject</label>
                     <select
-                      value={hyForm.subject}
-                      onChange={(e) => setHyForm({ ...hyForm, subject: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.subject}
+                      onChange={(e) => setSharedForm({ ...sharedForm, subject: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800"
                     >
-                      {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                      {SUBJECTS.map((s) => (
+                        <option key={s.id} value={s.name}>{s.icon} {s.name}</option>
+                      ))}
                     </select>
                   </div>
                   <div>
@@ -1707,9 +2358,9 @@ Requirements:
                     <input
                       type="text"
                       placeholder="e.g., Cardiology, Cranial Nerves..."
-                      value={hyForm.topic}
-                      onChange={(e) => setHyForm({ ...hyForm, topic: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.topic}
+                      onChange={(e) => setSharedForm({ ...sharedForm, topic: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -1721,9 +2372,9 @@ Requirements:
                       type="text"
                       required
                       placeholder="e.g., Nephrotic vs Nephritic Syndrome"
-                      value={hyForm.title}
-                      onChange={(e) => setHyForm({ ...hyForm, title: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.title}
+                      onChange={(e) => setSharedForm({ ...sharedForm, title: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -1731,9 +2382,9 @@ Requirements:
                     <input
                       type="text"
                       placeholder="e.g., RBC casts, Smoky urine, Periorbital edema"
-                      value={hyForm.buzzwords}
-                      onChange={(e) => setHyForm({ ...hyForm, buzzwords: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.buzzwords}
+                      onChange={(e) => setSharedForm({ ...sharedForm, buzzwords: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -1744,9 +2395,9 @@ Requirements:
                     <input
                       type="text"
                       placeholder="e.g., Renal Biopsy with Immunofluorescence"
-                      value={hyForm.goldStandard}
-                      onChange={(e) => setHyForm({ ...hyForm, goldStandard: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.goldStandard}
+                      onChange={(e) => setSharedForm({ ...sharedForm, goldStandard: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -1754,9 +2405,9 @@ Requirements:
                     <input
                       type="text"
                       placeholder="e.g., Corticosteroids (Minimal Change Disease)"
-                      value={hyForm.treatmentOfChoice}
-                      onChange={(e) => setHyForm({ ...hyForm, treatmentOfChoice: e.target.value })}
-                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                      value={sharedForm.treatmentOfChoice}
+                      onChange={(e) => setSharedForm({ ...sharedForm, treatmentOfChoice: e.target.value })}
+                      className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -1767,9 +2418,9 @@ Requirements:
                     required
                     rows={2}
                     placeholder="Key exam takeaway..."
-                    value={hyForm.pearl}
-                    onChange={(e) => setHyForm({ ...hyForm, pearl: e.target.value })}
-                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                    value={sharedForm.pearl}
+                    onChange={(e) => setSharedForm({ ...sharedForm, pearl: e.target.value })}
+                    className="w-full border border-slate-300 bg-slate-50 rounded-xl px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -1783,9 +2434,10 @@ Requirements:
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+                    disabled={sharedUploading}
+                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold"
                   >
-                    Save High-Yield Card
+                    {sharedUploading ? 'Publishing...' : 'Publish Flashcard to Group'}
                   </button>
                 </div>
               </form>
@@ -1833,46 +2485,432 @@ Requirements:
               );
             })()}
 
-            {/* High Yield Cards Grid */}
-            <div className={`grid md:grid-cols-2 gap-4 ${hyReview ? 'hidden' : ''}`}>
-              {filteredHighYield.map(note => (
-                <div key={note.id} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
-                        {note.subject}
-                      </span>
-                      <span className="flex items-center gap-2"><span className="text-xs font-semibold text-slate-500">{note.topic}</span><button type="button" title="Delete card" onClick={() => { setHighYieldNotes(p => p.filter(n => n.id !== note.id)); try { const d = JSON.parse(localStorage.getItem('mecee_hy_deleted_v1') || '[]'); localStorage.setItem('mecee_hy_deleted_v1', JSON.stringify([...d, note.id])); } catch (e) { console.error(e); } }} className="text-slate-400 hover:text-rose-500"><Trash2 className="w-3.5 h-3.5" /></button></span>
-                    </div>
+            {/* Two-Column Layout: Main Window (Left) + AI Generator (Right) */}
+            <div className="grid lg:grid-cols-12 gap-5 items-start">
+              {/* Main Left Window */}
+              <div className="lg:col-span-8 space-y-5">
+                {/* High Yield Cards Grid (Collapsed by default) */}
+                <div className={`grid md:grid-cols-2 gap-3 ${hyReview ? 'hidden' : ''}`}>
+                  {filteredHighYield.map((note) => {
+                    const isOpen = !!expandedHyIds[note.id];
+                    return (
+                      <div
+                        key={note.id}
+                        onClick={() => toggleHyCard(note.id)}
+                        className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5 cursor-pointer hover:border-indigo-300 transition text-left"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                            {note.subject}
+                          </span>
+                          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                            <span className="text-[11px] font-bold text-slate-500">
+                              {isOpen ? '▲' : '▼'}
+                            </span>
+                            <button
+                              type="button"
+                              title="Delete card"
+                              onClick={() => {
+                                setHighYieldNotes((p) => p.filter((n) => n.id !== note.id));
+                                try {
+                                  const d = JSON.parse(localStorage.getItem('mecee_hy_deleted_v1') || '[]');
+                                  localStorage.setItem('mecee_hy_deleted_v1', JSON.stringify([...d, note.id]));
+                                } catch (e) {
+                                  console.error(e);
+                                }
+                              }}
+                              className="text-slate-400 hover:text-rose-500"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
 
-                    <h3 className="text-base font-extrabold text-slate-900">{note.title}</h3>
+                        <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                          {note.title || note.topic}
+                        </h3>
 
-                    <div className="space-y-2 text-xs sm:text-sm">
-                      <div className="bg-amber-50 border border-amber-200/80 p-2.5 rounded-xl">
-                        <span className="font-bold text-amber-900">Buzzwords: </span>
-                        <span className="text-amber-950">{note.buzzwords}</span>
+                        {isOpen && (
+                          <div
+                            onClick={(e) => e.stopPropagation()}
+                            className="space-y-3 pt-2 border-t border-slate-100 animate-fadeIn"
+                          >
+                            <div className="text-xs font-bold text-slate-700">{note.title}</div>
+                            <div className="space-y-2 text-xs sm:text-sm">
+                              <div className="bg-amber-50 border border-amber-200/80 p-2.5 rounded-xl">
+                                <span className="font-bold text-amber-900">Buzzwords: </span>
+                                <span className="text-amber-950">{note.buzzwords}</span>
+                              </div>
+                              <div className="bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl">
+                                <span className="font-bold text-slate-800">Gold Standard: </span>
+                                <span className="text-slate-700">{note.goldStandard}</span>
+                              </div>
+                              <div className="bg-emerald-50 border border-emerald-200/80 p-2.5 rounded-xl">
+                                <span className="font-bold text-emerald-900">Tx / DOC: </span>
+                                <span className="text-emerald-950">{note.treatmentOfChoice}</span>
+                              </div>
+                            </div>
+
+                            <div
+                              onClick={() => setHyRevealed((r) => ({ ...r, [note.id]: true }))}
+                              className={`pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700 ${
+                                hyRecall && !hyRevealed[note.id] ? 'mx-blur cursor-pointer' : ''
+                              }`}
+                            >
+                              <strong className="text-indigo-700">Exam Pearl: </strong>
+                              {note.pearl}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                      <div className="bg-slate-50 border border-slate-200/80 p-2.5 rounded-xl">
-                        <span className="font-bold text-slate-800">Gold Standard: </span>
-                        <span className="text-slate-700">{note.goldStandard}</span>
-                      </div>
-                      <div className="bg-emerald-50 border border-emerald-200/80 p-2.5 rounded-xl">
-                        <span className="font-bold text-emerald-900">Tx / DOC: </span>
-                        <span className="text-emerald-950">{note.treatmentOfChoice}</span>
-                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Shared Live Community Feed (Left Main Window) */}
+                <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        Community Shared Notes ({sharedNotes.length})
+                      </h3>
+                      <p className="text-xs text-slate-500">Live flashcards & buzzwords synced across your study group</p>
                     </div>
+                    {user ? (
+                      <button
+                        onClick={handleLogout}
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700"
+                      >
+                        Sign Out ({user.displayName})
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleGoogleLogin}
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                      >
+                        Sign in with Google to Post
+                      </button>
+                    )}
                   </div>
 
-                  <div onClick={() => setHyRevealed(r => ({ ...r, [note.id]: true }))} className={`pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 ${hyRecall && !hyRevealed[note.id] ? 'mx-blur cursor-pointer' : ''}`}>
-                    <strong className="text-indigo-700">Exam Pearl: </strong>
-                    {note.pearl}
+                  <div className="grid md:grid-cols-2 gap-3">
+                    {[...sharedNotes]
+                      .sort((a, b) => {
+                        const engA = (a.likedBy?.length || 0) + (a.comments?.length || 0);
+                        const engB = (b.likedBy?.length || 0) + (b.comments?.length || 0);
+                        return engB - engA;
+                      })
+                      .map((n) => {
+                        const likes = Array.isArray(n.likedBy) ? n.likedBy : [];
+                        const comments = Array.isArray(n.comments) ? n.comments : [];
+                        const isLiked = user
+                          ? likes.some((item) =>
+                              typeof item === 'string' ? item === user.uid : item.uid === user.uid
+                            )
+                          : false;
+                        const showComments = !!openComments[n.id];
+                        const showLikes = !!openLikes[n.id];
+                        const isOpen = !!expandedHyIds[`comm-${n.id}`];
+
+                        return (
+                          <div
+  key={n.id}
+  onClick={() => toggleHyCard(`comm-${n.id}`)}
+  className="bg-white hover:bg-indigo-50/30 rounded-2xl border border-slate-200 shadow-sm p-4 space-y-2.5 cursor-pointer hover:border-indigo-300 transition text-left"
+>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+                                {n.subject}
+                              </span>
+                              <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                                {user?.uid === n.authorId && (
+                                  <button
+                                    onClick={() => removeSharedNote(n.id)}
+                                    className="text-xs font-semibold text-rose-600 hover:underline"
+                                  >
+                                    Delete
+                                  </button>
+                                )}
+                                <span className="text-[11px] font-bold text-slate-500">
+                                  {isOpen ? '▲' : '▼'}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="font-extrabold text-slate-900 text-sm sm:text-base">
+                              {n.title || n.topic}
+                            </div>
+
+                            {isOpen && (
+                              <div
+                                onClick={(e) => e.stopPropagation()}
+                                className="space-y-3 pt-2 border-t border-slate-200/80 animate-fadeIn"
+                              >
+                                <div className="text-xs font-bold text-slate-700">{n.title}</div>
+
+                                <div className="space-y-1.5 text-xs sm:text-sm">
+                                  {n.buzzwords && (
+                                    <div className="bg-amber-50 border border-amber-200/80 p-2 rounded-xl">
+                                      <span className="font-bold text-amber-900">Buzzwords: </span>
+                                      <span className="text-amber-950">{n.buzzwords}</span>
+                                    </div>
+                                  )}
+                                  {n.goldStandard && (
+                                    <div className="bg-slate-200 border border-slate-300 p-2 rounded-xl">
+                                      <span className="font-extrabold text-black">Gold Standard: </span>
+                                      <span className="text-slate-950 font-medium">{n.goldStandard}</span>
+                                    </div>
+                                  )}
+                                  {n.treatmentOfChoice && (
+                                    <div className="bg-emerald-50 border border-emerald-200/80 p-2 rounded-xl">
+                                      <span className="font-bold text-emerald-900">Tx / DOC: </span>
+                                      <span className="text-emerald-950">{n.treatmentOfChoice}</span>
+                                    </div>
+                                  )}
+                                  {n.content && (
+                                    <p className="text-sm whitespace-pre-wrap text-slate-700">{n.content}</p>
+                                  )}
+                                </div>
+
+                                <div className="pt-2.5 border-t border-slate-200/80 space-y-2.5">
+                                {n.pearl && (
+  <div
+    onClick={() =>
+      setHyRevealed((r) => ({ ...r, [`comm-${n.id}`]: true }))
+    }
+    className={`text-xs sm:text-sm text-slate-700 ${
+      hyRecall && !hyRevealed[`comm-${n.id}`] ? 'mx-blur cursor-pointer' : ''
+    }`}
+  >
+    <strong className="text-indigo-700">Exam Pearl: </strong>
+    {n.pearl}
+  </div>
+)}
+
+                                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                                    <span>By {n.authorName}</span>
+                                    <div className="flex items-center gap-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleLikeNote(n)}
+                                        title={isLiked ? 'Unlike' : 'Like'}
+                                        className={`px-2.5 py-1 rounded-lg font-sans font-semibold border transition ${
+                                          isLiked
+                                            ? 'bg-rose-50 border-rose-300 text-rose-700'
+                                            : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                                        }`}
+                                      >
+                                        {isLiked ? '❤️' : '🤍'} {likes.length}
+                                      </button>
+
+                                      {likes.length > 0 && (
+                                        <div
+                                          className="relative inline-block"
+                                          onMouseEnter={() =>
+                                            setOpenLikes((prev) => ({ ...prev, [n.id]: true }))
+                                          }
+                                          onMouseLeave={() =>
+                                            setOpenLikes((prev) => ({ ...prev, [n.id]: false }))
+                                          }
+                                        >
+                                          <button
+                                            type="button"
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              setOpenLikes((prev) => ({ ...prev, [n.id]: !prev[n.id] }));
+                                            }}
+                                            className="px-2 py-1 rounded-lg font-sans text-[11px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+                                          >
+                                            {showLikes ? 'Hide likes' : 'Liked by'}
+                                          </button>
+
+                                          {showLikes && (
+                                            <div
+                                              onClick={(e) => e.stopPropagation()}
+                                              className="absolute bottom-full left-0 mb-2 w-48 max-h-44 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl p-2.5 z-30 text-xs"
+                                            >
+                                              <div className="font-bold text-slate-700 pb-1.5 mb-1.5 border-b border-slate-100">
+                                                Liked by ({likes.length})
+                                              </div>
+                                              <ul className="space-y-1">
+                                                {likes.map((item, idx) => {
+                                                  const likerName =
+                                                    typeof item === 'string' ? 'Peer Contributor' : item.name || 'Peer Contributor';
+                                                  return (
+                                                    <li
+                                                      key={item.uid || item || idx}
+                                                      className="text-slate-600 truncate flex items-center gap-1.5"
+                                                    >
+                                                      <span className="text-rose-500">❤️</span>
+                                                      <span>{likerName}</span>
+                                                    </li>
+                                                  );
+                                                })}
+                                              </ul>
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
+
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setOpenComments((prev) => ({ ...prev, [n.id]: !prev[n.id] }))
+                                        }
+                                        title="Toggle comments"
+                                        className={`px-2.5 py-1 rounded-lg font-sans font-semibold border transition ${
+                                          showComments
+                                            ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
+                                            : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
+                                        }`}
+                                      >
+                                        💬 {comments.length}
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  {showComments && (
+                                    <div className="space-y-2 pt-1 text-left font-sans">
+                                      {comments.length > 0 ? (
+                                        <div className="space-y-1.5 bg-white border border-slate-200/80 rounded-xl p-2.5 max-h-36 overflow-y-auto text-left">
+                                          {comments.map((c) => (
+                                            <div key={c.id} className="text-xs text-slate-700 text-left font-sans font-normal leading-relaxed">
+                                              <span className="font-semibold text-slate-900">{c.authorName}: </span>
+                                              <span>{c.text}</span>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      ) : (
+                                        <p className="text-xs text-slate-400 text-left font-sans">No comments yet.</p>
+                                      )}
+
+                                      {user && (
+                                        <form
+                                          onSubmit={async (e) => {
+                                            e.preventDefault();
+                                            const draft = commentDrafts[n.id] || '';
+                                            if (!draft.trim()) return;
+                                            await addCommentToNote(n.id, draft);
+                                            setCommentDrafts((prev) => ({ ...prev, [n.id]: '' }));
+                                          }}
+                                          className="flex gap-1.5"
+                                        >
+                                          <input
+                                            type="text"
+                                            placeholder="Add a comment or mnemonic..."
+                                            value={commentDrafts[n.id] || ''}
+                                            onChange={(e) =>
+                                              setCommentDrafts((prev) => ({ ...prev, [n.id]: e.target.value }))
+                                            }
+                                            className="flex-1 border border-slate-300 bg-white rounded-lg px-2.5 py-1.5 text-xs text-left font-sans font-normal text-slate-800"
+                                          />
+                                          <button
+                                            type="submit"
+                                            className="px-3 py-1.5 rounded-lg text-xs font-sans font-semibold bg-indigo-600 hover:bg-indigo-700 text-white"
+                                          >
+                                            Post
+                                          </button>
+                                        </form>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                   </div>
                 </div>
-              ))}
+              </div>
+
+              {/* Right Window: Generate Cards with AI */}
+              <aside className="lg:col-span-4 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3 lg:sticky lg:top-20 text-left">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4" /> Generate cards with AI
+                  </span>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => { setHyRecall((v) => !v); setHyRevealed({}); }}
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1 border ${hyRecall ? 'bg-indigo-600 text-white border-transparent' : 'border-slate-300 text-slate-700'}`}
+                    >
+                      <EyeOff className="w-3 h-3" /> Recall {hyRecall ? 'ON' : 'OFF'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setHyReview((v) => !v); setHyShow(false); }}
+                      className={`px-2.5 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1 border ${hyReview ? 'bg-indigo-600 text-white border-transparent' : 'border-slate-300 text-slate-700'}`}
+                    >
+                      <RefreshCw className="w-3 h-3" /> Due ({filteredHighYield.filter((n) => !hySrs[n.id] || hySrs[n.id].due <= Date.now()).length})
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <select
+                    value={hyAiSubject}
+                    onChange={(e) => setHyAiSubject(e.target.value)}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50"
+                  >
+                    {SUBJECTS.map((s) => (
+                      <option key={s.id} value={s.name}>{s.icon} {s.name}</option>
+                    ))}
+                  </select>
+                  <input
+                    value={hyAiTopic}
+                    onChange={(e) => setHyAiTopic(e.target.value)}
+                    placeholder="Topic (optional) e.g. Nephrology"
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-slate-50"
+                  />
+                  <select
+                    value={hyAiCount}
+                    onChange={(e) => setHyAiCount(Number(e.target.value))}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50"
+                  >
+                    {[4, 6, 8, 10].map((n) => (
+                      <option key={n} value={n}>{n} cards</option>
+                    ))}
+                  </select>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={generateAiHighYield}
+                  disabled={hyAiLoading}
+                  className="w-full py-2.5 rounded-xl bg-indigo-600 disabled:opacity-60 text-white text-sm font-bold flex items-center justify-center gap-2"
+                >
+                  {hyAiLoading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
+                  <span>{hyAiLoading ? 'Writing high-yield cards…' : 'Generate High-Yield Cards'}</span>
+                </button>
+
+                {hyAiNote && <p className="text-xs font-semibold text-slate-700">{hyAiNote}</p>}
+
+                {(() => {
+                  const topics = [...new Set(highYieldNotes.filter((n) => hySubjectFilter === 'All' || n.subject === hySubjectFilter).map((n) => n.topic))];
+                  return topics.length > 1 && (
+                    <div className="pt-2 border-t border-slate-100 space-y-1.5">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Filter by Topic</span>
+                      <div className="flex gap-1.5 flex-wrap">
+                        {['All', ...topics].map((t) => (
+                          <button
+                            type="button"
+                            key={t}
+                            onClick={() => setHyTopic(t)}
+                            className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${hyTopic === t ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}
+                          >
+                            {t}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
+              </aside>
             </div>
           </div>
         )}
-
         {/* =========================================================
             TAB 4: AI QUESTION GENERATOR (GEMINI POWERED)
            ========================================================= */}
@@ -2023,174 +3061,373 @@ Requirements:
             TAB 5: CUSTOM Q-BANK BUILDER & JSON IMPORT/EXPORT
            ========================================================= */}
         {activeTab === 'qbank' && (
-          <div className="grid lg:grid-cols-3 gap-6">
-            {/* Left 2 Columns: Manual Entry Form */}
-            <form onSubmit={handleAddCustomQuestion} className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-extrabold text-slate-900">Add Custom MCQ to Q-Bank</h2>
-                <span className="text-xs font-semibold text-slate-500">Total Stored: {questions.length}</span>
-              </div>
-
-              {qBankBanner && (
-                <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold">
-                  {qBankBanner}
+          <div className="space-y-6">
+            <div className="grid lg:grid-cols-3 gap-6">
+              {/* Left 2 Columns: Manual Entry Form */}
+              <form onSubmit={handleAddCustomQuestion} className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-extrabold text-slate-900">Add Custom MCQ to Q-Bank</h2>
+                  <span className="text-xs font-semibold text-slate-500">Total Stored: {questions.length}</span>
                 </div>
-              )}
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subject</label>
-                <select
-                  value={newQSubject}
-                  onChange={(e) => setNewQSubject(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-slate-50"
-                >
-                  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
-                </select>
-              </div>
+                {qBankBanner && (
+                  <div className="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs sm:text-sm font-semibold">
+                    {qBankBanner}
+                  </div>
+                )}
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Clinical Stem / Question *</label>
-                <textarea
-                  required
-                  rows={3}
-                  value={newQStem}
-                  onChange={(e) => setNewQStem(e.target.value)}
-                  placeholder="Enter clinical vignette or direct question..."
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                />
-              </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subject</label>
+                  <select
+                    value={newQSubject}
+                    onChange={(e) => setNewQSubject(e.target.value)}
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-slate-50"
+                  >
+                    {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.name}</option>)}
+                  </select>
+                </div>
 
-              <div className="space-y-3">
-                <label className="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer Selection *</label>
-                {['A', 'B', 'C', 'D'].map((letter, idx) => (
-                  <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        name="correctOptionRadio"
-                        checked={newQCorrect === idx}
-                        onChange={() => setNewQCorrect(idx)}
-                        className="w-4 h-4 text-indigo-600"
-                      />
-                      <span className="font-bold text-xs text-slate-700">Option {letter} {newQCorrect === idx && '(Correct Answer)'}</span>
-                    </div>
-                    <input
-                      type="text"
-                      required
-                      value={newQOpts[idx]}
-                      onChange={(e) => {
-                        const copy = [...newQOpts];
-                        copy[idx] = e.target.value;
-                        setNewQOpts(copy);
-                      }}
-                      placeholder={`Enter text for Option ${letter}`}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
-                    />
-                    {newQCorrect !== idx && (
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Clinical Stem / Question *</label>
+                  <textarea
+                    required
+                    rows={3}
+                    value={newQStem}
+                    onChange={(e) => setNewQStem(e.target.value)}
+                    placeholder="Enter clinical vignette or direct question..."
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer Selection *</label>
+                    <span className={`text-xs font-bold ${newQCorrect === '' ? 'text-amber-700' : 'text-emerald-700'}`}>
+                      {newQCorrect === '' ? 'No answer selected yet' : `Correct: Option ${['A', 'B', 'C', 'D'][newQCorrect]}`}
+                    </span>
+                  </div>
+                  {['A', 'B', 'C', 'D'].map((letter, idx) => (
+                    <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="correctOptionRadio"
+                          checked={newQCorrect === idx}
+                          onChange={() => setNewQCorrect(idx)}
+                          className="w-4 h-4 text-indigo-600"
+                        />
+                        <span className="font-bold text-xs text-slate-700">Option {letter} {newQCorrect === idx && '(Correct Answer)'}</span>
+                      </div>
                       <input
                         type="text"
-                        value={newQDistractors[idx]}
+                        required
+                        value={newQOpts[idx]}
                         onChange={(e) => {
-                          const copy = [...newQDistractors];
+                          const copy = [...newQOpts];
                           copy[idx] = e.target.value;
-                          setNewQDistractors(copy);
+                          setNewQOpts(copy);
                         }}
-                        placeholder={`Optional: Why is Option ${letter} incorrect?`}
-                        className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white text-slate-600"
+                        placeholder={`Enter text for Option ${letter}`}
+                        className="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"
                       />
-                    )}
-                  </div>
-                ))}
-              </div>
+                      {newQCorrect !== idx && (
+                        <input
+                          type="text"
+                          value={newQDistractors[idx]}
+                          onChange={(e) => {
+                            const copy = [...newQDistractors];
+                            copy[idx] = e.target.value;
+                            setNewQDistractors(copy);
+                          }}
+                          placeholder={`Optional: Why is Option ${letter} incorrect?`}
+                          className="w-full border border-slate-200 rounded-lg px-3 py-1.5 text-xs bg-white text-slate-600"
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Detailed Explanation</label>
-                <textarea
-                  rows={2}
-                  value={newQExplanation}
-                  onChange={(e) => setNewQExplanation(e.target.value)}
-                  placeholder="Explain the core medical concept behind the right answer..."
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm"
-              >
-                Add Question to Q-Bank
-              </button>
-            </form>
-
-            {/* Right Column: Bulk Import / Export & Backup */}
-            <div className="space-y-5">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-                <h3 className="font-extrabold text-slate-900 text-base">Bulk Share & Backup (JSON)</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Export your entire question bank to share with friends on WhatsApp/Telegram, or import a JSON question file.
-                </p>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Detailed Explanation</label>
+                  <textarea
+                    rows={2}
+                    value={newQExplanation}
+                    onChange={(e) => setNewQExplanation(e.target.value)}
+                    placeholder="Explain the core medical concept behind the right answer..."
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+                  />
+                </div>
 
                 <button
-                  type="button"
-                  onClick={handleExportBackup}
-                  className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                  type="submit"
+                  className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm"
                 >
-                  <Download className="w-4 h-4" />
-                  <span>Permanent Backup · {questions.length} Qs + {highYieldNotes.length} cards</span>
+                  Add Question to Q-Bank
                 </button>
-                <p className="text-[11px] text-slate-500 leading-relaxed">
-                  Save the downloaded file as <b>public/questionBank.json</b> in your project and commit it. Your bank then loads automatically on any device or deploy, and can never be wiped by clearing the browser.
-                </p>
+              </form>
 
-                <button
-                  type="button"
-                  onClick={handleExportJson}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Export Q-Bank (.JSON)</span>
-                </button>
+              {/* Right Column: Bulk Import / Export & Backup */}
+              <div className="space-y-5">
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                  <h3 className="font-extrabold text-slate-900 text-base">Bulk import your MCQs & Backup (JSON)</h3>
+                  {isAdmin && ( <p className="text-xs text-slate-600 leading-relaxed">
+                    Export your entire question bank to share with friends on WhatsApp/Telegram, or import a JSON question file.
+                  </p>)}
 
-                <label className="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
-                  <Upload className="w-4 h-4" />
-                  <span>Bulk Import (.JSON, multi-file)</span>
-                  <input type="file" accept=".json" multiple onChange={handleImportJson} className="hidden" />
-                </label>
-                <p className="text-[11px] text-slate-500">Select several files at once. Accepts an array or {"{questions:[...]}"}; answer as index, letter or text. Duplicates are skipped; missing subjects use the one chosen in the form.</p>
-                <textarea
-                  rows={4}
-                  value={pasteJson}
-                  onChange={(e) => setPasteJson(e.target.value)}
-                  placeholder="…or paste JSON here (e.g. from ChatGPT / Gemini)"
-                  className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono"
-                />
-                <div className="grid grid-cols-2 gap-2">
-                  <button type="button" onClick={handlePasteImport} disabled={!pasteJson.trim()} className="py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40">Import Pasted</button>
-                  <button type="button" onClick={downloadTemplate} className="py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">Get Template</button>
+                  {isAdmin && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleExportBackup}
+                        className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Permanent Backup · {questions.length} Qs + {highYieldNotes.length} cards</span>
+                      </button>
+                      <p className="text-[11px] text-slate-500 leading-relaxed">
+                        Save the downloaded file as <b>public/questionBank.json</b> in your project and commit it. Your bank then loads automatically on any device or deploy, and can never be wiped by clearing the browser.
+                      </p>
+                    </>
+                  )}
+{isAdmin && (
+                  <button
+                    type="button"
+                    onClick={handleExportJson}
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Export Q-Bank (.JSON)</span>
+                  </button>
+)}
+                  <label className="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                    <Upload className="w-4 h-4" />
+                    <span>Bulk Import (.JSON, multi-file)</span>
+                    <input type="file" accept=".json" multiple onChange={handleImportJson} className="hidden" />
+                  </label>
+                  <p className="text-[11px] text-slate-500 leading-relaxed">
+  Select one or more <b>.json</b> files (or paste JSON). Accepts <code>[...]</code> or <code>{"{questions:[...]}"}</code> with 4 options; answer as <code>0–3</code>, <code>A–D</code>, or exact option text. Duplicates are skipped; missing subjects use the form's subject.
+</p>
+                  <textarea
+                    rows={4}
+                    value={pasteJson}
+                    onChange={(e) => setPasteJson(e.target.value)}
+                    placeholder="…or paste JSON here (e.g. from ChatGPT / Gemini)"
+                    className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" onClick={handlePasteImport} disabled={!pasteJson.trim()} className="py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-40">Import Pasted</button>
+                    <button type="button" onClick={downloadTemplate} className="py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">Get Template</button>
+                  </div>
                 </div>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
-                <h3 className="font-extrabold text-slate-900 text-sm">MECEE-PG Blueprint</h3>
-                <div className="space-y-2 text-xs text-slate-600">
-                  <div className="flex justify-between py-1 border-b border-slate-100">
-                    <span>Clinical Subjects</span>
-                    <span className="font-bold text-slate-900">115 Marks</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-100">
-                    <span>Basic Medical Sciences</span>
-                    <span className="font-bold text-slate-900">75 Marks</span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span>CPD, Ethics & BCLS</span>
-                    <span className="font-bold text-slate-900">10 Marks</span>
-                  </div>
                 </div>
-              </div>
             </div>
+
+            {/* Admin / User Question List: Role-Scoped */}
+            {(() => {
+              const isCustomOrImported = (q) =>
+                String(q.id).startsWith('custom-') ||
+                String(q.id).startsWith('imp-') ||
+                (q.createdBy && q.createdBy !== 'admin');
+
+              const boxQuestions = isAdmin
+                ? questions.filter(isCustomOrImported)
+                : questions.filter((q) => isCustomOrImported(q) && q.createdBy === currentUserId);
+
+              return (
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4 text-left">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-extrabold text-slate-900">
+                        Custom & Uploaded Questions ({boxQuestions.length})
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {isAdmin
+                          ? 'Admin view: click Edit to fix questions or answers, or Delete to remove them.'
+                          : 'You can view, edit, or delete only the questions you uploaded.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {boxQuestions.length === 0 ? (
+                    <p className="text-xs text-slate-500 py-2">
+                      {isAdmin
+                        ? 'No custom or imported questions yet.'
+                        : 'You have not uploaded any custom questions yet.'}
+                    </p>
+                  ) : (
+                    <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                      {boxQuestions.map((q) => {
+                        const letters = ['A', 'B', 'C', 'D'];
+                        return (
+                          <div
+                            key={q.id}
+                            className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 text-left"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="space-y-1">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">
+                                    {q.subject}
+                                  </span>
+                                  <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+                                    By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
+                                  </span>
+                                </div>
+                                <p className="text-sm font-bold text-slate-900">{q.stem}</p>
+                              </div>
+                              {canEditOrDeleteQuestion(q) && (
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={() => startEditQuestion(q)}
+                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                                  >
+                                    Edit
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteQuestion(q.id)}
+                                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50"
+                                  >
+                                    Delete
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                            <div className="grid sm:grid-cols-2 gap-1.5 text-xs">
+                              {(q.options || []).map((opt, idx) => {
+                                const isRight = q.correctIndex === idx;
+                                return (
+                                  <div
+                                    key={idx}
+                                    className={`px-2.5 py-1.5 rounded-lg border ${
+                                      isRight
+                                        ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-bold'
+                                        : 'bg-white border-slate-200 text-slate-700'
+                                    }`}
+                                  >
+                                    {letters[idx]}. {opt} {isRight ? '✓ (Correct)' : ''}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* Edit Window (Modal) */}
+            {editingQId && editQDraft && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+                <form
+                  onSubmit={handleSaveEditedQuestion}
+                  className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4 text-left"
+                >
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <div>
+                      <h3 className="text-lg font-extrabold text-slate-900">Edit Question & Answer</h3>
+                      <p className="text-xs text-slate-500">Update the question stem, options, correct answer, or explanation.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingQId(null);
+                        setEditQDraft(null);
+                      }}
+                      className="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100"
+                    >
+                      ✕ Close
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Subject</label>
+                    <select
+                      value={editQDraft.subject}
+                      onChange={(e) => setEditQDraft({ ...editQDraft, subject: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50 text-slate-900"
+                    >
+                      {SUBJECTS.map((s) => (
+                        <option key={s.id} value={s.name}>{s.name}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Question Stem</label>
+                    <textarea
+                      rows={3}
+                      value={editQDraft.stem}
+                      onChange={(e) => setEditQDraft({ ...editQDraft, stem: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white text-slate-900"
+                    />
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <label className="block text-xs font-bold uppercase text-slate-600">Options & Correct Answer</label>
+                    {['A', 'B', 'C', 'D'].map((letter, idx) => (
+                      <div key={idx} className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center gap-2.5">
+                        <input
+                          type="radio"
+                          name="modalCorrectOption"
+                          checked={editQDraft.correctIndex === idx}
+                          onChange={() => setEditQDraft({ ...editQDraft, correctIndex: idx })}
+                          className="w-4 h-4 text-indigo-600"
+                        />
+                        <span className="text-xs font-bold text-slate-700 w-24">
+                          Option {letter} {editQDraft.correctIndex === idx && '✓'}
+                        </span>
+                        <input
+                          type="text"
+                          value={editQDraft.options[idx] || ''}
+                          onChange={(e) => {
+                            const nextOpts = [...editQDraft.options];
+                            nextOpts[idx] = e.target.value;
+                            setEditQDraft({ ...editQDraft, options: nextOpts });
+                          }}
+                          className="flex-1 border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white text-slate-900"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-600 mb-1">Explanation</label>
+                    <textarea
+                      rows={2}
+                      value={editQDraft.explanation}
+                      onChange={(e) => setEditQDraft({ ...editQDraft, explanation: e.target.value })}
+                      className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white text-slate-900"
+                    />
+                  </div>
+
+                  <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingQId(null);
+                        setEditQDraft(null);
+                      }}
+                      className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+                    >
+                      Save Question
+                    </button>
+                  </div>
+                </form>
+              </div>
+            )}
           </div>
         )}
-
         {/* =========================================================
             TAB 6: PERFORMANCE ANALYTICS
            ========================================================= */}
