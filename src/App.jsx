@@ -1086,11 +1086,11 @@ function AppInner() {
     return () => window.removeEventListener('keydown', h);
   });
 
-  // --- TIMED EXAM MODE STATE ---
+ // --- TIMED EXAM MODE STATE ---
   const [examConfigCount, setExamConfigCount] = useState(10);
   const [examSubject, setExamSubject] = useState('All');
   const [examNeg, setExamNeg] = useState(0.25);
-  const [examSecPerQ, setExamSecPerQ] = useState(60);
+  const [examSecPerQ, setExamSecPerQ] = useState(54);
   const [examStatus, setExamStatus] = useState('idle'); // idle, running, submitted
   const [examQuestions, setExamQuestions] = useState([]);
   const [examAnswers, setExamAnswers] = useState({}); // { qIndex: optionIndex }
@@ -1098,16 +1098,77 @@ function AppInner() {
   const [timeLeft, setTimeLeft] = useState(0); // seconds
 
   const startTimedExam = () => {
-    const pool = examSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === examSubject);
-    if (!pool.length) return;
-    const shuffled = [...pool].sort(() => 0.5 - Math.random());
-    const count = Math.min(examConfigCount, shuffled.length);
-    const selected = shuffled.slice(0, count);
-    setExamQuestions(selected);
+    if (examSubject !== 'All') {
+      const pool = studyQuestions.filter((q) => q.subject === examSubject);
+      if (!pool.length) return;
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const count = Math.min(examConfigCount, shuffled.length);
+      const selected = shuffled.slice(0, count);
+      setExamQuestions(selected);
+      setExamAnswers({});
+      setExamCurrentIdx(0);
+      setTimeLeft(Math.round(count * examSecPerQ));
+      setExamStatus('running');
+      return;
+    }
+
+    if (!studyQuestions.length) return;
+    const totalCount = Math.min(examConfigCount, studyQuestions.length);
+    const totalWeight = SUBJECTS.reduce((sum, s) => sum + (Number(s.weight) || 0), 0) || 200;
+
+    // Shuffle each subject pool independently
+    const poolsBySubject = new Map();
+    SUBJECTS.forEach((s) => {
+      const subPool = studyQuestions
+        .filter((q) => q.subject === s.name)
+        .sort(() => Math.random() - 0.5);
+      poolsBySubject.set(s.name, subPool);
+    });
+
+    // Allocate counts strictly proportional to MECEE weights (exact for 200 & 100 Qs)
+    const allocations = SUBJECTS.map((s) => {
+      const weight = Number(s.weight) || 0;
+      const exact = (weight / totalWeight) * totalCount;
+      const base = Math.floor(exact);
+      return { name: s.name, base, rem: exact - base };
+    });
+
+    let assigned = allocations.reduce((sum, a) => sum + a.base, 0);
+    allocations.sort((a, b) => b.rem - a.rem);
+    for (let i = 0; i < allocations.length && assigned < totalCount; i++) {
+      allocations[i].base += 1;
+      assigned += 1;
+    }
+
+    const picked = [];
+    const pickedIds = new Set();
+
+    allocations.forEach(({ name, base }) => {
+      const subPool = poolsBySubject.get(name) || [];
+      const take = subPool.slice(0, base);
+      take.forEach((q) => {
+        picked.push(q);
+        pickedIds.add(String(q.id));
+      });
+    });
+
+    // Backfill from remaining questions if any single subject had fewer items than its quota
+    if (picked.length < totalCount) {
+      const leftovers = studyQuestions
+        .filter((q) => !pickedIds.has(String(q.id)))
+        .sort(() => Math.random() - 0.5);
+      for (const q of leftovers) {
+        if (picked.length >= totalCount) break;
+        picked.push(q);
+        pickedIds.add(String(q.id));
+      }
+    }
+
+    const finalExamSet = picked.sort(() => Math.random() - 0.5);
+    setExamQuestions(finalExamSet);
     setExamAnswers({});
     setExamCurrentIdx(0);
-    // MECEE-PG pace: ~54 seconds per question (180 mins for 200 Qs) -> 60s per question for practice
-    setTimeLeft(Math.round(count * examSecPerQ));
+    setTimeLeft(Math.round(finalExamSet.length * examSecPerQ));
     setExamStatus('running');
   };
 
@@ -1168,8 +1229,12 @@ function AppInner() {
   }, [examStatus]);
 
   const formatTime = (secs) => {
-    const m = Math.floor(secs / 60);
+    const h = Math.floor(secs / 3600);
+    const m = Math.floor((secs % 3600) / 60);
     const s = secs % 60;
+    if (h > 0) {
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
@@ -2083,7 +2148,7 @@ if (authLoading) {
                 <div className="space-y-2">
                   <h2 className="text-2xl font-extrabold text-slate-900">MECEE-PG Timed Mock Simulator</h2>
                   <p className="text-sm text-slate-600">
-                    Test your speed and accuracy under real Nepal Medical Education Commission exam rules. Answers and explanations remain hidden until you submit.
+                    Test your speed and accuracy under real Nepal Medical Education Commission exam rules. Mixed exams draw questions using the exact MECEE subject blueprint (115 Clinical • 75 Basic • 10 CPD).
                   </p>
                 </div>
 
@@ -2106,9 +2171,9 @@ if (authLoading) {
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Subject</label>
                     <select value={examSubject} onChange={(e) => setExamSubject(e.target.value)} className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold bg-slate-50">
-  <option value="All">Mixed – All Subjects ({studyQuestions.length})</option>
-  {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name} ({studyQuestions.filter(q => q.subject === s.name).length})</option>)}
-</select>
+                      <option value="All">Mixed – MECEE Blueprint ({studyQuestions.length})</option>
+                      {SUBJECTS.map(s => <option key={s.id} value={s.name}>{s.icon} {s.name} ({studyQuestions.filter(q => q.subject === s.name).length})</option>)}
+                    </select>
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Negative Marking</label>
@@ -2132,22 +2197,29 @@ if (authLoading) {
                 </div>
 
                 <div className="space-y-2 text-left">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
-  Select Number of Questions (Available: {examSubject === 'All' ? studyQuestions.length : studyQuestions.filter(q => q.subject === examSubject).length})
-</label>
-                  <div className="grid grid-cols-4 gap-3">
-                    {[10, 25, 50, 100].map(num => (
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                      Select Number of Questions (Available: {examSubject === 'All' ? studyQuestions.length : studyQuestions.filter(q => q.subject === examSubject).length})
+                    </label>
+                    <span className="text-xs font-semibold text-indigo-600">
+                      Duration: {formatTime(Math.round(Math.min(examConfigCount, examSubject === 'All' ? studyQuestions.length : studyQuestions.filter(q => q.subject === examSubject).length) * examSecPerQ))}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-2 sm:gap-3">
+                    {[10, 25, 50, 100, 200].map(num => (
                       <button
                         key={num}
                         type="button"
                         onClick={() => setExamConfigCount(num)}
-                        className={`py-3 rounded-xl font-bold text-sm border-2 transition-all ${
+                        className={`py-3 rounded-xl font-bold text-xs sm:text-sm border-2 transition-all flex flex-col items-center justify-center ${
                           examConfigCount === num
                             ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
                             : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                         }`}
                       >
-                        {num} Qs
+                        <span>{num} Qs</span>
+                        {num === 200 && <span className="text-[10px] font-semibold opacity-80">Full MECEE</span>}
+                        {num === 100 && <span className="text-[10px] font-semibold opacity-80">Half Mock</span>}
                       </button>
                     ))}
                   </div>
@@ -2215,27 +2287,27 @@ if (authLoading) {
                 {/* Current Exam Question Card */}
                 <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
                   <div className="flex items-center justify-between">
-  <div className="flex items-center gap-2 flex-wrap">
-    <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-      {examQuestions[examCurrentIdx].subject}
-    </span>
-    <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-      By {examQuestions[examCurrentIdx].createdByName || (examQuestions[examCurrentIdx].createdBy === currentUserId ? currentUserName : examQuestions[examCurrentIdx].createdBy) || 'Core Bank'}
-    </span>
-  </div>
-  {examAnswers[examCurrentIdx] !== undefined && (
-    <button
-      onClick={() => {
-        const copy = { ...examAnswers };
-        delete copy[examCurrentIdx];
-        setExamAnswers(copy);
-      }}
-      className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
-    >
-      Clear Selection
-    </button>
-  )}
-</div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                        {examQuestions[examCurrentIdx].subject}
+                      </span>
+                      <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+                        By {examQuestions[examCurrentIdx].createdByName || (examQuestions[examCurrentIdx].createdBy === currentUserId ? currentUserName : examQuestions[examCurrentIdx].createdBy) || 'Core Bank'}
+                      </span>
+                    </div>
+                    {examAnswers[examCurrentIdx] !== undefined && (
+                      <button
+                        onClick={() => {
+                          const copy = { ...examAnswers };
+                          delete copy[examCurrentIdx];
+                          setExamAnswers(copy);
+                        }}
+                        className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
+                      >
+                        Clear Selection
+                      </button>
+                    )}
+                  </div>
 
                   <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
                     {examQuestions[examCurrentIdx].stem}
@@ -2320,7 +2392,7 @@ if (authLoading) {
                   </div>
                 </div>
 
-               {/* Post-Exam Detailed Review */}
+                {/* Post-Exam Detailed Review */}
                 <div className="space-y-4">
                   <h3 className="text-lg font-bold text-slate-900">Detailed Solution & Distractor Review</h3>
                   {examQuestions.map((q, idx) => {
@@ -2328,15 +2400,15 @@ if (authLoading) {
                     const letters = ['A', 'B', 'C', 'D'];
                     return (
                       <div key={q.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-  <div className="flex items-center justify-between gap-2">
-    <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-        Q{idx + 1} • {q.subject}
-      </span>
-      <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-        By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
-      </span>
-    </div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                              Q{idx + 1} • {q.subject}
+                            </span>
+                            <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+                              By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
+                            </span>
+                          </div>
                           <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
                             userAns === undefined
                               ? 'bg-slate-100 text-slate-600'
