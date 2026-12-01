@@ -46,7 +46,7 @@ const SUBJECTS = [
   
   // Clinical Subjects (115 Marks)
   { id: 'medicine', name: 'Internal Medicine & Allied', category: SUBJECT_CATEGORIES.CLINICAL, weight: 18, icon: '🩺' },
-  { id: 'surgery', name: 'General Surgery & Allied', category: SUBJECT_CATEGORIES.CLINICAL, weight: 18, icon: '🔪' },
+  { id: 'surgery', name: 'General Surgery & Allied', category: SUBJECT_CATEGORIES.CLINICAL, weight: 17, icon: '🔪' },
   { id: 'obgyn', name: 'Obstetrics & Gynecology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 12, icon: '🤱' },
   { id: 'pediatrics', name: 'Pediatrics', category: SUBJECT_CATEGORIES.CLINICAL, weight: 12, icon: '👶' },
   { id: 'orthopedics', name: 'Orthopedics', category: SUBJECT_CATEGORIES.CLINICAL, weight: 10, icon: '🦾' },
@@ -56,7 +56,6 @@ const SUBJECTS = [
   { id: 'psychiatry', name: 'Psychiatry', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🧠' },
   { id: 'radiology', name: 'Radiology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🩻' },
   { id: 'dermatology', name: 'Dermatology', category: SUBJECT_CATEGORIES.CLINICAL, weight: 7, icon: '🧴' },
-
   // CPD & Health Management (10 Marks)
   { id: 'cpd', name: 'Medical Ethics, Patient Safety & BCLS', category: SUBJECT_CATEGORIES.CPD, weight: 10, icon: '🏥' }
 ];
@@ -418,13 +417,13 @@ function QBankBuilderTab({
   newQDistractors,
   setNewQDistractors,
   handleAddCustomQuestion,
-  editingQId,
-  setEditingQId,
-  editQDraft,
-  setEditQDraft,
   startEditQuestion,
-  handleSaveEditedQuestion,
   handleDeleteQuestion,
+  manageableQuestions = [],
+  isAdmin = false,
+  canEditOrDeleteQuestion,
+  showCustomQuestionsList = false,
+  setShowCustomQuestionsList,
   children
 }) {
   const letters = ['A', 'B', 'C', 'D'];
@@ -815,9 +814,8 @@ function AppInner() {
     });
     return () => unsubNotes();
   }, []);
-
-  const handleGoogleLogin = () => signInWithPopup(auth, googleProvider);
-  const handleLogout = () => signOut(auth);
+const handleGoogleLogin = () => handleGoogleSignIn();
+  const handleLogout = () => handleSignOut();
   const publishSharedNote = async (noteData) => {
     if (!user) return alert('Please sign in with Google first.');
     await addDoc(collection(db, 'shared_notes'), {
@@ -992,10 +990,13 @@ function AppInner() {
     setHyShow(false);
   };
 
-  // --- PRACTICE MODE STATE ---
+ // --- PRACTICE MODE STATE ---
   const [practiceSubject, setPracticeSubject] = useState('All');
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null); // Remains null until user taps an option
+  const [practiceHistory, setPracticeHistory] = useState([]); // Array of question IDs in current session
+  const [practiceHistoryIdx, setPracticeHistoryIdx] = useState(-1);
+  const [practiceSessionAnswers, setPracticeSessionAnswers] = useState({}); // { [qId]: chosenOptionIdx }
 
   const filteredPracticeQuestions = useMemo(() => {
     let pool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
@@ -1006,28 +1007,60 @@ function AppInner() {
 
   const activeQuestion = filteredPracticeQuestions[currentQIndex] || filteredPracticeQuestions[0];
   const hasInitializedRandomRef = useRef(false);
+
+  const startPracticeHistoryWithPool = (pool) => {
+    if (!pool || pool.length === 0) {
+      setPracticeHistory([]);
+      setPracticeHistoryIdx(-1);
+      setCurrentQIndex(0);
+      setSelectedOption(null);
+      setPracticeSessionAnswers({});
+      return;
+    }
+    const randomIdx = Math.floor(Math.random() * pool.length);
+    const firstQ = pool[randomIdx];
+    setCurrentQIndex(randomIdx);
+    setSelectedOption(null);
+    setPracticeSessionAnswers({});
+    setPracticeHistory([String(firstQ.id)]);
+    setPracticeHistoryIdx(0);
+  };
+
   useEffect(() => {
     if (!hasInitializedRandomRef.current && filteredPracticeQuestions.length > 0) {
-      const randomIdx = Math.floor(Math.random() * filteredPracticeQuestions.length);
-      setCurrentQIndex(randomIdx);
-      setSelectedOption(null);
+      startPracticeHistoryWithPool(filteredPracticeQuestions);
       hasInitializedRandomRef.current = true;
     }
-  }, [filteredPracticeQuestions.length]);
+  }, [filteredPracticeQuestions]);
+
+  // Reset session history when switching between All / Missed / Bookmarked
+  const prevPracticeModeRef = useRef(practiceMode);
+  useEffect(() => {
+    if (prevPracticeModeRef.current !== practiceMode) {
+      prevPracticeModeRef.current = practiceMode;
+      if (hasInitializedRandomRef.current) {
+        startPracticeHistoryWithPool(filteredPracticeQuestions);
+      }
+    }
+  }, [practiceMode, filteredPracticeQuestions]);
 
   const handlePracticeSubjectChange = (subj) => {
     setPracticeSubject(subj);
     let nextPool = subj === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === subj);
     if (practiceMode === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
     if (practiceMode === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
-    const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
-    setCurrentQIndex(randomIdx);
-    setSelectedOption(null);
+    startPracticeHistoryWithPool(nextPool);
   };
 
   const handleSelectPracticeOption = (idx) => {
     if (selectedOption !== null || !activeQuestion) return; // Prevent re-answering
+    if (practiceSessionAnswers[activeQuestion.id] !== undefined) {
+      setSelectedOption(practiceSessionAnswers[activeQuestion.id]);
+      return;
+    }
+
     setSelectedOption(idx);
+    setPracticeSessionAnswers(prev => ({ ...prev, [activeQuestion.id]: idx }));
 
     const isCorrect = idx === activeQuestion.correctIndex;
     setStreak(st => (isCorrect ? st + 1 : 0));
@@ -1050,19 +1083,97 @@ function AppInner() {
     });
   };
 
+  const handleBackPracticeQuestion = () => {
+    if (practiceHistoryIdx <= 0) return;
+    const prevIdx = practiceHistoryIdx - 1;
+    const targetId = practiceHistory[prevIdx];
+    const foundPoolIdx = filteredPracticeQuestions.findIndex(q => String(q.id) === String(targetId));
+
+    if (foundPoolIdx !== -1) {
+      const targetQ = filteredPracticeQuestions[foundPoolIdx];
+      setPracticeHistoryIdx(prevIdx);
+      setCurrentQIndex(foundPoolIdx);
+      setSelectedOption(practiceSessionAnswers[targetQ.id] ?? null);
+    } else {
+      // If a question was removed from filtered pool (e.g. unbookmarked), drop it from history and step back cleanly
+      const trimmed = practiceHistory.filter((_, i) => i !== prevIdx);
+      const nextStepIdx = Math.min(prevIdx, trimmed.length - 1);
+      setPracticeHistory(trimmed);
+      setPracticeHistoryIdx(nextStepIdx);
+      if (nextStepIdx >= 0) {
+        const fallbackIdx = filteredPracticeQuestions.findIndex(q => String(q.id) === String(trimmed[nextStepIdx]));
+        const safeIdx = fallbackIdx !== -1 ? fallbackIdx : 0;
+        const safeQ = filteredPracticeQuestions[safeIdx];
+        setCurrentQIndex(safeIdx);
+        setSelectedOption(safeQ ? (practiceSessionAnswers[safeQ.id] ?? null) : null);
+      }
+    }
+  };
+
   const handleNextPracticeQuestion = () => {
     const mastered = practiceMode === 'missed' && activeQuestion && selectedOption === activeQuestion.correctIndex;
-    setSelectedOption(null);
 
-    if (mastered) { // answered correctly in review mode -> drops out of the missed list
+    if (mastered) {
+      const masteredId = String(activeQuestion.id);
       setMissed(m => { const c = { ...m }; delete c[activeQuestion.id]; return c; });
-      const remainingCount = Math.max(0, filteredPracticeQuestions.length - 1);
-      setCurrentQIndex(remainingCount > 0 ? Math.floor(Math.random() * remainingCount) : 0);
+      const remainingPool = filteredPracticeQuestions.filter(q => String(q.id) !== masteredId);
+      const filteredHistory = practiceHistory.filter(id => String(id) !== masteredId);
+      const clampedHistIdx = Math.min(practiceHistoryIdx, Math.max(0, filteredHistory.length - 1));
+
+      if (remainingPool.length === 0) {
+        setPracticeHistory([]);
+        setPracticeHistoryIdx(-1);
+        setCurrentQIndex(0);
+        setSelectedOption(null);
+        return;
+      }
+
+      if (clampedHistIdx < filteredHistory.length - 1) {
+        const nextHistIdx = clampedHistIdx + 1;
+        const nextId = filteredHistory[nextHistIdx];
+        const poolIdx = remainingPool.findIndex(q => String(q.id) === String(nextId));
+        if (poolIdx !== -1) {
+          setPracticeHistory(filteredHistory);
+          setPracticeHistoryIdx(nextHistIdx);
+          setCurrentQIndex(poolIdx);
+          setSelectedOption(practiceSessionAnswers[remainingPool[poolIdx].id] ?? null);
+          return;
+        }
+      }
+
+      const nextIdx = Math.floor(Math.random() * remainingPool.length);
+      const nextQ = remainingPool[nextIdx];
+      const nextHistory = [...filteredHistory, String(nextQ.id)];
+      setPracticeHistory(nextHistory);
+      setPracticeHistoryIdx(nextHistory.length - 1);
+      setCurrentQIndex(nextIdx);
+      setSelectedOption(practiceSessionAnswers[nextQ.id] ?? null);
       return;
     }
 
+    // If user stepped Back earlier in this session, step forward along already-visited questions first
+    if (practiceHistoryIdx >= 0 && practiceHistoryIdx < practiceHistory.length - 1) {
+      const nextHistIdx = practiceHistoryIdx + 1;
+      const targetId = practiceHistory[nextHistIdx];
+      const poolIdx = filteredPracticeQuestions.findIndex(q => String(q.id) === String(targetId));
+      if (poolIdx !== -1) {
+        const targetQ = filteredPracticeQuestions[poolIdx];
+        setPracticeHistoryIdx(nextHistIdx);
+        setCurrentQIndex(poolIdx);
+        setSelectedOption(practiceSessionAnswers[targetQ.id] ?? null);
+        return;
+      }
+    }
+
     if (filteredPracticeQuestions.length <= 1) {
+      const onlyQ = filteredPracticeQuestions[0];
       setCurrentQIndex(0);
+      setSelectedOption(onlyQ ? (practiceSessionAnswers[onlyQ.id] ?? null) : null);
+      if (onlyQ) {
+        const nextHistory = practiceHistory.length > 0 ? practiceHistory : [String(onlyQ.id)];
+        setPracticeHistory(nextHistory);
+        setPracticeHistoryIdx(nextHistory.length - 1);
+      }
       return;
     }
 
@@ -1070,16 +1181,21 @@ function AppInner() {
     if (randomIdx === currentQIndex) {
       randomIdx = (randomIdx + 1) % filteredPracticeQuestions.length;
     }
+    const nextQ = filteredPracticeQuestions[randomIdx];
+    const nextHistory = [...practiceHistory, String(nextQ.id)];
+    setPracticeHistory(nextHistory);
+    setPracticeHistoryIdx(nextHistory.length - 1);
     setCurrentQIndex(randomIdx);
+    setSelectedOption(practiceSessionAnswers[nextQ.id] ?? null);
   };
-
   // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
-  useEffect(() => {
+ useEffect(() => {
     if (activeTab !== 'practice') return;
     const h = (e) => {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       const k = e.key.length === 1 && 'abcd1234'.includes(e.key.toLowerCase()) ? 'abcd1234'.indexOf(e.key.toLowerCase()) % 4 : -1;
       if (k >= 0) handleSelectPracticeOption(k);
+      else if (e.key === 'ArrowLeft' && practiceHistoryIdx > 0) handleBackPracticeQuestion();
       else if ((e.key === 'Enter' || e.key === 'ArrowRight') && selectedOption !== null) handleNextPracticeQuestion();
     };
     window.addEventListener('keydown', h);
@@ -1951,36 +2067,47 @@ if (authLoading) {
         {/* =========================================================
             TAB 1: PRACTICE MODE (NEUTRAL UNTIL SELECTED)
            ========================================================= */}
-        {activeTab === 'practice' && (
+       {activeTab === 'practice' && (
           <div className="space-y-5">
             {/* Subject Filter & Progress Bar */}
             <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-1">
                 <BookMarked className="w-5 h-5 text-indigo-600 shrink-0" />
-               <select
-  value={practiceSubject}
-  onChange={(e) => handlePracticeSubjectChange(e.target.value)}
-  className="w-full sm:w-auto bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
->
-  <option value="All">All Subjects ({studyQuestions.length} Qs)</option>
-  {SUBJECTS.map(s => {
-    const count = studyQuestions.filter(q => q.subject === s.name).length;
-    return (
-      <option key={s.id} value={s.name}>
-        {s.icon} {s.name} ({count} Qs • Wt: {s.weight})
-      </option>
-    );
-  })}
-</select>
+                <select
+                  value={practiceSubject}
+                  onChange={(e) => handlePracticeSubjectChange(e.target.value)}
+                  className="w-full sm:w-auto bg-slate-50 border border-slate-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="All">All Subjects ({studyQuestions.length} Qs)</option>
+                  {SUBJECTS.map(s => {
+                    const count = studyQuestions.filter(q => q.subject === s.name).length;
+                    return (
+                      <option key={s.id} value={s.name}>
+                        {s.icon} {s.name} ({count} Qs • Wt: {s.weight})
+                      </option>
+                    );
+                  })}
+                </select>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-3 text-sm">
+              <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 text-sm">
                 <span className="font-semibold text-slate-600">
                   Question {filteredPracticeQuestions.length > 0 ? currentQIndex + 1 : 0} of {filteredPracticeQuestions.length}
                 </span>
+
                 <button
+                  type="button"
+                  onClick={handleBackPracticeQuestion}
+                  disabled={practiceHistoryIdx <= 0}
+                  className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-semibold text-xs hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Back
+                </button>
+
+                <button
+                  type="button"
                   onClick={handleNextPracticeQuestion}
-                  disabled={filteredPracticeQuestions.length <= 1}
+                  disabled={filteredPracticeQuestions.length <= 1 && practiceHistoryIdx >= practiceHistory.length - 1}
                   className="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-semibold text-xs hover:bg-slate-800 disabled:opacity-40 flex items-center gap-1"
                 >
                   <span>Skip / Next</span>
@@ -1989,39 +2116,46 @@ if (authLoading) {
               </div>
             </div>
 
-           {/* Review modes */}
+            {/* Review modes */}
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 flex-wrap">
-               {[
-  { id: 'all', label: 'All questions' },
-  { id: 'missed', label: `Review wrong answers (${Object.keys(missed).filter(id => studyQuestions.some(q => q.id === id)).length})` },
-  { id: 'bookmarked', label: `Bookmarked (${bookmarks.filter(id => studyQuestions.some(q => q.id === id)).length})` }
-].map(m => (
-  <button
-    key={m.id}
-    onClick={() => {
-      setPracticeMode(m.id);
-      let nextPool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
-      if (m.id === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
-      if (m.id === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
-      const randomIdx = nextPool.length > 0 ? Math.floor(Math.random() * nextPool.length) : 0;
-      setCurrentQIndex(randomIdx);
-      setSelectedOption(null);
-    }}
-    className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${practiceMode === m.id ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}
-  >
-    {m.label}
-  </button>
-))}
+                {[
+                  { id: 'all', label: 'All questions' },
+                  { id: 'missed', label: `Review wrong answers (${Object.keys(missed).filter(id => studyQuestions.some(q => q.id === id)).length})` },
+                  { id: 'bookmarked', label: `Bookmarked (${bookmarks.filter(id => studyQuestions.some(q => q.id === id)).length})` }
+                ].map(m => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setPracticeMode(m.id);
+                      let nextPool = practiceSubject === 'All' ? studyQuestions : studyQuestions.filter(q => q.subject === practiceSubject);
+                      if (m.id === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
+                      if (m.id === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
+                      startPracticeHistoryWithPool(nextPool);
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold border ${practiceMode === m.id ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
                 {practiceMode === 'missed' && <span className="text-[11px] text-slate-500">Answer correctly once and it leaves this list.</span>}
               </div>
 
               <button
                 type="button"
                 onClick={() => {
-                  setCoreOnlyMode((prev) => !prev);
-                  setCurrentQIndex(0);
-                  setSelectedOption(null);
+                  const nextCore = !coreOnlyMode;
+                  setCoreOnlyMode(nextCore);
+                  const nextStudyPool = nextCore
+                    ? questions.filter(q => !isUserUploaded(q))
+                    : questions;
+                  let nextPool = practiceSubject === 'All'
+                    ? nextStudyPool
+                    : nextStudyPool.filter(q => q.subject === practiceSubject);
+                  if (practiceMode === 'missed') nextPool = nextPool.filter(q => missed[q.id]);
+                  if (practiceMode === 'bookmarked') nextPool = nextPool.filter(q => bookmarks.includes(q.id));
+                  startPracticeHistoryWithPool(nextPool);
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
                   coreOnlyMode
