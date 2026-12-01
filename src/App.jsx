@@ -1816,7 +1816,7 @@ Requirements:
   const [hyRevealed, setHyRevealed] = useState({});
   const [hyAiSubject, setHyAiSubject] = useState('Internal Medicine & Allied');
   const [hyAiTopic, setHyAiTopic] = useState('');
-  const [hyAiCount, setHyAiCount] = useState(6);
+  const [hyAiCount, setHyAiCount] = useState(1);
   const [hyAiLoading, setHyAiLoading] = useState(false);
   const [hyAiNote, setHyAiNote] = useState('');
   const [showHyForm, setShowHyForm] = useState(false);
@@ -3210,8 +3210,8 @@ if (authLoading) {
                     onChange={(e) => setHyAiCount(Number(e.target.value))}
                     className="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-slate-50"
                   >
-                    {[4, 6, 8, 10].map((n) => (
-                      <option key={n} value={n}>{n} cards</option>
+                    {[1, 4, 6, 8, 10].map((n) => (
+                      <option key={n} value={n}>{n} {n === 1 ? 'card' : 'cards'}</option>
                     ))}
                   </select>
                 </div>
