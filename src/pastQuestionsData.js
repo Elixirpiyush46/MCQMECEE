@@ -1,0 +1,3652 @@
+// src/pastQuestionsData.js
+// Dedicated Past Year Question sets (strictly separate from core/user questions)
+
+const rawPyqSets = [
+  {
+    id: 'mec-cee-2020',
+    board: 'MEC CEE',
+    year: 2020,
+    label: 'MEC CEE 2020',
+    questions: [
+      {
+        "id": "mecee2020-q1",
+        "subject": "Internal Medicine",
+        "stem": "Diabetic patient comes to an emergency with altered sensorium and signs of dehydration. On investigation, his random blood sugar is found to be 600 mg/dl, and his serum sodium is 125 mEq/L. What is the cause of hyponatremia in this case?",
+        "options": [
+          "Hypo-osmolar hyponatremia",
+          "Hyperosmolar hyponatremia",
+          "Euvolemic hyponatremia",
+          "Hypervolemic hyponatremia"
+        ],
+        "correctIndex": 1,
+        "explanation": "Severe hyperglycemia (600 mg/dL) increases plasma effective osmolality, drawing water out of cells into the extracellular space and diluting serum sodium (hyperosmolar / translocational hyponatremia).",
+        "distractors": {
+          "0": "Plasma osmolality is elevated due to high glucose, not lowered.",
+          "2": "Dehydration is present, and the mechanism is osmotic water shift rather than SIADH/euvolemic dilution.",
+          "3": "Clinical dehydration is noted, and the primary osmotic mechanism is hyperosmolar dilution."
+        }
+      },
+      {
+        "id": "mecee2020-q2",
+        "subject": "Internal Medicine",
+        "stem": "70 years old man with a known case of Diabetes and Hypertension is currently on regular medication; Metformin, Atorvastatin, and Losartan. Now, the patient presented to Medicine OPD, and on further investigation, serum creatinine is 1.3 mg/dl, serum urea is 45 mg/dl, on urine examination, there is albuminuria with urinary protein ++ and total serum protein is 3.2 gm/dl. What will be the next most appropriate step to be taken?",
+        "options": [
+          "Stop Metformin and start Glargine",
+          "Start Empagliflozin and optimize the dose of losartan",
+          "Stop metformin and perform a renal biopsy",
+          "Stop metformin and start Empagliflozin"
+        ],
+        "correctIndex": 1,
+        "explanation": "With eGFR still preserved at Cr 1.3 mg/dL in a 70-year-old man, an SGLT2 inhibitor (empagliflozin) plus maximizing an ARB (losartan) provides core cardiorenal protection for diabetic kidney disease with albuminuria.",
+        "distractors": {
+          "0": "Metformin does not need automatic cessation at mild creatinine elevation (1.3 mg/dL), and basal insulin alone does not address albuminuric CKD progression as directly as SGLT2i + RAS blockade.",
+          "2": "A routine renal biopsy is not the immediate next step in a classic diabetic/hypertensive profile before optimizing renoprotective therapy.",
+          "3": "Stopping metformin at Cr 1.3 mg/dL is unnecessary if eGFR remains >= 30 mL/min/1.73 m2, and continuing/optimizing losartan is key for albuminuria."
+        }
+      },
+      {
+        "id": "mecee2020-q3",
+        "subject": "Internal Medicine",
+        "stem": "Renal transplant patient is on the medication prednisolone, azathioprine, and cyclosporine. He presented with back pain; the General practitioner prescribed colchicine and probenecid; the most deadly complication in this case is?",
+        "options": [
+          "Nephrotoxicity",
+          "Infection",
+          "Graft rejection",
+          "Inhibition of TRMP enzyme"
+        ],
+        "correctIndex": 1,
+        "explanation": "Colchicine toxicity—especially when drug clearance is impaired by renal graft dysfunction or drug interactions (e.g., cyclosporine)—can cause severe bone marrow suppression (pancytopenia) and overwhelming sepsis/infection in an already immunosuppressed transplant recipient.",
+        "distractors": {
+          "0": "While cyclosporine is nephrotoxic, colchicine-induced myelosuppression and sepsis pose an immediate life-threatening hazard here.",
+          "2": "Graft rejection can occur if immunosuppressants are altered or infections trigger immune activation, but severe sepsis/myelosuppression is the classic lethal acute toxicity.",
+          "3": "Azathioprine acts via purine analog pathways (6-mercaptopurine/HPRT/TPMT metabolism); 'TRMP enzyme' is not the primary mechanism."
+        }
+      },
+      {
+        "id": "mecee2020-q4",
+        "subject": "Internal Medicine",
+        "stem": "Patient is on anti-hyperlipidemic drugs lovastatin and fibrate. If the patient needs to undergo a surgical procedure, which of the vitamins is to be supplemented before the operation?",
+        "options": [
+          "Vitamin B1",
+          "Vitamin B12",
+          "Vitamin B3",
+          "Vitamin K"
+        ],
+        "correctIndex": 3,
+        "explanation": "Preoperative assessment in patients with potential coagulation risk or malabsorptive/cholestatic factors uses vitamin K supplementation to ensure vitamin K-dependent clotting factors (II, VII, IX, X) are adequate before surgery.",
+        "distractors": {
+          "0": "Thiamine (B1) is linked to Wernicke encephalopathy/beriberi, not routine preoperative hemostasis.",
+          "1": "Cobalamin (B12) is linked to megaloblastic anemia and neuropathy, not acute surgical bleeding prevention.",
+          "2": "Niacin (B3) is itself a lipid-modifying agent and can cause flushing/hepatotoxicity."
+        }
+      },
+      {
+        "id": "mecee2020-q5",
+        "subject": "Internal Medicine",
+        "stem": "Patient with a history of IV drug abuse was admitted to the ward with a complaint of pain in calf and leg swelling; on 3rd day of admission at the hospital, he developed acute dyspnea and chest pain. What is the most common ECG finding in such a condition?",
+        "options": [
+          "ST elevation",
+          "Absent P waves",
+          "Sinus tachycardia",
+          "Wide QRS complex"
+        ],
+        "correctIndex": 2,
+        "explanation": "Calf swelling/pain followed by acute dyspnea and chest pain points to DVT complicated by pulmonary embolism (PE); sinus tachycardia is the most common ECG abnormality in PE.",
+        "distractors": {
+          "0": "ST elevation is classic for STEMI, though right-sided/anterior ST changes can occasionally mimic ischemia.",
+          "1": "Absent P waves occur in atrial fibrillation or junctional rhythms rather than the most common PE rhythm.",
+          "3": "Wide QRS complexes (such as right bundle branch block) are less common than sinus tachycardia."
+        }
+      },
+      {
+        "id": "mecee2020-q6",
+        "subject": "Internal Medicine",
+        "stem": "Patient with history of palpitation presented to the Emergency Department, on investigation ECG shows tachycardia with a heart rate of 140 bpm with absent P wave and regular R-R interval. While performing a carotid massage, the pulse rate decreases to the normal limit. What is the mechanism of carotid massage during management in such a case?",
+        "options": [
+          "Increase in ventricle contraction rate",
+          "Baroreceptor firing",
+          "Increase AV conduction delay",
+          "Decrease AV conduction delay"
+        ],
+        "correctIndex": 2,
+        "explanation": "Regular narrow-complex tachycardia at ~140 bpm with absent/retrograde P waves that terminates or slows with carotid sinus massage is typical of AV nodal reentrant tachycardia (AVNRT); vagal stimulation increases AV nodal conduction delay and refractoriness, breaking the reentrant circuit.",
+        "distractors": {
+          "0": "Carotid massage slows heart rate rather than increasing ventricular rate.",
+          "1": "Baroreceptor firing is the afferent/triggering sensory mechanism of carotid massage, whereas increasing AV conduction delay is the electrophysiologic mechanism slowing/terminating the arrhythmia.",
+          "3": "Vagal tone increases—not decreases—AV conduction delay."
+        }
+      },
+      {
+        "id": "mecee2020-q7",
+        "subject": "Internal Medicine",
+        "stem": "58 years male on performing Chest X-ray shows signs of pleural effusion. The patient also gives a history of exposure to asbestoses for more than ten years. What is the investigation of choice in such a case?",
+        "options": [
+          "CT scan",
+          "Pleural biopsy",
+          "Thoracentesis and pleural fluid analysis",
+          "MRI"
+        ],
+        "correctIndex": 2,
+        "explanation": "In a patient presenting with a new pleural effusion, diagnostic thoracentesis and pleural fluid analysis is the initial/primary investigation of choice to characterize the effusion (exudate vs. transudate, cytology, malignancy/mesothelioma workup).",
+        "distractors": {
+          "0": "Chest CT is valuable for staging and evaluating pleural thickening/parenchyma, but fluid sampling comes first to evaluate the effusion directly.",
+          "1": "Thoracoscopy/pleural biopsy is typically pursued if fluid analysis/cytology is non-diagnostic or mesothelioma is strongly suspected.",
+          "3": "MRI is not the routine initial test of choice for evaluating a pleural effusion."
+        }
+      },
+      {
+        "id": "mecee2020-q8",
+        "subject": "Radiology",
+        "stem": "Which of the following is the most commonly used imaging agent to study myocardial perfusion?",
+        "options": [
+          "MIBG",
+          "Thallium",
+          "Technetium",
+          "Rubidium"
+        ],
+        "correctIndex": 2,
+        "explanation": "Technetium-99m-labeled tracers (such as 99mTc-sestamibi and 99mTc-tetrofosmin) are the most widely used radiotracers for myocardial perfusion SPECT imaging due to favorable gamma energy (140 keV), lower radiation dose, and superior image quality compared with thallium-201.",
+        "distractors": {
+          "0": "Meta-iodobenzylguanidine (MIBG) assesses sympathetic innervation rather than routine myocardial perfusion.",
+          "1": "Thallium-201 was historically standard but is now less commonly used than 99mTc tracers.",
+          "3": "Rubidium-82 is used in PET myocardial perfusion imaging, which is less widespread than 99mTc SPECT."
+        }
+      },
+      {
+        "id": "mecee2020-q9",
+        "subject": "Internal Medicine",
+        "stem": "Newly diagnosed Diabetes mellitus patient has initially raised post-prandial blood glucose only. However, in a later stage, there is also an increased fasting blood glucose level. What is the likely cause of fasting blood glucose level in a later stage?",
+        "options": [
+          "Increase glucose production from the liver",
+          "Decrease utilization of glucose in the brain",
+          "Weight loss of patient",
+          "Increase in the rate of insulin production"
+        ],
+        "correctIndex": 0,
+        "explanation": "Fasting hyperglycemia in advancing type 2 diabetes is driven primarily by increased hepatic glucose output (gluconeogenesis and glycogenolysis) due to hepatic insulin resistance and relative insulin deficiency overnight.",
+        "distractors": {
+          "1": "Brain glucose uptake is largely insulin-independent and not the primary driver of rising fasting plasma glucose.",
+          "2": "Weight loss generally improves insulin sensitivity rather than causing fasting glucose to rise.",
+          "3": "Insulin secretion/action becomes progressively inadequate rather than increasing to elevate fasting glucose."
+        }
+      },
+      {
+        "id": "mecee2020-q10",
+        "subject": "Pediatrics",
+        "stem": "Patient presents with recurrent sino-pulmonary infection and has viscid mucous production. What is the most likely cause in this case?",
+        "options": [
+          "Goodpasture syndrome",
+          "Alport syndrome",
+          "Cystic fibrosis",
+          "Bronchiectasis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Defective CFTR chloride/water transport produces thick, viscid mucus leading to recurrent sinopulmonary infections (chronic sinusitis, bronchitis, bronchiectasis).",
+        "distractors": {
+          "0": "Goodpasture syndrome causes anti-GBM glomerulonephritis and pulmonary hemorrhage, not thick viscid mucus.",
+          "1": "Alport syndrome affects type IV collagen in kidneys, eyes (lenticonus), and ears (sensorineural hearing loss).",
+          "3": "Bronchiectasis is a structural airway outcome/complication rather than the underlying genetic cause of viscid mucus."
+        }
+      },
+      {
+        "id": "mecee2020-q11",
+        "subject": "Internal Medicine",
+        "stem": "A 25-year-old man presented with fever, cough, expectoration, and breathlessness of 2 months duration. Contrast-enhanced computed tomography of the chest showed bilateral upper lobe fibrotic lesions, and mediastinum had enlarged necrotic nodes with peripheral rim enhancement. Which one of the following is the most probable diagnosis?",
+        "options": [
+          "Sarcoidosis",
+          "Tuberculosis",
+          "Lymphoma",
+          "Silicosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chronic constitutional/respiratory symptoms (2 months) with upper-lobe fibrotic changes and mediastinal lymphadenopathy showing necrotic centers with peripheral rim enhancement on CECT is classic for tuberculosis.",
+        "distractors": {
+          "0": "Sarcoidosis typically shows non-caseating granulomas and symmetric hilar/mediastinal adenopathy without necrotic rim-enhancing nodes.",
+          "2": "Lymphoma can cause bulky mediastinal nodes, but peripheral rim enhancement around caseous necrosis is classic for TB.",
+          "3": "Silicosis is a chronic occupational pneumoconiosis from silica dust with eggshell calcification, not primarily infectious necrotic rim-enhancing nodes."
+        }
+      },
+      {
+        "id": "mecee2020-q12",
+        "subject": "Pharmacology",
+        "stem": "Patient is on Coumarin therapy since a long time ago; now, the patient has presented with active bleeding, but vitals are stable. Which of the following is to be given to antagonize this toxicity?",
+        "options": [
+          "Vitamin K",
+          "Protamine sulfate",
+          "Platelet concentrate",
+          "Whole blood"
+        ],
+        "correctIndex": 0,
+        "explanation": "Coumarins (such as warfarin) inhibit vitamin K epoxide reductase; vitamin K (phytonadione) restores synthesis of vitamin K-dependent coagulation factors (often alongside PCC/FFP in clinically significant bleeding).",
+        "distractors": {
+          "1": "Protamine sulfate reverses heparin, not coumarins.",
+          "2": "Platelets treat thrombocytopenia or platelet dysfunction, not vitamin K antagonist coagulopathy.",
+          "3": "Whole blood is not the specific antidote to reverse coumarin anticoagulation."
+        }
+      },
+      {
+        "id": "mecee2020-q13",
+        "subject": "Pharmacology",
+        "stem": "For a diagnosed case of Gout, which of the following genetic test should be performed before starting Allopurinol therapy to avoid its potentially life-threatening reaction?",
+        "options": [
+          "HLA-A*5701",
+          "HLA-B*5701",
+          "HLA-B*5801",
+          "HLA-A*5801"
+        ],
+        "correctIndex": 2,
+        "explanation": "Carrying the HLA-B*5801 allele strongly increases the risk of allopurinol-induced severe cutaneous adverse reactions (Stevens-Johnson syndrome/toxic epidermal necrolysis and DRESS), especially in certain populations and CKD.",
+        "distractors": {
+          "0": "HLA-A*5701 is not the established allopurinol hypersensitivity allele.",
+          "1": "HLA-B*5701 is associated with abacavir hypersensitivity.",
+          "3": "HLA-A*5801 is not the standard pharmacogenetic marker for allopurinol toxicity."
+        }
+      },
+      {
+        "id": "mecee2020-q14",
+        "subject": "Physiology",
+        "stem": "Neurotransmitter which is depleted in Parkinsonism is:",
+        "options": [
+          "Norepinephrine",
+          "Serotonin",
+          "Dopamine",
+          "Acetylcholine"
+        ],
+        "correctIndex": 2,
+        "explanation": "Parkinsonism results from loss of dopaminergic neurons in the substantia nigra pars compacta projecting to the striatum, depleting dopamine.",
+        "distractors": {
+          "0": "Norepinephrine is mainly linked to locus coeruleus/sympathetic pathways and mood/arousal.",
+          "1": "Serotonin is primarily linked to raphe nuclei, mood, sleep, and GI motility.",
+          "3": "Striatal cholinergic activity becomes relatively unopposed as dopamine falls rather than being the depleted transmitter."
+        }
+      },
+      {
+        "id": "mecee2020-q15",
+        "subject": "Internal Medicine",
+        "stem": "Patient presents with fever and backache. On examination, you found temperature is 103 degrees Celsius, pulse 120 bpm, BP: 80/50 mmHg, and on palpation, there is tenderness on a costovertebral angle. Which of the following is not done in the initial management of this case?",
+        "options": [
+          "Obtain urine and blood sample for culture",
+          "First dose of antibiotics",
+          "Give corticosteroid",
+          "IV fluids"
+        ],
+        "correctIndex": 2,
+        "explanation": "The patient has acute pyelonephritis (fever, CVA tenderness) with septic shock (hypotension 80/50 mmHg, tachycardia). Routine immediate corticosteroids are not a standard first-line step in initial urosepsis management (reserved only for refractory septic shock requiring vasopressors), whereas cultures, prompt empiric IV antibiotics, and IV fluid resuscitation are immediate priorities.",
+        "distractors": {
+          "0": "Blood and urine cultures are essential before/around antimicrobial initiation to guide targeted therapy.",
+          "1": "Prompt empiric IV antibiotics are critical in urosepsis/septic shock.",
+          "3": "Aggressive IV fluid resuscitation is a cornerstone of initial septic shock management."
+        }
+      },
+      {
+        "id": "mecee2020-q16",
+        "subject": "Internal Medicine",
+        "stem": "A 28-year-old male presents with fever, altered level loss of consciousness and an episode of focal seizure. The lumbar puncture was inconclusive. MRI brain shows extensive edema in the right temporal lobe with areas of FLAIR high signal intensity within. Diagnosis is:",
+        "options": [
+          "Japanese encephalitis",
+          "Viral meningitis",
+          "Herpes simplex encephalitis",
+          "Neurocysticercosis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fever, encephalopathy, focal seizures, and temporal lobe edema/FLAIR hyperintensity are hallmark features of herpes simplex encephalitis (HSV-1).",
+        "distractors": {
+          "0": "Japanese encephalitis more typically affects thalami, basal ganglia, and brainstem rather than classically isolating to a temporal lobe in a young adult.",
+          "1": "Viral meningitis causes meningeal irritation without prominent focal temporal lobe parenchymal edema/seizures.",
+          "3": "Neurocysticercosis typically shows parenchymal cysts/calcifications at various stages rather than diffuse temporal lobe encephalitis."
+        }
+      },
+      {
+        "id": "mecee2020-q17",
+        "subject": "Internal Medicine",
+        "stem": "Patient diagnosed with STEMI is admitted to ICU for the last 48 hours. Now patient developed decreased level of consciousness; the ECG monitor shows a heart rate of 140 bpm with regular rhythm but wide QRS complexes. On examination, the radial pulse is not palpable. What is an immediate step to be taken in such a case?",
+        "options": [
+          "IV Amiodarone",
+          "IV Xylocard",
+          "Synchronized DC shock",
+          "Unsynchronized DC shock"
+        ],
+        "correctIndex": 3,
+        "explanation": "Regular wide-complex tachycardia at 140 bpm with unresponsiveness/decreased consciousness and no palpable radial pulse represents pulseless ventricular tachycardia (cardiac arrest rhythm), requiring immediate CPR and unsynchronized DC shock (defibrillation).",
+        "distractors": {
+          "0": "Antiarrhythmics alone are not the immediate shock step for pulseless arrest.",
+          "1": "Lidocaine (Xylocard) is not the immediate defibrillation action for pulseless VT.",
+          "2": "Synchronized cardioversion is for hemodynamically unstable patients with a pulse; pulseless VT is treated as cardiac arrest with unsynchronized defibrillation."
+        }
+      },
+      {
+        "id": "mecee2020-q18",
+        "subject": "Surgery",
+        "stem": "Most common cause of Upper GI bleeding is:",
+        "options": [
+          "Esophageal varices",
+          "Mallory-weiss tear",
+          "Duodenal ulcer",
+          "Dieulafoy's disease"
+        ],
+        "correctIndex": 2,
+        "explanation": "Peptic ulcer disease—specifically duodenal ulcer—remains the most common overall cause of upper gastrointestinal bleeding across general adult populations.",
+        "distractors": {
+          "0": "Variceal bleeding is a major cause in portal hypertension/cirrhosis, but less common overall than peptic ulcer disease.",
+          "1": "Mallory-Weiss tears account for a smaller proportion of upper GI bleeds.",
+          "3": "Dieulafoy's lesion is a rare vascular cause of GI hemorrhage."
+        }
+      },
+      {
+        "id": "mecee2020-q19",
+        "subject": "Surgery",
+        "stem": "Most common site of Hydatid cyst to occur is:",
+        "options": [
+          "Liver",
+          "Lung",
+          "Kidney",
+          "Brain"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ingested Echinococcus embryos cross the intestinal wall into the portal venous system, making the liver the most common organ affected (~60–70% of cases).",
+        "distractors": {
+          "1": "The lungs are the second most common site (~15–25%).",
+          "2": "Renal hydatid cysts are uncommon.",
+          "3": "Cerebral hydatid cysts are rare (~1–2%)."
+        }
+      },
+      {
+        "id": "mecee2020-q20",
+        "subject": "Surgery",
+        "stem": "Most common cause of an abdominal aortic aneurysm is:",
+        "options": [
+          "Atherosclerosis",
+          "Trauma",
+          "Syphilis",
+          "Hypertension"
+        ],
+        "correctIndex": 0,
+        "explanation": "Atherosclerosis (with degenerative medial elastin/collagen loss) is the most common underlying process associated with abdominal aortic aneurysms.",
+        "distractors": {
+          "1": "Trauma causes pseudoaneurysms or acute aortic injury rather than the most common chronic AAA.",
+          "2": "Syphilitic aortitis classically affects the ascending thoracic aorta.",
+          "3": "Hypertension is a major risk factor for aneurysm growth/rupture, while atherosclerosis is classically cited as the most common associated pathology."
+        }
+      },
+      {
+        "id": "mecee2020-q21",
+        "subject": "Surgery",
+        "stem": "Which of the following types of renal stone is seen in alkaline urine?",
+        "options": [
+          "Calcium phosphate",
+          "Calcium oxalate",
+          "Magnesium ammonium phosphate",
+          "Uric acid"
+        ],
+        "correctIndex": 0,
+        "explanation": "Calcium phosphate stones precipitate in alkaline urine (such as in renal tubular acidosis or urinary tract infections).",
+        "distractors": {
+          "1": "Calcium oxalate stones form across a wide pH range and are not specifically alkaline-urine stones.",
+          "2": "Magnesium ammonium phosphate (struvite) stones also form in alkaline urine from urea-splitting bacteria (e.g., Proteus), though calcium phosphate is keyed here.",
+          "3": "Uric acid stones classically form in persistently acidic urine."
+        }
+      },
+      {
+        "id": "mecee2020-q22",
+        "subject": "Surgery",
+        "stem": "Who is the father of modern neurosurgery?",
+        "options": [
+          "Wilder Penfield",
+          "Gazi Yasargil",
+          "Florence Nightingale",
+          "Walter Dandy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Gazi Yasargil revolutionized neurosurgery through the introduction of the operating microscope and microsurgical techniques (father of microneurosurgery; Harvey Cushing is widely termed father of modern neurosurgery).",
+        "distractors": {
+          "0": "Wilder Penfield is famed for functional brain mapping and epilepsy surgery.",
+          "2": "Florence Nightingale is a foundational figure in modern nursing.",
+          "3": "Walter Dandy pioneered ventriculography and hydrocephalus surgery."
+        }
+      },
+      {
+        "id": "mecee2020-q23",
+        "subject": "Surgery",
+        "stem": "The advantage of the close suction drain over the open drain is:",
+        "options": [
+          "Lower the risk of infection",
+          "Drainage is along with gravity",
+          "Monitoring of fluid is difficult to quantify",
+          "No need to fully close the wound"
+        ],
+        "correctIndex": 0,
+        "explanation": "A closed-suction drain forms a sealed system that reduces retrograde bacterial entry compared with an open drain, lowering the risk of infection and allowing easier fluid measurement.",
+        "distractors": {
+          "1": "Closed suction relies on negative pressure/suction rather than gravity alone.",
+          "2": "Fluid volume and character are actually easier to measure accurately in a closed calibrated reservoir.",
+          "3": "Wounds are closed appropriately around the drain site rather than left open due to the drain."
+        }
+      },
+      {
+        "id": "mecee2020-q24",
+        "subject": "Surgery",
+        "stem": "A young adult comes with acute breathlessness, neck vein distention, and absent breath sounds with a tympanic note over the left chest on percussion. Which of the following should be done immediately?",
+        "options": [
+          "Insert the wide-bore needle in 2nd intercostal space",
+          "Immediate chest X-ray",
+          "CT scan",
+          "Emergency thoracotomy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dyspnea, distended neck veins, hyperresonance/tympany, and absent breath sounds indicate tension pneumothorax, which is a clinical emergency requiring immediate needle decompression (followed by tube thoracostomy).",
+        "distractors": {
+          "1": "Do not delay life-saving decompression to wait for a chest X-ray in tension pneumothorax.",
+          "2": "CT scanning is contraindicated/unsafe before decompressing a tension pneumothorax.",
+          "3": "Needle decompression/chest tube insertion is the immediate bedside step rather than thoracotomy."
+        }
+      },
+      {
+        "id": "mecee2020-q25",
+        "subject": "Surgery",
+        "stem": "What is the ideal time to repair cleft lip?",
+        "options": [
+          "2 weeks",
+          "10-20 weeks",
+          "10-20 months",
+          "5 years"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cleft lip repair is classically performed around 3 months (~10–20 weeks) following the 'Rule of 10s' (weight >= 10 lbs, Hb >= 10 g/dL, WBC < 10,000/uL, age ~10 weeks).",
+        "distractors": {
+          "0": "Two weeks is generally too early to evaluate associated anomalies and meet standard anesthetic/growth criteria.",
+          "2": "10–20 months is closer to cleft palate repair (~6–12/18 months) than primary cleft lip repair.",
+          "3": "Five years is far too late for primary cleft lip repair."
+        }
+      },
+      {
+        "id": "mecee2020-q26",
+        "subject": "Surgery",
+        "stem": "While doing thoracocentesis in a case of pleural effusion, while inserting the needle, what is the uppermost intercostal level to insert a needle in mid-axillary line without damaging lung",
+        "options": [
+          "5th ICS",
+          "6th ICS",
+          "8th ICS",
+          "10th ICS"
+        ],
+        "correctIndex": 2,
+        "explanation": "In the mid-axillary line, the 8th intercostal space is a classic safe entry level for pleural effusion drainage without injuring the lung parenchyma or diaphragm (staying above the lower rib's superior margin).",
+        "distractors": {
+          "0": "The 5th ICS in the mid-axillary line is too high for standard lower pleural fluid drainage and risks lung injury.",
+          "1": "The 6th ICS is higher than the typical 7th–8th ICS mid-axillary approach for basal/free pleural fluid.",
+          "3": "The 10th ICS risks subdiaphragmatic/liver or spleen injury."
+        }
+      },
+      {
+        "id": "mecee2020-q27",
+        "subject": "Pediatrics",
+        "stem": "Metabolic disorder associated with congenital hypertrophic pyloric stenosis is",
+        "options": [
+          "Hyperkalemic hypochloremic metabolic alkalosis",
+          "Hypokalemic hypochloremic metabolic alkalosis",
+          "Hypokalemic hypochloremic metabolic acidosis",
+          "Hypokalemic hyperchloremic metabolic acidosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Persistent non-bilious vomiting of gastric acid (HCl) loses H+ and Cl-, causing metabolic alkalosis and hypochloremia; renal potassium wasting and aldosterone activation cause hypokalemia.",
+        "distractors": {
+          "0": "Potassium is depleted (hypokalemic), not elevated.",
+          "2": "Loss of gastric acid causes metabolic alkalosis, not acidosis.",
+          "3": "Chloride is lost in gastric secretions (hypochloremia), and the acid-base disturbance is alkalosis."
+        }
+      },
+      {
+        "id": "mecee2020-q28",
+        "subject": "Surgery",
+        "stem": "Tear of middle third of the esophagus is most commonly associated with",
+        "options": [
+          "Azygos vein injury",
+          "Thoracic aorta injury",
+          "Left pleural effusion",
+          "Right pleural effusion"
+        ],
+        "correctIndex": 3,
+        "explanation": "The middle third of the esophagus lies in close anatomical relation to the right pleura, so perforation/tears here more commonly communicate with or produce a right pleural effusion.",
+        "distractors": {
+          "0": "Right pleural involvement is the classic pleural finding associated with middle-third esophageal tears.",
+          "1": "Thoracic aortic injury is not the most common pleural/mediastinal fluid association of a mid-esophageal tear.",
+          "2": "Left pleural effusion is more characteristic of lower esophageal perforation (such as Boerhaave syndrome)."
+        }
+      },
+      {
+        "id": "mecee2020-q29",
+        "subject": "Surgery",
+        "stem": "A gardener has a history of thorn prick; later, he presented with discharging sinus on legs with granules coming out of the sinus. What is the most likely cause in this case?",
+        "options": [
+          "Cellulitis",
+          "Mycetoma",
+          "Sporotrichosis",
+          "Histoplasmosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Chronic subcutaneous swelling, multiple draining sinuses, and grains/granules (eumycetoma or actinomycetoma) after minor trauma (like a thorn prick) on the foot/leg is classic for mycetoma (Madura foot).",
+        "distractors": {
+          "0": "Cellulitis is an acute spreading skin/soft-tissue infection without chronic sinus tracts discharging grains.",
+          "2": "Sporotrichosis typically causes nodular lymphangitis along lymphatic channels rather than grain-containing sinuses.",
+          "3": "Histoplasmosis is a dimorphic fungal infection primarily involving the lungs and reticuloendothelial system."
+        }
+      },
+      {
+        "id": "mecee2020-q30",
+        "subject": "Surgery",
+        "stem": "In acute cholecystitis, the percentage of cases that can be resolved by medical management only is?",
+        "options": [
+          "<50%",
+          "50-70%",
+          "70-90%",
+          ">90%"
+        ],
+        "correctIndex": 2,
+        "explanation": "Most episodes of uncomplicated acute cholecystitis (~75–85%, i.e., 70–90%) settle initially with conservative medical therapy (NPO, IV fluids, analgesia, antibiotics), though early cholecystectomy is generally recommended during the index admission in suitable candidates.",
+        "distractors": {
+          "0": "Initial resolution with medical therapy occurs in the majority of cases, well above 50%.",
+          "1": "Slightly underestimates the typical ~75–85% initial resolution rate reported in surgical teaching.",
+          "3": "A minority of cases fail conservative management or develop gangrene/perforation requiring urgent intervention."
+        }
+      },
+      {
+        "id": "mecee2020-q31",
+        "subject": "Surgery",
+        "stem": "Which of the following is used for disability assessment during a primary survey of a trauma patient?",
+        "options": [
+          "GCS",
+          "APVU",
+          "Motor strength",
+          "Sensory strength"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Glasgow Coma Scale (GCS) (alongside pupillary examination) is the standard tool for 'D' (Disability) neurologic assessment in the trauma primary survey.",
+        "distractors": {
+          "1": "The printed option is spelled 'APVU' (standard is AVPU); GCS is the primary standardized coma scale in ATLS.",
+          "2": "Detailed motor grading is part of a fuller secondary/neurologic exam rather than the concise primary survey disability score.",
+          "3": "Sensory testing is not the primary survey 'D' assessment tool."
+        }
+      },
+      {
+        "id": "mecee2020-q32",
+        "subject": "ENT",
+        "stem": "After doing a tracheostomy for the patient, he developed subcutaneous emphysema of the neck. What is the initial method to manage surgical emphysema?",
+        "options": [
+          "Insertion of chest tube",
+          "Removal of the tracheostomy tube",
+          "Removal of stitches and release tension on wound margin",
+          "Apply a tight bandage over the neck"
+        ],
+        "correctIndex": 2,
+        "explanation": "When air leaks around the tracheostomy stoma under a tightly closed skin incision, loosening/removing tight skin sutures relieves trapped air pressure and prevents further dissection into neck tissue planes.",
+        "distractors": {
+          "0": "A chest tube treats pneumothorax, not isolated neck subcutaneous emphysema.",
+          "1": "Removing the tracheostomy tube prematurely can lose the airway; check patency/position and relieve tight wound closure.",
+          "3": "Applying a tight bandage around the neck is dangerous—it can trap air/cause airway compression and worsen emphysema."
+        }
+      },
+      {
+        "id": "mecee2020-q33",
+        "subject": "Surgery",
+        "stem": "A 32-year-old man with a pelvic fracture is in urinary retention with blood at the external urinary meatus. Retrograde urethrogram shows prostato-membrane disruption. The most appropriate immediate treatment is:",
+        "options": [
+          "Urethral catheterization",
+          "Exploration and repair of urethra",
+          "Suprapubic cystostomy",
+          "Perineal urethrostomy"
+        ],
+        "correctIndex": 2,
+        "explanation": "Blood at the meatus and posterior (membranous/prostatic) urethral disruption on RUG contraindicate blind urethral catheterization; suprapubic cystostomy is the immediate safe method to drain the bladder and relieve urinary retention.",
+        "distractors": {
+          "0": "Blind urethral catheterization risks converting a partial tear into a complete disruption or introducing infection/hematoma.",
+          "1": "Immediate primary open repair of posterior urethral distraction is generally avoided acutely in favor of initial urinary diversion (suprapubic cystostomy).",
+          "3": "Perineal urethrostomy is not the immediate initial bladder drainage procedure for posterior urethral injury."
+        }
+      },
+      {
+        "id": "mecee2020-q34",
+        "subject": "Anatomy",
+        "stem": "Which of the following structure helps in differentiating direct inguinal hernia and indirect inguinal hernia?",
+        "options": [
+          "Obturator artery",
+          "Inferior epigastric artery",
+          "Superior epigastric artery",
+          "Hypogastric artery"
+        ],
+        "correctIndex": 1,
+        "explanation": "The inferior epigastric artery defines the lateral border of Hesselbach's triangle: indirect hernias pass lateral to it (through the deep inguinal ring), whereas direct hernias bulge medial to it (through Hesselbach's triangle).",
+        "distractors": {
+          "0": "The obturator artery relates to obturator hernias, not the direct vs. indirect inguinal landmark.",
+          "2": "The superior epigastric artery runs in the rectus sheath superiorly.",
+          "3": "Hypogastric (internal iliac) artery is a pelvic vessel, not the inguinal canal landmark."
+        }
+      },
+      {
+        "id": "mecee2020-q35",
+        "subject": "Surgery",
+        "stem": "Adult female presented to the emergency department with strangulation of femoral hernia. During repair of hernia, mobilization of strangulated content is done by removing?",
+        "options": [
+          "Lacunar ligament",
+          "Inguinal ligament",
+          "Psoas major muscle",
+          "Iliacus muscle"
+        ],
+        "correctIndex": 0,
+        "explanation": "The femoral ring is tightly bounded medially by the rigid lacunar ligament (Gimbernat's ligament); incising/releasing the lacunar ligament (carefully watching for an aberrant obturator artery) enlarges the femoral ring to release strangulated contents.",
+        "distractors": {
+          "1": "The inguinal ligament forms the anterior boundary and is not routinely divided for this step.",
+          "2": "Psoas major lies deeper/posteriorly and is not the constricting ring ligament released here.",
+          "3": "Iliacus lies laterally along the pelvic floor/iliac fossa."
+        }
+      },
+      {
+        "id": "mecee2020-q36",
+        "subject": "Surgery",
+        "stem": "Most effective method to measure hydration status after resuscitation of a surgical patient",
+        "options": [
+          "Urine output",
+          "Blood pressure",
+          "Heart rate",
+          "Capillary refill time"
+        ],
+        "correctIndex": 0,
+        "explanation": "Urine output (typically >= 0.5 mL/kg/hr in adults) is a classic, practical clinical indicator of end-organ renal perfusion and resuscitation/hydration response in surgical patients.",
+        "distractors": {
+          "1": "Blood pressure can remain relatively maintained via vasoconstriction until significant volume depletion has already occurred.",
+          "2": "Heart rate is non-specific and influenced by pain, anxiety, fever, or medications.",
+          "3": "Capillary refill time is a rapid bedside check but less quantitative for ongoing fluid resuscitation monitoring than hourly urine output."
+        }
+      },
+      {
+        "id": "mecee2020-q37",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Treatment of Stage IIb cervical carcinoma is:",
+        "options": [
+          "Trachelectomy",
+          "Simple hysterectomy",
+          "Radical hysterectomy with pelvic lymphadenectomy",
+          "Chemoradiation ± Palliative radiotherapy"
+        ],
+        "correctIndex": 3,
+        "explanation": "Stage IIB cervical cancer has parametrial invasion (locally advanced disease), for which concurrent chemoradiation (external beam radiotherapy + brachytherapy with cisplatin) is the standard curative treatment.",
+        "distractors": {
+          "0": "Fertility-sparing radical trachelectomy is reserved for carefully selected early-stage tumors (typically stage IA1–IB1), not stage IIB.",
+          "1": "Simple hysterectomy is inadequate for invasive stage IIB cervical cancer.",
+          "2": "Primary radical hysterectomy is generally used for early-stage disease (such as IA2–IIA), whereas stage IIB is treated primarily with chemoradiation."
+        }
+      },
+      {
+        "id": "mecee2020-q38",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "58 years female presented on OBGY department with a history of postmenopausal bleeding, on screening with PAP smear, three tests are found to be negative. Now, what will be the next test to be performed in such a case?",
+        "options": [
+          "Trans-Vaginal sonography",
+          "Endometrial biopsy",
+          "Xray pelvis",
+          "MRI"
+        ],
+        "correctIndex": 1,
+        "explanation": "Postmenopausal bleeding requires evaluation of the endometrium (typically via endometrial biopsy and/or transvaginal ultrasonography) to rule out endometrial hyperplasia or carcinoma, even if cervical Pap smears are negative.",
+        "distractors": {
+          "0": "Transvaginal ultrasound is also widely used to assess endometrial thickness, though endometrial tissue sampling evaluates the endometrium directly when indicated.",
+          "2": "Plain pelvic X-ray has no diagnostic role in postmenopausal bleeding.",
+          "3": "Pelvic MRI is used for staging once malignancy is confirmed, not as the initial evaluation of postmenopausal bleeding."
+        }
+      },
+      {
+        "id": "mecee2020-q39",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Which method of labor induction should not be done in a patient with a previous lower segment cesarean section?",
+        "options": [
+          "Stripping of the membrane",
+          "Oxytocin",
+          "Misoprostol",
+          "Foley's catheter"
+        ],
+        "correctIndex": 2,
+        "explanation": "Misoprostol (prostaglandin E1) carries a high risk of uterine hyperstimulation and uterine rupture in a scarred uterus and is generally contraindicated for induction of labor in patients with a prior cesarean delivery.",
+        "distractors": {
+          "0": "Membrane sweeping is a low-risk cervical maneuver rather than a high-dose prostaglandin induction agent.",
+          "1": "Oxytocin is titratable and used cautiously in selected TOLAC inductions when indicated, unlike misoprostol.",
+          "3": "Mechanical cervical ripening with a transcervical Foley balloon catheter is considered a safer induction/ripening option in prior cesarean than misoprostol."
+        }
+      },
+      {
+        "id": "mecee2020-q40",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "A young woman with a history of 20 weeks of amenorrhea presented to the clinic with grapes like vesicles passing from the vagina. Ultrasonography findings show snowstorm appearance. How would you manage such a case?",
+        "options": [
+          "Dilatation and curettage",
+          "Suction and evacuation",
+          "Methotrexate",
+          "Hysterectomy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Grape-like vesicles and a 'snowstorm' ultrasound pattern indicate a hydatidiform mole (molar pregnancy), for which suction curettage / vacuum evacuation is the primary treatment of choice to evacuate molar tissue.",
+        "distractors": {
+          "0": "Sharp curettage carries a higher risk of uterine perforation in a soft, enlarged molar uterus compared with suction evacuation.",
+          "2": "Methotrexate is used for persistent/metastatic gestational trophoblastic neoplasia (GTN), not as initial evacuation of a molar pregnancy.",
+          "3": "Hysterectomy is reserved only for older women who have completed childbearing or select high-risk cases, not routine initial management in a young woman."
+        }
+      },
+      {
+        "id": "mecee2020-q41",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Lady with 12 weeks of amenorrhea presented with abdominal pain. Internal examination reveals dilated internal os, but she denies passage of any mass per vagina. What is the most likely cause in this case?",
+        "options": [
+          "Threatened abortion",
+          "Inevitable abortion",
+          "Complete abortion",
+          "Missed abortion"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bleeding/pain in early pregnancy with a dilated internal cervical os and no products of conception expelled yet defines an inevitable abortion.",
+        "distractors": {
+          "0": "In threatened abortion, the cervical os is closed.",
+          "2": "In complete abortion, all products of conception have been expelled and the os typically closes.",
+          "3": "In missed abortion, the fetus has died/demised in utero with a closed cervix and retained products."
+        }
+      },
+      {
+        "id": "mecee2020-q42",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Which of the following antihypertensive medication is contraindicated in Pregnancy?",
+        "options": [
+          "Methyldopa",
+          "Hydralazine",
+          "Labetalol",
+          "Enalapril"
+        ],
+        "correctIndex": 3,
+        "explanation": "Enalapril is an ACE inhibitor; ACE inhibitors (and ARBs) are contraindicated in pregnancy because they cause fetal renal dysplasia, oligohydramnios, skull hypoplasia, and fetal/neonatal morbidity.",
+        "distractors": {
+          "0": "Methyldopa is a classic safe oral antihypertensive in pregnancy.",
+          "1": "Hydralazine is commonly used for acute severe hypertension in pregnancy.",
+          "2": "Labetalol is a first-line beta/alpha-blocker used in pregnancy hypertension."
+        }
+      },
+      {
+        "id": "mecee2020-q43",
+        "subject": "Physiology",
+        "stem": "RBC count decreases in which of the following physiological condition?",
+        "options": [
+          "Newborn",
+          "Pregnancy",
+          "Diabetes",
+          "High altitude"
+        ],
+        "correctIndex": 1,
+        "explanation": "In pregnancy, plasma volume expands disproportionately (~40–50%) relative to red cell mass (~20–30%), causing physiological hemodilution and a lower hematocrit/RBC concentration.",
+        "distractors": {
+          "0": "Newborns typically have higher hemoglobin/RBC counts than older infants/adults.",
+          "2": "Diabetes is a pathologic condition, not a physiological state.",
+          "3": "High altitude stimulates erythropoietin and increases RBC count."
+        }
+      },
+      {
+        "id": "mecee2020-q44",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Fetus is lying on the uterine cavity in breech presentation with thighs are flexed at hips and legs are flexed at knees. Which type of breech is this?",
+        "options": [
+          "Complete breech",
+          "Frank breech",
+          "Footling presentation",
+          "Knee presentation"
+        ],
+        "correctIndex": 0,
+        "explanation": "A complete breech has both hips flexed and both knees flexed (sitting/tailor position).",
+        "distractors": {
+          "1": "Frank breech has hips flexed and knees extended ('pike' position).",
+          "2": "Footling breech has one or both feet presenting below the buttocks.",
+          "3": "Knee presentation has one or both knees presenting below the buttocks."
+        }
+      },
+      {
+        "id": "mecee2020-q45",
+        "subject": "Community Medicine",
+        "stem": "Most common cause of maternal mortality in Nepal is",
+        "options": [
+          "Obstructed labor",
+          "Sepsis",
+          "Road Accidents",
+          "Post-partum hemorrhage"
+        ],
+        "correctIndex": 3,
+        "explanation": "Postpartum hemorrhage (PPH) remains the leading direct cause of maternal mortality in Nepal and globally.",
+        "distractors": {
+          "0": "Obstructed labor is a serious cause of morbidity/mortality, but PPH is the #1 cause.",
+          "1": "Puerperal sepsis is an important cause of maternal death, behind PPH.",
+          "2": "Road traffic accidents are trauma deaths, not the leading cause of maternal mortality."
+        }
+      },
+      {
+        "id": "mecee2020-q46",
+        "subject": "Obstetrics and Gynecology",
+        "stem": "Pregnant women on antenatal screening performed a triple test. Her maternal serum alpha-fetoprotein and estriol level are low, and her beta HCG level is high. What is the most likely diagnosis?",
+        "options": [
+          "Turner syndrome",
+          "Klinefelter syndrome",
+          "Down's syndrome",
+          "Edward syndrome"
+        ],
+        "correctIndex": 2,
+        "explanation": "Second-trimester Down syndrome (trisomy 21) classically shows low AFP, low unconjugated estriol, and elevated beta-hCG.",
+        "distractors": {
+          "0": "Turner syndrome is typically associated with cystic hygroma/hydrops on ultrasound or different screen patterns.",
+          "1": "Klinefelter syndrome (47,XXY) is not characterized by this classic triple-screen profile.",
+          "3": "Trisomy 18 (Edwards syndrome) typically shows low AFP, low estriol, and low (not high) beta-hCG."
+        }
+      },
+      {
+        "id": "mecee2020-q47",
+        "subject": "Physiology",
+        "stem": "Which immunoglobulin is maximumly secreted in colostrum",
+        "options": [
+          "IgA",
+          "IgG",
+          "IgM",
+          "IgD"
+        ],
+        "correctIndex": 0,
+        "explanation": "Secretory IgA (sIgA) is the predominant immunoglobulin in colostrum and breast milk, providing mucosal immunity to the newborn gut.",
+        "distractors": {
+          "1": "IgG crosses the placenta predominantly to the fetus.",
+          "2": "IgM is present in much smaller amounts than sIgA in colostrum.",
+          "3": "IgD is primarily a B-cell surface receptor with negligible levels in colostrum."
+        }
+      },
+      {
+        "id": "mecee2020-q48",
+        "subject": "Pathology",
+        "stem": "Most common type of carcinoma of the lung in females is",
+        "options": [
+          "Squamous cell carcinoma",
+          "Adenocarcinoma",
+          "Small cell carcinoma",
+          "Large cell carcinoma"
+        ],
+        "correctIndex": 1,
+        "explanation": "Adenocarcinoma is the most common histological subtype of lung cancer overall and particularly in women and non-smokers.",
+        "distractors": {
+          "0": "Squamous cell carcinoma is historically linked to smoking and is less common than adenocarcinoma.",
+          "2": "Small cell carcinoma is strongly smoking-associated and less common than adenocarcinoma.",
+          "3": "Large cell carcinoma is a less common subtype."
+        }
+      },
+      {
+        "id": "mecee2020-q49",
+        "subject": "ENT",
+        "stem": "What is the most likely cause of unilateral nasal discharge in children?",
+        "options": [
+          "Ethmoidal polyp",
+          "Nasopharyngeal carcinoma",
+          "Inverted papilloma",
+          "Foreign body"
+        ],
+        "correctIndex": 3,
+        "explanation": "A nasal foreign body is the classic cause of unilateral, often foul-smelling or purulent nasal discharge in a young child.",
+        "distractors": {
+          "0": "Nasal polyps are uncommon in young children and, when present (especially bilateral), warrant evaluating cystic fibrosis.",
+          "1": "Nasopharyngeal carcinoma is rare in children compared with a nasal foreign body.",
+          "2": "Inverted papilloma is a sinonasal tumor seen predominantly in older adults."
+        }
+      },
+      {
+        "id": "mecee2020-q50",
+        "subject": "Pediatrics",
+        "stem": "Neonate of 2 weeks age with a history of excess vomiting presents with the signs of severe dehydration. The ideal fluid of choice to resuscitate such a baby is.",
+        "options": [
+          "0.9% Normal saline at the rate of 125-150 ml/kg/day",
+          "1/2 0.9% Normal saline at the rate of 100 ml/kg/day",
+          "1/2 0.9% Normal saline at the rate of 125 ml/kg/day",
+          "10% DNS at the rate of 100 ml/kg/day"
+        ],
+        "correctIndex": 0,
+        "explanation": "Isotonic 0.9% normal saline provides sodium and chloride needed to restore extracellular volume and correct hypochloremic/metabolic derangements from persistent vomiting.",
+        "distractors": {
+          "1": "Hypotonic fluid at a low rate is inadequate for severe dehydration resuscitation.",
+          "2": "Half-normal saline is hypotonic relative to isotonic resuscitation needs.",
+          "3": "Dextrose-containing fluids alone are not appropriate initial volume-resuscitation boluses for severe dehydration."
+        }
+      },
+      {
+        "id": "mecee2020-q51",
+        "subject": "Pediatrics",
+        "stem": "Make the diagnosis of a 2 weeks old neonate presenting with recurrent non-bilious vomiting with constipation and loss of weight;",
+        "options": [
+          "Esophageal atresia",
+          "Choledochal cyst",
+          "Ileal atresia",
+          "Pyloric stenosis"
+        ],
+        "correctIndex": 3,
+        "explanation": "A ~2–6-week-old infant with non-bilious projectile vomiting (obstruction proximal to the ampulla of Vater), constipation, and weight loss/dehydration is classic for infantile hypertrophic pyloric stenosis.",
+        "distractors": {
+          "0": "Esophageal atresia presents immediately at birth with drooling/choking on first feeds.",
+          "1": "Choledochal cyst typically presents with jaundice, right upper quadrant mass, or abdominal pain rather than isolated non-bilious gastric outlet vomiting at 2 weeks.",
+          "2": "Ileal atresia causes distal intestinal obstruction with bilious vomiting and failure to pass meconium in the newborn period."
+        }
+      },
+      {
+        "id": "mecee2020-q52",
+        "subject": "Pediatrics",
+        "stem": "2-month-old child present with jaundice Biliary atresia. Investigation of choice in this case is?",
+        "options": [
+          "MRCP",
+          "Liver biopsy",
+          "CT-scan",
+          "HIDA scan"
+        ],
+        "correctIndex": 3,
+        "explanation": "HIDA (hepatobiliary) scan evaluates patency of the biliary tree by showing hepatic uptake without intestinal excretion in neonatal conjugated hyperbilirubinemia/biliary atresia.",
+        "distractors": {
+          "0": "MRCP is less sensitive/reliable than HIDA or cholangiography in tiny neonatal bile ducts.",
+          "1": "Percutaneous liver biopsy provides characteristic histopathology, while HIDA scan is the nuclear medicine biliary excretion study keyed here.",
+          "2": "Abdominal CT is not the test of choice for suspected biliary atresia."
+        }
+      },
+      {
+        "id": "mecee2020-q53",
+        "subject": "Pediatrics",
+        "stem": "Pregnant women having gestational diabetes mellitus delivers a baby. Later, 24 hours postnatal period, the baby develops a seizure; bedside glucose level is within normal limit. What is the next line of investigation to find out the cause of the seizure?",
+        "options": [
+          "Serum calcium",
+          "Blood glucose level",
+          "CBC",
+          "Lumbar puncture"
+        ],
+        "correctIndex": 0,
+        "explanation": "Infants of diabetic mothers (IDM) are at high risk for hypocalcemia (as well as hypomagnesemia and polycythemia); when bedside glucose is normal in a seizing IDM, checking serum calcium is a key next metabolic test.",
+        "distractors": {
+          "1": "Bedside blood glucose was already checked and found normal.",
+          "2": "CBC does not directly evaluate metabolic electrolyte causes like hypocalcemia.",
+          "3": "While sepsis/meningitis is always considered in a seizing neonate, metabolic workup (calcium/electrolytes) is rapidly checked alongside clinical evaluation."
+        }
+      },
+      {
+        "id": "mecee2020-q54",
+        "subject": "Pediatrics",
+        "stem": "Child presented with a developmental delay has protruded tongue, hypotonia, and lax abdomen. What is the most likely cause?",
+        "options": [
+          "Down's syndrome",
+          "Cretinism / hypothyroidism",
+          "Malnutrition",
+          "Hyperthyroidism"
+        ],
+        "correctIndex": 1,
+        "explanation": "Congenital hypothyroidism (cretinism) causes developmental delay, hypotonia, protruding tongue, umbilical hernia/lax abdomen, dry skin, and prolonged jaundice.",
+        "distractors": {
+          "0": "Down syndrome shares hypotonia and developmental delay, but congenital hypothyroidism is the classic endocrine cause of this triad.",
+          "2": "General malnutrition does not specifically produce classic cretinoid features as the primary diagnosis.",
+          "3": "Hyperthyroidism causes hyperactivity, tachycardia, and weight loss rather than hypotonia and developmental delay."
+        }
+      },
+      {
+        "id": "mecee2020-q55",
+        "subject": "Pediatrics",
+        "stem": "6 years old child has persistent deficits in social functions, and he does not play well with peers; he also has stereotypic hand movements. What is the most probable diagnosis in such a case?",
+        "options": [
+          "Autism",
+          "Rett's syndrome",
+          "Tourette syndrome",
+          "PICA"
+        ],
+        "correctIndex": 0,
+        "explanation": "Persistent deficits in social communication/interaction (poor peer play) accompanied by restricted, repetitive behaviors or stereotypies is characteristic of autism spectrum disorder.",
+        "distractors": {
+          "1": "Rett syndrome occurs almost exclusively in girls with regression of purposeful hand skills and acquired microcephaly after an early normal period.",
+          "2": "Tourette syndrome is defined by multiple motor and vocal tics.",
+          "3": "Pica is persistent eating of non-nutritive substances."
+        }
+      },
+      {
+        "id": "mecee2020-q56",
+        "subject": "Physiology",
+        "stem": "Young boy was playing games on a playground in a hot climate. Later he develops a decreased level of consciousness, confusion, and lethargy. His friends' inquiry gave a history that he drank an excess of water before coming to the ground. Most likely cause symptoms are due to increase in:",
+        "options": [
+          "Intracellular tonicity",
+          "Extracellular tonicity",
+          "Intracellular hypervolemia",
+          "Extracellular hypervolemia"
+        ],
+        "correctIndex": 2,
+        "explanation": "Drinking excessive plain water lowers extracellular osmolality, causing osmotic shift of water into cells—resulting in intracellular water excess/swelling (cerebral edema), which explains confusion, lethargy, and decreased consciousness.",
+        "distractors": {
+          "0": "Osmolarity equalizes across cell membranes; water moves into cells because extracellular tonicity falls relative to intracellular solutes.",
+          "1": "Excess water dilutes extracellular fluid, decreasing—not increasing—extracellular tonicity.",
+          "3": "The neurologic symptoms come from cellular (especially brain) water influx/swelling rather than extracellular volume alone."
+        }
+      },
+      {
+        "id": "mecee2020-q57",
+        "subject": "Pediatrics",
+        "stem": "Pregnant women presented to OBGY department, on serological testing she is found to be positive for hepatitis-B, with high HBeAg level, delivered a baby boy. What is the earliest step taken to the baby?",
+        "options": [
+          "Vaccination against Hepatitis B only",
+          "Immunoglobulin of Hepatitis B only",
+          "Hepatitis B vaccination with immunoglobulin",
+          "Delay vaccination for six months"
+        ],
+        "correctIndex": 2,
+        "explanation": "Infants born to HBsAg-positive mothers (especially with high infectivity/HBeAg-positive) should receive both Hepatitis B vaccine and Hepatitis B immune globulin (HBIG) at different injection sites as soon as possible (ideally within 12 hours of birth) to prevent vertical transmission.",
+        "distractors": {
+          "0": "Vaccine alone without HBIG is less effective at preventing perinatal transmission in high-risk HBsAg+/HBeAg+ exposure.",
+          "1": "HBIG alone provides only temporary passive immunity without lasting active protection.",
+          "3": "Delaying vaccination risks perinatal HBV transmission."
+        }
+      },
+      {
+        "id": "mecee2020-q58",
+        "subject": "Community Medicine",
+        "stem": "After a recent episode of an earthquake, the nutritional assessment of children in the community can be best assessed by?",
+        "options": [
+          "Body mass index",
+          "Weight for height",
+          "Weight for age",
+          "Height for age"
+        ],
+        "correctIndex": 1,
+        "explanation": "Weight-for-height (along with MUAC) reflects acute malnutrition (wasting) and is the best indicator for assessing recent/acute nutritional status in emergency/disaster settings like an earthquake.",
+        "distractors": {
+          "0": "BMI is less standard than weight-for-height/MUAC for acute under-5 disaster screening.",
+          "2": "Weight-for-age is a composite measure that does not distinguish acute wasting from chronic stunting.",
+          "3": "Height-for-age measures chronic malnutrition (stunting), which develops over time rather than acutely after a recent disaster."
+        }
+      },
+      {
+        "id": "mecee2020-q59",
+        "subject": "Pediatrics",
+        "stem": "A child with high-grade fever, poor feeding, and altered sensorium has neck rigidity on examination. You suspect the case to be meningitis, but there is no facility to perform Gram staining of CSF sample. In such a setting, we give empirical antibiotics for how many days?",
+        "options": [
+          "5 days",
+          "10 days",
+          "14 days",
+          "21 days"
+        ],
+        "correctIndex": 1,
+        "explanation": "In clinical settings without microbiological confirmation where acute bacterial meningitis is treated empirically, 10 days is a standard baseline duration taught for empiric bacterial meningitis therapy.",
+        "distractors": {
+          "0": "Five days is generally too short for empirical bacterial meningitis.",
+          "2": "Fourteen days is typically used for specific organisms (such as S. pneumoniae or Gram-negative enteric bacilli) rather than the standard baseline empiric answer here.",
+          "3": "Twenty-one days is typically reserved for neonatal Group B Streptococcus or Listeria meningitis."
+        }
+      },
+      {
+        "id": "mecee2020-q60",
+        "subject": "Pediatrics",
+        "stem": "2 yrs child has a history of low-grade fever with cough for two days; during the presentation on emergency department child has stridor, and he is in respiratory distress, but he is not toxic. What is the initial step to be taken in this case?",
+        "options": [
+          "Perform Chest X-ray",
+          "Give stat dose of antibiotics",
+          "Intubate the patient",
+          "Maintain correct position and give oxygen"
+        ],
+        "correctIndex": 3,
+        "explanation": "A 2-year-old with prodromal cough/low-grade fever and non-toxic stridor has classic croup (laryngotracheobronchitis); initial airway management focuses on keeping the child calm in a comfortable position and administering oxygen (alongside corticosteroids/nebulized epinephrine as indicated) while minimizing agitation.",
+        "distractors": {
+          "0": "Do not agitate or delay stabilization for routine imaging in a distressed child with stridor.",
+          "1": "Croup is predominantly viral (Parainfluenza), so routine antibiotics are not indicated.",
+          "2": "Immediate intubation is reserved for impending respiratory failure/exhaustion or severe obstruction, not routine initial care of a non-toxic child."
+        }
+      },
+      {
+        "id": "mecee2020-q61",
+        "subject": "Surgery",
+        "stem": "Allen's test is used to test",
+        "options": [
+          "Ulnar nerve",
+          "Radial nerve",
+          "Median nerve",
+          "Check patency of radial and ulnar artery in deep palmar arch"
+        ],
+        "correctIndex": 3,
+        "explanation": "Allen's test assesses collateral blood supply to the hand by checking patency of the radial and ulnar arteries and palmar arches (commonly before radial artery cannulation or harvest).",
+        "distractors": {
+          "0": "Ulnar nerve integrity is tested via motor/sensory exam (e.g., Froment's sign, ulnar sensory distribution).",
+          "1": "Radial nerve integrity is tested via wrist/finger/thumb extension and first dorsal web space sensation.",
+          "2": "Median nerve compression is tested via Phalen's/Tinel's maneuvers and median motor/sensory testing."
+        }
+      },
+      {
+        "id": "mecee2020-q62",
+        "subject": "Orthopedics",
+        "stem": "27 years old male complains of stiffness and back pain. He mentions that the symptoms increase on rest, decrease on movement. Which serological marker do you send to reach the diagnosis?",
+        "options": [
+          "ANA",
+          "RF",
+          "HLA-B27",
+          "DsDNA"
+        ],
+        "correctIndex": 2,
+        "explanation": "Inflammatory back pain in a young adult male (< 40 years) that improves with exercise/movement and worsens with rest (with morning stiffness) points toward axial spondyloarthritis/ankylosing spondylitis, strongly associated with HLA-B27.",
+        "distractors": {
+          "0": "Antinuclear antibodies (ANA) are screened in systemic lupus erythematosus and other connective tissue diseases.",
+          "1": "Rheumatoid factor is associated with rheumatoid arthritis, which typically spares the axial spine except C1–C2.",
+          "3": "Anti-dsDNA is specific for systemic lupus erythematosus."
+        }
+      },
+      {
+        "id": "mecee2020-q63",
+        "subject": "Orthopedics",
+        "stem": "Patient with polyarthritis has the involvement of proximal interphalangeal, distal interphalangeal, and first carpometacarpal joints, but wrist joint and metacarpophalangeal joints are spared. The most likely cause of polyarthritis is.",
+        "options": [
+          "Psoriatic arthritis",
+          "Rheumatoid arthritis",
+          "Osteoarthritis",
+          "SLE"
+        ],
+        "correctIndex": 2,
+        "explanation": "Osteoarthritis (OA) of the hand characteristically affects DIP joints (Heberden nodes), PIP joints (Bouchard nodes), and the first CMC (thumb base) joint, while classically sparing the MCP joints and wrists.",
+        "distractors": {
+          "0": "Psoriatic arthritis can involve DIP joints and cause dactylitis/nail changes, but OA is the classic degenerative pattern involving DIP, PIP, and first CMC with MCP/wrist sparing.",
+          "1": "Rheumatoid arthritis classically causes symmetric synovitis of MCP and PIP joints and wrists, typically sparing DIP joints.",
+          "3": "SLE causes non-erosive inflammatory polyarthritis typically involving MCP, PIP, and wrist joints."
+        }
+      },
+      {
+        "id": "mecee2020-q64",
+        "subject": "Internal Medicine",
+        "stem": "Most specific marker of Rheumatoid arthritis is?",
+        "options": [
+          "Rheumatoid factor",
+          "Anti-CCP",
+          "ANA",
+          "Anti ds-DNA"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anti-cyclic citrullinated peptide (anti-CCP) antibodies have much higher specificity (~95%+) for rheumatoid arthritis than rheumatoid factor and can appear early in the disease course.",
+        "distractors": {
+          "0": "Rheumatoid factor is sensitive but less specific (positive in other autoimmune diseases, chronic infections, and healthy older adults).",
+          "2": "ANA is non-specific across autoimmune disorders.",
+          "3": "Anti-dsDNA is specific for SLE, not rheumatoid arthritis."
+        }
+      },
+      {
+        "id": "mecee2020-q65",
+        "subject": "Orthopedics",
+        "stem": "Alleged road traffic accident presented to the emergency department with an open fracture of the left lower leg. What are the initial steps in management in this case?",
+        "options": [
+          "Suturing of wound",
+          "Close reduction and applying cast",
+          "Open reduction and internal fixation",
+          "Debridement"
+        ],
+        "correctIndex": 3,
+        "explanation": "Open fractures are contaminated wounds; thorough debridement and irrigation (alongside prompt antibiotics, tetanus prophylaxis, and fracture stabilization) are essential to prevent osteomyelitis.",
+        "distractors": {
+          "0": "Primary closure/suturing over an un-debrided contaminated open fracture wound risks trapping infection.",
+          "1": "Closed casting alone without wound management/debridement is inadequate for an open fracture.",
+          "2": "Definitive internal fixation depends on wound condition/contamination and timing, whereas debridement is fundamental to open-fracture care."
+        }
+      },
+      {
+        "id": "mecee2020-q66",
+        "subject": "Orthopedics",
+        "stem": "While managing the case of radial head fracture by open reduction method, we supinate the patient's forearm to protect?",
+        "options": [
+          "Radial nerve",
+          "Median nerve",
+          "Ulnar nerve",
+          "Posterior interosseous nerve"
+        ],
+        "correctIndex": 3,
+        "explanation": "The posterior interosseous nerve (PIN) (deep branch of the radial nerve) courses around the radial neck within the supinator muscle; supinating the forearm moves the PIN further away/medially and distally from the lateral surgical approach to the radial head.",
+        "distractors": {
+          "0": "Specifically, the motor branch at risk around the radial neck/supinator is the posterior interosseous nerve.",
+          "1": "The median nerve lies more medially in the cubital fossa/anterior forearm.",
+          "2": "The ulnar nerve courses posteriorly around the medial epicondyle."
+        }
+      },
+      {
+        "id": "mecee2020-q67",
+        "subject": "Pathology",
+        "stem": "Which of the following is the bone-forming tumor",
+        "options": [
+          "Multiple myeloma",
+          "Osteosarcoma",
+          "Chondrosarcoma",
+          "Adamantinoma"
+        ],
+        "correctIndex": 1,
+        "explanation": "Osteosarcoma is a malignant mesenchymal tumor whose defining histologic feature is production of osteoid / immature bone by malignant osteoblasts.",
+        "distractors": {
+          "0": "Multiple myeloma is a plasma cell malignancy of bone marrow.",
+          "2": "Chondrosarcoma is a cartilage-producing malignant bone tumor.",
+          "3": "Adamantinoma is a rare biphasic tumor occurring predominantly in the tibial diaphysis."
+        }
+      },
+      {
+        "id": "mecee2020-q68",
+        "subject": "Anatomy",
+        "stem": "The examiner asks the patient to put his hand on the waist and then ask to force his elbow backward against resistance. Which muscle examiner wants to test for?",
+        "options": [
+          "Trapezius",
+          "Serratus anterior",
+          "Latissimus dorsi",
+          "Rhomboids"
+        ],
+        "correctIndex": 2,
+        "explanation": "Extending/pulling the humerus/elbow backward against resistance from the waist (adduction/extension) tests latissimus dorsi.",
+        "distractors": {
+          "0": "Trapezius elevates, retracts, or rotates the scapula.",
+          "1": "Serratus anterior protracts the scapula and stabilizes it against the chest wall (tested via wall push-up).",
+          "3": "Rhomboids retract and elevate the medial border of the scapula."
+        }
+      },
+      {
+        "id": "mecee2020-q69",
+        "subject": "Orthopedics",
+        "stem": "Middle-aged man is under corticosteroid for the last five years. Now, he complains of pain in the hip over the previous three months. What is the most probable cause?",
+        "options": [
+          "Avascular necrosis",
+          "Osteoporosis",
+          "Osteoarthritis",
+          "Rheumatoid arthritis"
+        ],
+        "correctIndex": 0,
+        "explanation": "Long-term systemic corticosteroid therapy is a leading non-traumatic cause of avascular necrosis (osteonecrosis) of the femoral head, classically presenting with hip/groin pain.",
+        "distractors": {
+          "1": "Steroids cause osteoporosis, but progressive hip pain in a chronic steroid user strongly raises suspicion for femoral head AVN.",
+          "2": "Primary osteoarthritis is degenerative and less specifically tied to chronic steroid osteonecrosis.",
+          "3": "Rheumatoid arthritis is an inflammatory systemic arthropathy rather than a direct consequence of steroid therapy."
+        }
+      },
+      {
+        "id": "mecee2020-q70",
+        "subject": "Orthopedics",
+        "stem": "Patient had a fracture of the medial epicondyle of the humerus. What is seen due to injury to the adjacent nerve?",
+        "options": [
+          "Radial deviation of the wrist",
+          "Loss sensation on the thenar aspect of the hand",
+          "Thenar atrophy",
+          "Loss of sensation on first web space"
+        ],
+        "correctIndex": 2,
+        "explanation": "Option C is keyed in this exam set (note: anatomically the nerve adjacent to the medial epicondyle is the ulnar nerve—causing hypothenar/interosseous weakness and ulnar-border sensory loss—whereas thenar muscles are median-innervated).",
+        "distractors": {
+          "0": "Wrist radial deviation is associated with flexor carpi radialis/radial wrist extensors rather than ulnar nerve injury.",
+          "1": "Thenar/palmar radial sensation is median nerve territory.",
+          "3": "First dorsal web space sensation is supplied by the superficial radial nerve."
+        }
+      },
+      {
+        "id": "mecee2020-q71",
+        "subject": "ENT",
+        "stem": "Which of the following best describes Pott's puffy tumor",
+        "options": [
+          "Tumor of the frontal bone",
+          "Tumor of lacrimal bone",
+          "Osteomyelitis of the frontal bone",
+          "Osteomyelitis of the lacrimal bone"
+        ],
+        "correctIndex": 2,
+        "explanation": "Despite the word 'tumor,' Pott's puffy tumor is a subperiosteal abscess and osteomyelitis of the frontal bone (typically secondary to frontal sinusitis), presenting with forehead swelling.",
+        "distractors": {
+          "0": "It is an infectious osteomyelitis/abscess rather than a neoplasm.",
+          "1": "It involves the frontal bone, not the lacrimal bone.",
+          "3": "It involves the frontal bone, not the lacrimal bone."
+        }
+      },
+      {
+        "id": "mecee2020-q72",
+        "subject": "Physiology",
+        "stem": "Semicircular canal is responsible for which of the following movement",
+        "options": [
+          "Angulatory",
+          "Vertical",
+          "Horizontal",
+          "Linear"
+        ],
+        "correctIndex": 0,
+        "explanation": "The three semicircular canals detect angular acceleration (rotational head movements) in three planes, whereas the utricle and saccule detect linear acceleration and gravity.",
+        "distractors": {
+          "1": "Vertical movement alone does not capture the rotational/angular mechanism of the semicircular canals.",
+          "2": "Horizontal is only one plane; the canals detect angular rotation across planes.",
+          "3": "Linear acceleration is detected by the otolith organs (utricle and saccule)."
+        }
+      },
+      {
+        "id": "mecee2020-q73",
+        "subject": "ENT",
+        "stem": "Patient presented with parotitis and is on broad-spectrum antibiotics for two weeks, but the patient's condition is still not improved. What is the most probable cause in this case?",
+        "options": [
+          "Tubercular parotitis",
+          "Sjogren's syndrome",
+          "Fungal parotitis",
+          "Allergic parotitis"
+        ],
+        "correctIndex": 0,
+        "explanation": "In regions with high tuberculosis burden, tubercular parotitis should be suspected when parotid swelling fails to respond to routine empiric broad-spectrum antibiotics.",
+        "distractors": {
+          "1": "Sjogren syndrome typically causes chronic dry eyes/dry mouth and recurrent/bilateral salivary gland enlargement rather than acute bacterial infection.",
+          "2": "Fungal parotitis is rare compared with mycobacterial or non-infectious causes.",
+          "3": "Allergic parotitis is typically transient and resolves rapidly once the allergen is removed."
+        }
+      },
+      {
+        "id": "mecee2020-q74",
+        "subject": "ENT",
+        "stem": "Most common organism to cause acute epiglottitis is",
+        "options": [
+          "Staphylococcus",
+          "Haemophilus influenza",
+          "Pseudomonas",
+          "Parainfluenza"
+        ],
+        "correctIndex": 1,
+        "explanation": "Haemophilus influenzae (historically type b before widespread Hib vaccination, alongside Streptococcus pneumoniae and streptococci) is classically taught as the most common cause of acute epiglottitis.",
+        "distractors": {
+          "0": "Staphylococcus is a less common primary cause than H. influenzae in classic board questions.",
+          "2": "Pseudomonas is not a typical cause of acute epiglottitis.",
+          "3": "Parainfluenza virus is the classic cause of croup (laryngotracheobronchitis), not acute epiglottitis."
+        }
+      },
+      {
+        "id": "mecee2020-q75",
+        "subject": "ENT",
+        "stem": "Earliest presentation of glottic carcinoma is",
+        "options": [
+          "Hoarseness",
+          "Stridor",
+          "Cervical lymphadenopathy",
+          "Shortness of breath"
+        ],
+        "correctIndex": 0,
+        "explanation": "Because glottic tumors directly impair vocal cord vibration early in their course, persistent hoarseness (voice change) is the earliest symptom of glottic carcinoma.",
+        "distractors": {
+          "1": "Stridor indicates significant airway narrowing and is a later/more advanced sign.",
+          "2": "Glottic vocal cords have sparse lymphatics, so nodal metastasis is uncommon early on.",
+          "3": "Dyspnea occurs later when airway obstruction becomes substantial."
+        }
+      },
+      {
+        "id": "mecee2020-q76",
+        "subject": "ENT",
+        "stem": "Child presented with ASOM is prescribed antibiotics for 14 days and other medications for symptomatic relief; pain subsided, but hearing loss is still present after medication. On otoscopic examination, the eardrum is bulging. What is the most appropriate management in this case?",
+        "options": [
+          "Change antibiotics",
+          "Continue same antibiotics for further seven days",
+          "Myringotomy",
+          "Give antihistaminic only"
+        ],
+        "correctIndex": 2,
+        "explanation": "Persistent tympanic membrane bulging with effusion/conductive hearing loss after an adequate course of antibiotics indicates unresolving middle-ear fluid/suppurative effusion, making myringotomy appropriate.",
+        "distractors": {
+          "0": "Simply switching antibiotics for a bulging effusion without drainage after an adequate course is less direct than drainage/myringotomy.",
+          "1": "Extending the same antibiotic for another week does not mechanically drain persistent middle-ear effusion.",
+          "3": "Antihistamines alone do not resolve persistent middle-ear fluid or bulging tympanic membrane."
+        }
+      },
+      {
+        "id": "mecee2020-q77",
+        "subject": "ENT",
+        "stem": "Patient with obstructive sleep apnea developed gasping, an apneic event with development of cyanosis during sleep; at that time, his SPO2 level is measured to be 78%. His apnea-hypopnea index of 47. What is the first step taken for the management of the case?",
+        "options": [
+          "CPPV",
+          "Endotracheal intubation",
+          "Oxygen therapy",
+          "Palatouvuloplaryngoplasty"
+        ],
+        "correctIndex": 2,
+        "explanation": "In an acute episode with SpO2 78% and cyanosis, immediate oxygen therapy rapidly corrects hypoxemia while arranging definitive OSA airway therapy (CPAP) or airway intervention if needed.",
+        "distractors": {
+          "0": "Continuous positive airway pressure (CPAP) is main chronic/definitive OSA therapy, whereas immediate oxygen treats acute hypoxemia at SpO2 78%.",
+          "1": "Intubation is reserved for severe acute respiratory failure/inability to maintain airway/oxygenation rather than every desaturation episode.",
+          "3": "Uvulopalatopharyngoplasty (UPPP) is a surgical option for selected OSA patients, not an acute emergency step."
+        }
+      },
+      {
+        "id": "mecee2020-q78",
+        "subject": "ENT",
+        "stem": "9 years old child presents with nasal discharge. On performing anterior rhinoscopy, there is a single soft glistening mass visible. What is the most probable cause?",
+        "options": [
+          "Antrochoanal polyp",
+          "Ethmoidal polyp",
+          "Inverted papilloma",
+          "Juvenile angiofibroma"
+        ],
+        "correctIndex": 0,
+        "explanation": "A solitary (single) unilateral nasal polyp in a child or adolescent arising from the maxillary sinus and extending toward the choana is classic for an antrochoanal polyp (Killian polyp).",
+        "distractors": {
+          "1": "Ethmoidal polyps are typically multiple, bilateral, and seen more commonly in older adults/allergic/asthmatic patients.",
+          "2": "Inverted papilloma is a unilateral sinonasal neoplasm typically seen in older adults, not a benign glistening polyp in a 9-year-old.",
+          "3": "Juvenile nasopharyngeal angiofibroma is a vascular tumor occurring almost exclusively in adolescent males, presenting classically with recurrent severe epistaxis and a nasopharyngeal mass."
+        }
+      },
+      {
+        "id": "mecee2020-q79",
+        "subject": "ENT",
+        "stem": "Patient with high-grade fever and malaise has pain in throat and muffled voice. There is a collection of pus in between the capsule of the tonsil and the superior constrictor muscle. Which type of abscess is formed in this patient?",
+        "options": [
+          "Para pharyngeal abscess",
+          "Retropharyngeal abscess",
+          "Peritonsillar abscess",
+          "Ludwig's angina"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pus collecting between the tonsil capsule and the superior constrictor muscle (causing severe sore throat, trismus, uvular deviation, and a 'hot potato'/muffled voice) is a peritonsillar abscess (quinsy).",
+        "distractors": {
+          "0": "Parapharyngeal abscess lies in the lateral pharyngeal space lateral to the superior constrictor muscle.",
+          "1": "Retropharyngeal abscess lies between the buccopharyngeal fascia and alar/prevertebral fascia posterior to the pharynx.",
+          "3": "Ludwig's angina is a rapidly spreading cellulitis of the submandibular, sublingual, and submental spaces of the floor of the mouth."
+        }
+      },
+      {
+        "id": "mecee2020-q80",
+        "subject": "ENT",
+        "stem": "A patient with swelling on the parotid region, on examination, found to have medially pushed tonsil due to enlargement of the gland. On histological examination of tissue biopsy obtained from the gland, mass was found to be Pleomorphic adenoma. What is the management of choice in this case?",
+        "options": [
+          "Adequate parotidectomy",
+          "Total parotidectomy",
+          "Chemo-radiation",
+          "Partial parotidectomy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Adequate parotidectomy (complete excision with a surrounding rim of normal parotid parenchyma and facial nerve preservation) is the treatment of choice for pleomorphic adenoma to avoid recurrence.",
+        "distractors": {
+          "1": "Total parotidectomy is needed only when disease involves the deep lobe/retromandibular extension or multifocal/recurrent tumor.",
+          "2": "Pleomorphic adenoma is treated surgically; radiation/chemotherapy is not primary therapy.",
+          "3": "Incomplete excision leads to high recurrence rates; complete excision with an adequate cuff of normal gland is essential."
+        }
+      },
+      {
+        "id": "mecee2020-q81",
+        "subject": "Ophthalmology",
+        "stem": "In soft contact lens users, which organism is most commonly associated with an increased risk of infection?",
+        "options": [
+          "Acanthamoeba",
+          "Pseudomonas",
+          "Staphylococcus",
+          "Neisseria gonorrhoea"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pseudomonas aeruginosa binds readily to contact lenses and corneal epithelium and is the leading bacterial cause of contact-lens-related microbial keratitis.",
+        "distractors": {
+          "0": "Acanthamoeba is an important cause of severe contact-lens keratitis (especially with exposure to non-sterile water), though less common overall than Pseudomonas.",
+          "2": "Staphylococcus is a common ocular flora/lid organism, whereas Pseudomonas is the classic contact-lens keratitis pathogen.",
+          "3": "Neisseria gonorrhoeae causes hyperacute purulent conjunctivitis rather than typical contact-lens keratitis."
+        }
+      },
+      {
+        "id": "mecee2020-q82",
+        "subject": "Ophthalmology",
+        "stem": "Which of the following organism is associated with a higher risk of complications in an Ophthalmia neonatorum?",
+        "options": [
+          "Chlamydia trachomatis",
+          "Neisseria gonorrhoeae",
+          "Herpes simplex",
+          "Staphylococcus aureus"
+        ],
+        "correctIndex": 1,
+        "explanation": "Neisseria gonorrhoeae ophthalmia neonatorum is a hyperacute, sight-threatening emergency that can rapidly cause corneal perforation, panophthalmitis, and blindness if untreated.",
+        "distractors": {
+          "0": "Chlamydia trachomatis is the most common cause of ophthalmia neonatorum overall and can cause pneumonitis, but gonococcal infection carries the classic hyperacute corneal perforation risk.",
+          "2": "HSV keratitis/conjunctivitis has systemic neonatal herpes implications, while gonococcus is classically tested for rapid corneal melting/perforation.",
+          "3": "Staphylococcus aureus causes milder mucopurulent conjunctivitis compared with gonococcal ophthalmia."
+        }
+      },
+      {
+        "id": "mecee2020-q83",
+        "subject": "Ophthalmology",
+        "stem": "Patient complains of pain movement of eye; also, there is the blurriness of vision on the left eye. On examination, visual acuity is found to be 6/6 on the right eye and 6/6 on the left eye. In addition, there is hyperemia of the disc, and there is centrocecal scotoma. What is the most probable diagnosis in this case?",
+        "options": [
+          "Conjunctivitis",
+          "Papilledema",
+          "Optic neuritis",
+          "Pseudotumor cerebri"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pain on eye movement, visual blurriness, optic disc hyperemia (papillitis), and a centrocecal scotoma are classic features of optic neuritis.",
+        "distractors": {
+          "0": "Conjunctivitis causes red eye/discharge without optic disc hyperemia or centrocecal scotoma.",
+          "1": "Papilledema is typically bilateral and does not classically present with painful eye movements or a centrocecal scotoma as the primary presentation.",
+          "3": "Idiopathic intracranial hypertension (pseudotumor cerebri) presents with headache/transient visual obscurations and bilateral papilledema rather than painful eye movement with centrocecal scotoma."
+        }
+      },
+      {
+        "id": "mecee2020-q84",
+        "subject": "Ophthalmology",
+        "stem": "Patient presents with redness of the eye and sudden, painful loss of vision. On examination, there is ciliary congestion, and the pupil is vertically oval and mid-dilated. Which investigation is performed to reach the diagnosis?",
+        "options": [
+          "Keratometry",
+          "Tonometry",
+          "Pachymetry",
+          "Retinoscopy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Painful acute vision loss, circumcorneal/ciliary injection, corneal haze, and a mid-dilated, sluggish/vertically oval pupil point to acute angle-closure glaucoma, where tonometry measures markedly elevated intraocular pressure.",
+        "distractors": {
+          "0": "Keratometry measures corneal curvature.",
+          "2": "Pachymetry measures corneal thickness.",
+          "3": "Retinoscopy assesses refractive error rather than acute glaucoma pressure."
+        }
+      },
+      {
+        "id": "mecee2020-q85",
+        "subject": "Physiology",
+        "stem": "Central part of the retina, fovea largely consists of:",
+        "options": [
+          "Cones",
+          "Rods",
+          "Amacrine cell",
+          "Ganglion cell"
+        ],
+        "correctIndex": 0,
+        "explanation": "The fovea centralis is packed densely with cones (with no rods and displaced inner retinal layers) to provide high-acuity daylight and color vision.",
+        "distractors": {
+          "1": "Rods predominate in the peripheral retina and mediate scotopic (dim-light) vision.",
+          "2": "Amacrine cells are retinal interneurons.",
+          "3": "Ganglion cells are pushed aside in the foveal pit so light reaches the cones directly."
+        }
+      },
+      {
+        "id": "mecee2020-q86",
+        "subject": "Internal Medicine",
+        "stem": "Young female presents to you with headache, and recurrent transient loss of vision, most common cause of this is?",
+        "options": [
+          "Migraine",
+          "Giant cell arthritis",
+          "Dissociative disorder",
+          "Pseudotumor cerebri"
+        ],
+        "correctIndex": 0,
+        "explanation": "Migraine is a very common cause of recurrent headaches and transient visual disturbances in young women.",
+        "distractors": {
+          "1": "Giant cell (temporal) arteritis occurs in older adults (typically > 50 years).",
+          "2": "Dissociative disorder is a psychiatric presentation rather than the primary neurologic cause here.",
+          "3": "Pseudotumor cerebri (idiopathic intracranial hypertension) is an important differential in young women with papilledema/headache/transient visual obscurations, though migraine is more common overall."
+        }
+      },
+      {
+        "id": "mecee2020-q87",
+        "subject": "Physiology",
+        "stem": "Patient presented after Road Traffic accident shows loss of accommodation reflex on detailed neurological examination. What is the most likely site of lesion to cause loss of accommodation reflex?",
+        "options": [
+          "Superior cervical ganglion",
+          "Stellate ganglion",
+          "Edinger-Westphal nucleus",
+          "Pretectal nucleus"
+        ],
+        "correctIndex": 2,
+        "explanation": "Parasympathetic preganglionic fibers for both pupillary constriction and the accommodation reflex (ciliary muscle contraction, lens rounding, convergence) originate in the Edinger-Westphal nucleus of the oculomotor complex (CN III).",
+        "distractors": {
+          "0": "The superior cervical ganglion carries sympathetic fibers (dilator pupillae, Muller muscle).",
+          "1": "The stellate (cervicothoracic) ganglion carries sympathetic fibers to the head/neck/upper limb.",
+          "3": "The pretectal nucleus is the midbrain relay for the pupillary light reflex, whereas accommodation involves Edinger-Westphal parasympathetic pathways."
+        }
+      },
+      {
+        "id": "mecee2020-q88",
+        "subject": "Anesthesia",
+        "stem": "Which of the following is a Supraglottic airway device?",
+        "options": [
+          "Combitube",
+          "Nasopharyngeal airway",
+          "Endotracheal tube",
+          "Right Angle Endotracheal (RAE) Tubes"
+        ],
+        "correctIndex": 1,
+        "explanation": "A nasopharyngeal airway rests in the pharynx above the glottis rather than entering the trachea (classic supraglottic airways also include LMAs/i-gel).",
+        "distractors": {
+          "0": "The Combitube is an esophageal-tracheal double-lumen rescue device.",
+          "2": "An endotracheal tube is placed infraglottically inside the trachea.",
+          "3": "RAE tubes are preformed endotracheal tubes placed through the vocal cords into the trachea."
+        }
+      },
+      {
+        "id": "mecee2020-q89",
+        "subject": "Anesthesia",
+        "stem": "Which of the following regional block anesthesia is associated with maximum risk of pneumothorax",
+        "options": [
+          "Axillary block",
+          "Brachial block",
+          "Interscalene block",
+          "Supraclavicular block"
+        ],
+        "correctIndex": 3,
+        "explanation": "In the supraclavicular brachial plexus block, the plexus is tightly bundled right above the first rib and cupula of the pleura, giving the highest risk of pneumothorax among these upper-limb blocks.",
+        "distractors": {
+          "0": "Axillary block is performed in the axilla away from the pleural dome.",
+          "1": "'Brachial block' is non-specific; supraclavicular is the specific approach with highest pleural proximity.",
+          "2": "Interscalene block is higher at the C5–C6 nerve roots between anterior and middle scalene muscles."
+        }
+      },
+      {
+        "id": "mecee2020-q90",
+        "subject": "Anesthesia",
+        "stem": "What is the compression ventilation ratio for the adult patient during CPR if the only single-rescuer is present?",
+        "options": [
+          "10:2",
+          "15:2",
+          "20:2",
+          "30:2"
+        ],
+        "correctIndex": 3,
+        "explanation": "Current adult CPR guidelines recommend 30 chest compressions to 2 breaths (30:2) for a single rescuer.",
+        "distractors": {
+          "0": "10:2 is not a standard CPR compression-to-ventilation ratio.",
+          "1": "15:2 is not the standard single-rescuer adult ratio.",
+          "2": "20:2 is not the standard adult CPR ratio."
+        }
+      },
+      {
+        "id": "mecee2020-q91",
+        "subject": "Anesthesia",
+        "stem": "What is the concentration of oxygen delivered to the patient while performing mouth-to-mouth respiration during resuscitation?",
+        "options": [
+          "16%",
+          "21%",
+          "40%",
+          "60%"
+        ],
+        "correctIndex": 0,
+        "explanation": "Room air contains ~21% oxygen; after gas exchange in the rescuer's lungs, expired air delivered during mouth-to-mouth ventilation contains approximately 16–17% oxygen.",
+        "distractors": {
+          "1": "21% is ambient room air before alveolar oxygen uptake.",
+          "2": "40% requires supplemental oxygen enrichment.",
+          "3": "60% requires high-flow/reservoir supplemental oxygen."
+        }
+      },
+      {
+        "id": "mecee2020-q92",
+        "subject": "Anesthesia",
+        "stem": "Following spinal anesthesia, post-dural puncture headache is seen after the duration of?",
+        "options": [
+          "2 weeks",
+          "24-48 hours",
+          "5 hours",
+          "5 days"
+        ],
+        "correctIndex": 1,
+        "explanation": "Post-dural puncture headache (PDPH) classically develops within 24 to 48 hours (often within the first 1–3 days) after dural puncture and worsens upright/improves supine.",
+        "distractors": {
+          "0": "Two weeks is much later than typical onset.",
+          "2": "Five hours is earlier than the classic 24–48 hour peak onset window.",
+          "3": "Five days is past typical onset (though untreated PDPH can persist for several days)."
+        }
+      },
+      {
+        "id": "mecee2020-q93",
+        "subject": "Anesthesia",
+        "stem": "What is the cause of hypotension during spinal anesthesia?",
+        "options": [
+          "Hypovolemia",
+          "Parasympathetic block",
+          "Sympathetic block",
+          "Shifting of fluids to extremities"
+        ],
+        "correctIndex": 2,
+        "explanation": "Spinal anesthesia blocks preganglionic sympathetic fibers (T1–L2), causing arteriolar vasodilation and venous pooling, which decreases systemic vascular resistance and venous return/cardiac output.",
+        "distractors": {
+          "0": "Pre-existing hypovolemia worsens hypotension, but sympathetic blockade is the primary mechanism of spinal hypotension.",
+          "1": "Spinal anesthesia blocks sympathetic fibers rather than parasympathetic pathways.",
+          "3": "Venous pooling/vasodilation is driven by loss of sympathetic tone rather than active fluid shifting into extremities."
+        }
+      },
+      {
+        "id": "mecee2020-q94",
+        "subject": "Anesthesia",
+        "stem": "The cause of gastric distension while performing bag and mask ventilation is:",
+        "options": [
+          "Lifting the jaw into the mask",
+          "Too much tight seal",
+          "Failure of opening the airway",
+          "Giving too rapid and forceful ventilation"
+        ],
+        "correctIndex": 3,
+        "explanation": "Excessive peak airway pressure or overly rapid/forceful bag-mask breaths can exceed lower esophageal sphincter opening pressure (~15–20 cm H2O), forcing air into the stomach and causing gastric distension.",
+        "distractors": {
+          "0": "Proper jaw thrust helps open the airway and reduce gastric insufflation.",
+          "1": "A good seal prevents air leak around the mask rather than directly forcing air into the stomach.",
+          "2": "An obstructed airway limits lung inflation without causing gastric distension unless high pressure is forced."
+        }
+      },
+      {
+        "id": "mecee2020-q95",
+        "subject": "Psychiatry",
+        "stem": "Visual hallucination is seen in",
+        "options": [
+          "Depression",
+          "Schizophrenia",
+          "Alcoholism",
+          "Mania"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alcohol withdrawal (such as delirium tremens) and alcohol-related states classically feature visual hallucinations (whereas auditory hallucinations are most common in schizophrenia).",
+        "distractors": {
+          "0": "Major depression does not characteristically present with prominent visual hallucinations without psychotic/organic factors.",
+          "1": "Schizophrenia classically presents with auditory hallucinations more frequently than visual hallucinations.",
+          "3": "Mania involves elevated/irritable mood and increased energy/goal-directed activity rather than classic visual hallucinations as a hallmark."
+        }
+      },
+      {
+        "id": "mecee2020-q96",
+        "subject": "Psychiatry",
+        "stem": "Nihilistic delusion is seen with",
+        "options": [
+          "Obsessive-compulsive disorder",
+          "Severe depression",
+          "Schizophrenia",
+          "Generalized anxiety disorder"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nihilistic delusions (e.g., believing oneself, body parts, or the world is dead or nonexistent, as in Cotard syndrome) are classically associated with severe major depression with psychotic features.",
+        "distractors": {
+          "0": "OCD involves ego-dystonic obsessions and compulsions, not fixed delusions.",
+          "2": "While delusions occur in schizophrenia, nihilistic delusions are classically linked to severe depressive psychosis.",
+          "3": "GAD involves excessive worry rather than psychotic delusions."
+        }
+      },
+      {
+        "id": "mecee2020-q97",
+        "subject": "Psychiatry",
+        "stem": "Which of the clinical feature is seen due to the lesion on the bilateral amygdala",
+        "options": [
+          "Loss of taste sensation of food",
+          "Mad for Food and eats whatever he gets",
+          "Unable to experience the smell of food",
+          "Decrease need for food"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bilateral temporal/amygdala lesions produce Kluver-Bucy syndrome, characterized by hyperorality (compulsion to put objects/food in the mouth, 'eating whatever is in sight'), hypersexuality, placidity, and visual agnosia.",
+        "distractors": {
+          "0": "Taste is relayed via solitary tract/thalamus/gustatory cortex rather than hyperorality from amygdala damage.",
+          "2": "Olfaction involves cranial nerve I and olfactory cortex.",
+          "3": "Hyperorality/indiscriminate mouthing of objects and food is characteristic rather than decreased drive to eat."
+        }
+      },
+      {
+        "id": "mecee2020-q98",
+        "subject": "Psychiatry",
+        "stem": "La-belle-indifférence is seen in",
+        "options": [
+          "Dissociative disorder",
+          "Mania",
+          "Depression",
+          "Schizophrenia"
+        ],
+        "correctIndex": 0,
+        "explanation": "La belle indifference—an apparent lack of emotional distress despite dramatic neurologic/somatic symptoms—is classically described in conversion / dissociative presentations.",
+        "distractors": {
+          "1": "Mania features elevated/expansive or irritable mood rather than indifference to deficit.",
+          "2": "Depression is characterized by low mood, anhedonia, and distress rather than calm indifference.",
+          "3": "Schizophrenia is characterized by psychosis and negative/disorganized symptoms."
+        }
+      },
+      {
+        "id": "mecee2020-q99",
+        "subject": "Psychiatry",
+        "stem": "Chronic alcoholic patient comes to the emergency department after 6 hrs abstinence of alcohol with restlessness, palpitation, agitation, and tremor. He also has tachycardia and hypertension. Which drug should be used in such a case?",
+        "options": [
+          "Diazepam",
+          "Naloxone",
+          "Propranolol",
+          "Naltrexone"
+        ],
+        "correctIndex": 0,
+        "explanation": "Early alcohol withdrawal (autonomic hyperactivity with tremor, agitation, tachycardia, hypertension) is treated primarily with benzodiazepines such as diazepam to prevent progression to severe withdrawal or seizures.",
+        "distractors": {
+          "1": "Naloxone is an opioid antagonist used for opioid overdose.",
+          "2": "Beta-blockers may mask tachycardia/tremor without preventing withdrawal seizures or delirium tremens.",
+          "3": "Naltrexone is an opioid antagonist used for relapse prevention after detoxification, not acute alcohol withdrawal."
+        }
+      },
+      {
+        "id": "mecee2020-q100",
+        "subject": "Psychiatry",
+        "stem": "What is the drug of choice for mania with the psychotic feature?",
+        "options": [
+          "Lamotrigine",
+          "Carbamazepine",
+          "Levothyroxine",
+          "Valproic acid"
+        ],
+        "correctIndex": 3,
+        "explanation": "Valproic acid is an established mood stabilizer for acute mania (often combined with an antipsychotic when psychotic features are present).",
+        "distractors": {
+          "0": "Lamotrigine is mainly used for bipolar depression maintenance rather than acute mania.",
+          "1": "Carbamazepine has more drug interactions and is less favored as first-line than valproate/lithium/antipsychotics.",
+          "2": "Levothyroxine treats hypothyroidism, not acute mania."
+        }
+      },
+      {
+        "id": "mecee2020-q101",
+        "subject": "Psychiatry",
+        "stem": "The most specific feature of psychosis is",
+        "options": [
+          "Incoherence",
+          "Neologism",
+          "Perseverance",
+          "Pressure of speech"
+        ],
+        "correctIndex": 1,
+        "explanation": "Neologisms (invented words with private meaning) reflect disordered psychotic thinking classically seen in schizophrenia.",
+        "distractors": {
+          "0": "Incoherence can occur in delirium or severe thought disorder.",
+          "2": "Perseveration occurs in frontal lobe dysfunction, dementia, or OCD as well as psychosis.",
+          "3": "Pressure of speech is classically associated with mania."
+        }
+      },
+      {
+        "id": "mecee2020-q102",
+        "subject": "Radiology",
+        "stem": "Keyhole sign-on ultrasonography finding is seen in",
+        "options": [
+          "Ureterocele",
+          "Posterior urethral valve",
+          "Phimosis",
+          "PUJ Obstruction"
+        ],
+        "correctIndex": 1,
+        "explanation": "The 'keyhole' sign on prenatal/pelvic ultrasound shows a dilated posterior urethra extending from a distended, thick-walled urinary bladder, characteristic of posterior urethral valve (PUV) in a male fetus/infant.",
+        "distractors": {
+          "0": "Ureterocele shows a cystic intravesical dilatation of the distal ureter.",
+          "2": "Phimosis is inability to retract the foreskin over the glans penis.",
+          "3": "Pelviureteric junction (PUJ) obstruction causes hydronephrosis without bladder-neck keyhole dilatation of the posterior urethra."
+        }
+      },
+      {
+        "id": "mecee2020-q103",
+        "subject": "Radiology",
+        "stem": "In osteopenia, the amount of bone loss in percentage required to be visualized in the radiographic examination is",
+        "options": [
+          "5%",
+          "5-15%",
+          "30-50%",
+          ">50%"
+        ],
+        "correctIndex": 2,
+        "explanation": "Plain radiographs are relatively insensitive to early bone loss; typically ~30–50% of bone mineral density must be lost before generalized osteopenia becomes visibly apparent on plain X-ray.",
+        "distractors": {
+          "0": "5% bone loss is far below plain radiographic detection sensitivity.",
+          "1": "5–15% is generally too subtle to reliably detect on standard plain radiographs.",
+          "3": "Radiographic osteopenia usually becomes apparent around the 30–50% loss range rather than requiring > 50%."
+        }
+      },
+      {
+        "id": "mecee2020-q104",
+        "subject": "Radiology",
+        "stem": "What Investigation is performed to confirm the diagnosis of bladder rupture?",
+        "options": [
+          "Intravenous urography",
+          "X-ray KUB",
+          "Cystoscopy",
+          "Retrograde cystography"
+        ],
+        "correctIndex": 3,
+        "explanation": "Retrograde cystography (plain or CT cystogram with adequate bladder distension by contrast) is the study of choice to diagnose and classify bladder rupture (extraperitoneal vs. intraperitoneal).",
+        "distractors": {
+          "0": "IVU/excretory urogram is less sensitive for bladder rupture because contrast may be too dilute or the bladder inadequately distended.",
+          "1": "Plain KUB X-ray cannot confirm contrast extravasation from a bladder tear.",
+          "2": "Cystoscopy is not the standard initial diagnostic test of choice for trauma bladder rupture."
+        }
+      },
+      {
+        "id": "mecee2020-q105",
+        "subject": "Radiology",
+        "stem": "All of the following findings are seen in abdominal X-ray in case of small bowel obstruction except?",
+        "options": [
+          "Dilated large bowel segment",
+          "Collapsed large bowel segment",
+          "Multiple air-fluid level",
+          "Dilated small bowel segment"
+        ],
+        "correctIndex": 0,
+        "explanation": "In mechanical small bowel obstruction (SBO), gas and fluid accumulate proximal to the obstruction—producing dilated small bowel loops, multiple air-fluid levels, and a decompressed/collapsed colon.",
+        "distractors": {
+          "1": "A collapsed/decompressed large bowel is expected in complete SBO.",
+          "2": "Multiple air-fluid levels are typical of SBO.",
+          "3": "Dilated small bowel loops are a hallmark finding of SBO."
+        }
+      },
+      {
+        "id": "mecee2020-q106",
+        "subject": "Radiology",
+        "stem": "Sentinel loop on plain abdominal X-ray is seen in case of?",
+        "options": [
+          "Acute appendicitis",
+          "Acute pancreatitis",
+          "Chronic pancreatitis",
+          "Acute cholecystitis"
+        ],
+        "correctIndex": 1,
+        "explanation": "A sentinel loop (a localized, air-filled small bowel segment caused by adjacent inflammation/ileus) is classically taught in association with acute pancreatitis.",
+        "distractors": {
+          "0": "Acute appendicitis more classically shows RLQ ileus/fecalith/loss of psoas shadow rather than being the primary classic sentinel-loop answer.",
+          "2": "Chronic pancreatitis is more associated with pancreatic calcifications.",
+          "3": "Acute cholecystitis can occasionally cause localized right upper quadrant ileus, but acute pancreatitis is the classic board association."
+        }
+      },
+      {
+        "id": "mecee2020-q107",
+        "subject": "Radiology",
+        "stem": "What is the minimum amount of fluid needed to obscure costophrenic angle in PA view of chest X-ray?",
+        "options": [
+          "175 ml",
+          "300 ml",
+          "500 ml",
+          "1000 ml"
+        ],
+        "correctIndex": 0,
+        "explanation": "Approximately 175–200 mL of pleural fluid is typically needed to blunt/obscure the lateral costophrenic angle on a PA chest radiograph.",
+        "distractors": {
+          "1": "300 mL is higher than the ~175–200 mL threshold often cited for PA costophrenic angle blunting.",
+          "2": "500 mL is well above the minimum volume needed to blunt the costophrenic angle.",
+          "3": "1000 mL represents a moderate-to-large pleural effusion."
+        }
+      },
+      {
+        "id": "mecee2020-q108",
+        "subject": "Orthopedics",
+        "stem": "As per WHO definition based on bone density level on DEXA scan, the score that is considered as severe osteoporosis is",
+        "options": [
+          "> -0.5 SD",
+          "-0.5 to -1.5 SD",
+          "-1.5 to -2.5 SD",
+          "< -2.5 SD"
+        ],
+        "correctIndex": 3,
+        "explanation": "A DEXA T-score <= -2.5 SD meets the BMD threshold for osteoporosis (and severe/established osteoporosis when accompanied by a fragility fracture).",
+        "distractors": {
+          "0": "T-score above -1.0 SD is normal.",
+          "1": "Osteopenia is defined by T-score between -1.0 and -2.5 SD.",
+          "2": "Values between -1.5 and -2.5 SD fall in the osteopenic range rather than osteoporosis."
+        }
+      },
+      {
+        "id": "mecee2020-q109",
+        "subject": "Anatomy",
+        "stem": "The stratum lucidum layer of skin is found in",
+        "options": [
+          "Scalp",
+          "Prepuce",
+          "Palms and soles",
+          "Skin on face"
+        ],
+        "correctIndex": 2,
+        "explanation": "The stratum lucidum (a thin translucent layer of dead keratinocytes containing eleidin) is present only in thick skin, such as the palms and soles.",
+        "distractors": {
+          "0": "Scalp is thin skin without a distinct stratum lucidum.",
+          "1": "Prepuce is thin skin lacking stratum lucidum.",
+          "3": "Facial skin is thin skin without stratum lucidum."
+        }
+      },
+      {
+        "id": "mecee2020-q110",
+        "subject": "Dermatology",
+        "stem": "In the case of scabies, the drug that can be safely given to a pregnant woman is:",
+        "options": [
+          "Ivermectin",
+          "GBH",
+          "Permethrin",
+          "Malathion"
+        ],
+        "correctIndex": 2,
+        "explanation": "Permethrin 5% cream is the topical scabicidal treatment of choice and is considered safe in pregnancy.",
+        "distractors": {
+          "0": "Oral ivermectin is generally avoided/reserved in pregnancy due to limited safety data.",
+          "1": "Gamma benzene hexachloride (GBH / lindane) is avoided in pregnancy/children due to neurotoxicity risk.",
+          "3": "Malathion is not first-line over permethrin in pregnancy."
+        }
+      },
+      {
+        "id": "mecee2020-q111",
+        "subject": "Dermatology",
+        "stem": "Middle-aged female with flaccid bulla over trunk and back later presents with lesions on the mouth with painful swallowing. Which of the following sign is most relatable to this disease condition",
+        "options": [
+          "Auspitz sign",
+          "Nikolsky sign",
+          "Darier's sign",
+          "Gottron's sign"
+        ],
+        "correctIndex": 1,
+        "explanation": "Flaccid bullae and painful mucosal erosions (including oral/pharyngeal lesions causing painful swallowing) point toward pemphigus vulgaris, where gentle lateral pressure on normal-appearing skin dislodges the epidermis (Nikolsky sign).",
+        "distractors": {
+          "0": "Auspitz sign (pinpoint bleeding on removing scale) is classic for psoriasis.",
+          "2": "Darier's sign (urticarial wheal/flare on stroking) is classic for urticaria pigmentosa/mastocytosis.",
+          "3": "Gottron's papules/sign over extensor finger joints is classic for dermatomyositis."
+        }
+      },
+      {
+        "id": "mecee2020-q112",
+        "subject": "Internal Medicine",
+        "stem": "At the bedside, IV antibiotics are given to a patient without performing an antibiotic skin test. Within five minutes of antibiotic injection, the patient developed pruritus with an acute urticarial rash. On examination, the pulse is not palpable, and blood pressure cannot be assessable. What is the most likely cause in this case?",
+        "options": [
+          "Normal response to drug",
+          "Anaphylaxis",
+          "Adverse drug reaction",
+          "Fixed drug reaction"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rapid onset of cutaneous pruritus/urticaria accompanied by hypotension/unrecordable BP and absent pulse (shock) after drug exposure is anaphylaxis (requiring immediate epinephrine).",
+        "distractors": {
+          "0": "Shock and urticaria are not a normal drug response.",
+          "2": "While anaphylaxis is a type of adverse drug reaction, anaphylaxis is the specific life-threatening diagnosis here.",
+          "3": "Fixed drug reaction causes recurrent localized plaques at the same site upon re-exposure, not acute anaphylactic shock."
+        }
+      },
+      {
+        "id": "mecee2020-q113",
+        "subject": "Dermatology",
+        "stem": "What is the treatment of choice for psoriasis on both elbows?",
+        "options": [
+          "Potent topical steroid",
+          "Oral corticosteroid",
+          "Cyclosporine",
+          "Methotrexate"
+        ],
+        "correctIndex": 0,
+        "explanation": "Localized chronic plaque psoriasis on thick skin like the elbows is treated first-line with topical corticosteroids (often potent topical steroids on thick plaques).",
+        "distractors": {
+          "1": "Systemic/oral corticosteroids are avoided in routine psoriasis because tapering can trigger severe rebound or pustular flares.",
+          "2": "Systemic cyclosporine is reserved for severe/refractory disease rather than localized elbow plaques.",
+          "3": "Systemic methotrexate is reserved for extensive, severe, or psoriatic arthritis disease."
+        }
+      },
+      {
+        "id": "mecee2020-q114",
+        "subject": "Dermatology",
+        "stem": "Farmer working on a field comes with severe itching and eczema all over the hands and feet. What is the most important cause of eczema in such a case?",
+        "options": [
+          "Work on bare hand",
+          "Use of gloves",
+          "Use of topical steroid",
+          "Use of topical antibiotics"
+        ],
+        "correctIndex": 0,
+        "explanation": "Working barehanded exposes the skin directly to agricultural irritants and sensitizers (chemicals, soil, plants), driving occupational contact dermatitis.",
+        "distractors": {
+          "1": "Gloves are protective equipment (though latex/accelerator allergy can occasionally occur).",
+          "2": "Topical steroids treat eczematous inflammation rather than causing occupational hand/foot dermatitis.",
+          "3": "Topical antibiotics are not the primary occupational cause of a farmer's field dermatitis here."
+        }
+      },
+      {
+        "id": "mecee2020-q115",
+        "subject": "Dermatology",
+        "stem": "A patient develops a single painless genital ulcer after one month of unprotected sex. The diagnosis is:",
+        "options": [
+          "Chancre",
+          "Chancroid",
+          "Donovanosis",
+          "Herpes Genitalis"
+        ],
+        "correctIndex": 0,
+        "explanation": "A single, painless, indurated genital ulcer (chancre) appearing ~3 weeks (range ~10–90 days) after sexual exposure is the primary lesion of syphilis (Treponema pallidum).",
+        "distractors": {
+          "1": "Chancroid (Haemophilus ducreyi) classically causes painful, non-indurated ulcers with ragged edges.",
+          "2": "Donovanosis (Klebsiella granulomatis) causes painless beefy-red granulomatous lesions with characteristic Donovan bodies.",
+          "3": "Genital herpes typically presents with grouped painful vesicles that rupture into painful shallow ulcers."
+        }
+      },
+      {
+        "id": "mecee2020-q116",
+        "subject": "Anatomy",
+        "stem": "The boundary of Calot's triangle is",
+        "options": [
+          "Common bile duct, cystic artery, hepatic duct",
+          "Cystic duct, liver, common hepatic duct",
+          "Hepatic artery, cystic duct, common bile duct",
+          "Cystic duct, cystic artery, common hepatic duct"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anatomically, Calot's triangle is bounded by the cystic duct inferiorly/laterally, the common hepatic duct medially, and the inferior border/surface of the liver superiorly.",
+        "distractors": {
+          "0": "The cystic artery lies inside the triangle rather than forming its classic border alongside the CBD.",
+          "2": "The common bile duct is distal to the junction of the cystic and common hepatic ducts.",
+          "3": "The cystic artery is contents of the triangle, not a classic boundary side."
+        }
+      },
+      {
+        "id": "mecee2020-q117",
+        "subject": "Anatomy",
+        "stem": "What is the normal Carrying angle of the elbow?",
+        "options": [
+          "0-5 degree varus",
+          "5-15 degree varus",
+          "0-5 degree valgus",
+          "5-15 degree valgus"
+        ],
+        "correctIndex": 3,
+        "explanation": "With the upper limb extended and forearm supinated, the normal carrying angle of the elbow is a valgus angulation of roughly 5–15°.",
+        "distractors": {
+          "0": "Normal carrying angle is valgus, not varus.",
+          "1": "Varus angulation is cubitus varus, not the normal carrying angle.",
+          "2": "0–5° is smaller than the typical normal carrying angle range (~5–15°)."
+        }
+      },
+      {
+        "id": "mecee2020-q118",
+        "subject": "Anatomy",
+        "stem": "The function of Orbicularis oculi is",
+        "options": [
+          "Opening of eyelid",
+          "Closing of eyelid",
+          "Helps in accommodation",
+          "Pupillary dilation"
+        ],
+        "correctIndex": 1,
+        "explanation": "Orbicularis oculi (innervated by CN VII) closes the eyelids (palpebral part for gentle blinking/closure; orbital part for forced closure).",
+        "distractors": {
+          "0": "Eyelid opening/elevation is primarily performed by levator palpebrae superioris (CN III).",
+          "2": "Accommodation is mediated by the ciliary muscle (parasympathetic CN III).",
+          "3": "Pupillary dilation is mediated by the dilator pupillae muscle (sympathetic innervation)."
+        }
+      },
+      {
+        "id": "mecee2020-q119",
+        "subject": "Anatomy",
+        "stem": "Children with the feature of hypocalcemia have absent thymus and inferior parathyroid gland. Defect in which pharyngeal pouch develops in this condition?",
+        "options": [
+          "First pouch",
+          "Second pouch",
+          "Third pouch",
+          "Fourth pouch"
+        ],
+        "correctIndex": 2,
+        "explanation": "The third pharyngeal pouch gives rise to the thymus and the inferior parathyroid glands; failure of its development (e.g., DiGeorge syndrome) causes thymic hypoplasia/aplasia and hypoparathyroidism/hypocalcemia.",
+        "distractors": {
+          "0": "The first pharyngeal pouch forms the middle ear cavity and pharyngotympanic (Eustachian) tube.",
+          "1": "The second pharyngeal pouch forms the palatine tonsillar fossa.",
+          "3": "The fourth pharyngeal pouch contributes to the superior parathyroid glands and ultimobranchial body."
+        }
+      },
+      {
+        "id": "mecee2020-q120",
+        "subject": "Anatomy",
+        "stem": "You asked the patient to abduct his arm at 90 degrees, and then you asked to extend his flexed elbow; which muscle are you testing for?",
+        "options": [
+          "Biceps brachi",
+          "Coracobrachialis",
+          "Triceps",
+          "Brachioradialis"
+        ],
+        "correctIndex": 2,
+        "explanation": "Extending a flexed elbow against resistance tests the triceps brachii (innervated by the radial nerve).",
+        "distractors": {
+          "0": "Biceps brachii flexes the elbow and supinates the forearm.",
+          "1": "Coracobrachialis flexes and adducts the arm at the shoulder.",
+          "3": "Brachioradialis flexes the elbow (most effectively in a mid-pronated/neutral forearm position)."
+        }
+      },
+      {
+        "id": "mecee2020-q121",
+        "subject": "Physiology",
+        "stem": "Sperm gets its motility at",
+        "options": [
+          "Seminiferous tubule",
+          "Epididymis",
+          "Vas deferens",
+          "Female genital tract"
+        ],
+        "correctIndex": 1,
+        "explanation": "Spermatozoa released from the seminiferous tubules are non-motile and acquire motility and fertilizing maturation as they transit through the epididymis.",
+        "distractors": {
+          "0": "Spermatogenesis occurs in the seminiferous tubules, but sperm are not yet motile there.",
+          "2": "The vas deferens transports mature sperm from the epididymis during ejaculation.",
+          "3": "The female genital tract is the site of capacitation, whereas motility is acquired in the epididymis."
+        }
+      },
+      {
+        "id": "mecee2020-q122",
+        "subject": "Physiology",
+        "stem": "What is the time required for capacitation of spermatozoa?",
+        "options": [
+          "2-4 hrs",
+          "4-6 hrs",
+          "6-8 hrs",
+          "8-10 hrs"
+        ],
+        "correctIndex": 2,
+        "explanation": "6–8 hours aligns with the standard textbook timeframe (~6–7 hours) required for sperm capacitation in the female reproductive tract before fertilization.",
+        "distractors": {
+          "0": "Shorter than the typical ~6–7 hour capacitation period.",
+          "1": "Slightly shorter than the classic ~6–8 hour exam value.",
+          "3": "Longer than the typical ~6–7 hour window."
+        }
+      },
+      {
+        "id": "mecee2020-q123",
+        "subject": "Anatomy",
+        "stem": "Medial lemniscus formed by:",
+        "options": [
+          "Lateral spinothalamic tract",
+          "Corticospinal tract",
+          "Fasciculus cuneatus and gracilis",
+          "Spinocerebellar tract"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ascending fibers of the fasciculus gracilis and fasciculus cuneatus synapse in the nucleus gracilis and nucleus cuneatus in the caudal medulla; their second-order axons cross midline as internal arcuate fibers and ascend as the medial lemniscus.",
+        "distractors": {
+          "0": "The lateral spinothalamic tract carries pain and temperature.",
+          "1": "The corticospinal tract is a descending motor pathway.",
+          "3": "Spinocerebellar tracts convey unconscious proprioception to the cerebellum."
+        }
+      },
+      {
+        "id": "mecee2020-q124",
+        "subject": "Anatomy",
+        "stem": "Pregnant women is found to have oligohydramnios, and renal agenesis is suspected in the fetus. The condition has resulted from the defect in?",
+        "options": [
+          "Urogenital sinus",
+          "Mesonephric duct",
+          "Ureteric bud",
+          "Allantois"
+        ],
+        "correctIndex": 2,
+        "explanation": "The ureteric bud induces metanephric mesenchyme to form the permanent kidney (metanephros); failure of ureteric bud formation/induction leads to renal agenesis.",
+        "distractors": {
+          "0": "The urogenital sinus forms the urinary bladder and parts of the urethra/genital tract.",
+          "1": "While the mesonephric duct gives rise to the ureteric bud, the specific defect in metanephric kidney induction is failure of the ureteric bud.",
+          "3": "The allantois connects to the urachus/bladder dome."
+        }
+      },
+      {
+        "id": "mecee2020-q125",
+        "subject": "Anatomy",
+        "stem": "The main source of bleeding in the anterior epistaxis from the Kiesselbach plexus is",
+        "options": [
+          "Anterior ethmoidal artery",
+          "Superior labial artery",
+          "Sphenopalatine artery",
+          "Greater palatine artery"
+        ],
+        "correctIndex": 2,
+        "explanation": "The sphenopalatine artery (and its septal branch) contributes prominently to Little's area/Kiesselbach's plexus and is the key source keyed here.",
+        "distractors": {
+          "0": "The anterior ethmoidal artery arises from the ophthalmic artery superiorly.",
+          "1": "The superior labial artery arises from the facial artery.",
+          "3": "The greater palatine artery ascends through the incisive canal to the anterior septum."
+        }
+      },
+      {
+        "id": "mecee2020-q126",
+        "subject": "Anatomy",
+        "stem": "The first paranasal sinus to develop at birth is",
+        "options": [
+          "Maxillary",
+          "Ethmoidal",
+          "Sphenoid",
+          "Frontal"
+        ],
+        "correctIndex": 0,
+        "explanation": "The maxillary sinus is the first paranasal sinus to develop embryologically (~3rd–4th fetal month) and is present at birth.",
+        "distractors": {
+          "1": "Ethmoidal air cells are also present at birth, though maxillary sinus development begins earliest in fetal life.",
+          "2": "Sphenoid sinus pneumatization typically occurs in early childhood (around 2–4 years).",
+          "3": "Frontal sinuses are absent at birth and develop later in childhood."
+        }
+      },
+      {
+        "id": "mecee2020-q127",
+        "subject": "Physiology",
+        "stem": "The most common site of the Hematopoietic organ in the embryo period is",
+        "options": [
+          "Yolk sac",
+          "Liver",
+          "Spleen",
+          "Bone marrow"
+        ],
+        "correctIndex": 1,
+        "explanation": "In standard embryology/hematology exam questions, the liver is the primary hematopoietic organ during mid-gestation before bone marrow becomes dominant.",
+        "distractors": {
+          "0": "The yolk sac is the earliest site of primitive blood island formation, whereas the liver is the major mid-gestational hematopoietic organ.",
+          "2": "The spleen has a minor hematopoietic role compared with the liver.",
+          "3": "Bone marrow becomes the primary site of hematopoiesis later in fetal development and postnatally."
+        }
+      },
+      {
+        "id": "mecee2020-q128",
+        "subject": "Physiology",
+        "stem": "Which of the following is true about Bile salt",
+        "options": [
+          "Stimulates its own production",
+          "Stimulate bilirubin secretion",
+          "Contracts gall bladder",
+          "Absorbed from the jejunum"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bile acids regulate bile flow/enterohepatic feedback, matching the intended option in the key.",
+        "distractors": {
+          "1": "Bilirubin conjugation and secretion into bile is an independent hepatic pathway rather than driven by bile salts.",
+          "2": "Cholecystokinin (CCK) causes gallbladder contraction; bile salts do not contract the gallbladder.",
+          "3": "Bile salts are predominantly reabsorbed in the terminal ileum via ASBT, not the jejunum."
+        }
+      },
+      {
+        "id": "mecee2020-q129",
+        "subject": "Physiology",
+        "stem": "What is true about the Swing and Stance phases in Gait cycle?",
+        "options": [
+          "Stance phase occupies 40% of the gait cycle, and swing phase occupies 60%",
+          "Stance phase occupies 70% of the gait cycle, and the swing phase occupies 30%",
+          "Stance phase occupies 60% of the gait cycle, and the swing phase occupies 40%",
+          "Stance phase occupies 30% of the gait cycle, and swing phase occupies 70%"
+        ],
+        "correctIndex": 2,
+        "explanation": "In normal walking, the stance phase makes up approximately 60% of the gait cycle and the swing phase makes up approximately 40%.",
+        "distractors": {
+          "0": "Reverses the stance and swing proportions.",
+          "1": "Stance is typically ~60%, not 70%.",
+          "3": "Reverses the proportions inaccurately."
+        }
+      },
+      {
+        "id": "mecee2020-q130",
+        "subject": "Physiology",
+        "stem": "Which of the following parameter is used to regulate parathyroid hormone?",
+        "options": [
+          "Total Calcium",
+          "Ionized calcium",
+          "Potassium",
+          "Phosphate"
+        ],
+        "correctIndex": 1,
+        "explanation": "Parathyroid chief cells sense extracellular ionized (free) calcium via the calcium-sensing receptor (CaSR); falling ionized calcium stimulates PTH secretion, and rising ionized calcium inhibits it.",
+        "distractors": {
+          "0": "Total calcium includes protein-bound and complexed fractions, whereas ionized calcium is the physiologically active regulator.",
+          "2": "Potassium is not the primary regulator of PTH secretion.",
+          "3": "Phosphate affects calcium/FGF23/vitamin D balance, while ionized calcium is the direct primary trigger sensed by CaSR on parathyroid cells."
+        }
+      },
+      {
+        "id": "mecee2020-q131",
+        "subject": "Physiology",
+        "stem": "Which of the following is true about insulin metabolism?",
+        "options": [
+          "Increase intake of glucose in adipocyte",
+          "Increase gluconeogenesis",
+          "Decrease glycolysis",
+          "Increase uptake of glucose in hepatocytes"
+        ],
+        "correctIndex": 0,
+        "explanation": "Insulin stimulates GLUT4-mediated glucose uptake into adipocytes (and skeletal muscle) and promotes lipogenesis.",
+        "distractors": {
+          "1": "Insulin inhibits (decreases) hepatic gluconeogenesis.",
+          "2": "Insulin promotes (increases) glycolysis and glycogenesis.",
+          "3": "Hepatocytes take up glucose via GLUT2 independently of insulin."
+        }
+      },
+      {
+        "id": "mecee2020-q132",
+        "subject": "Biochemistry",
+        "stem": "After the resection of the ilium, the patient presents with loss of joint, vibration, and position sensation. Deficiency of which vitamin may lead to these symptoms?",
+        "options": [
+          "Vitamin A",
+          "Vitamin B1",
+          "Vitamin B2",
+          "Vitamin B9"
+        ],
+        "correctIndex": 3,
+        "explanation": "Option D (Vitamin B9) is keyed in this printed set where Vitamin B12 is not listed among A–D (clinically, vitamin B12 deficiency from terminal ileal resection causes dorsal-column vibration/proprioception loss).",
+        "distractors": {
+          "0": "Vitamin A deficiency causes night blindness/xerophthalmia, not dorsal-column proprioceptive loss.",
+          "1": "Thiamine (B1) deficiency causes beriberi / Wernicke-Korsakoff syndrome.",
+          "2": "Riboflavin (B2) deficiency causes cheilosis, glossitis, and seborrheic dermatitis."
+        }
+      },
+      {
+        "id": "mecee2020-q133",
+        "subject": "Anesthesia",
+        "stem": "All can give an inaccurate reading with pulse oximeter except:",
+        "options": [
+          "Jaundice",
+          "Methemoglobinemia",
+          "Henna",
+          "Nail paint"
+        ],
+        "correctIndex": 0,
+        "explanation": "Jaundice (hyperbilirubinemia) does not significantly interfere with standard pulse oximetry readings, whereas methemoglobinemia, henna, and dark nail polish can cause erroneous readings.",
+        "distractors": {
+          "1": "Methemoglobinemia causes falsely elevated/inaccurate SpO2 readings.",
+          "2": "Henna on the nail/finger can absorb/scatter light and interfere with pulse oximetry.",
+          "3": "Nail polish (especially dark/blue/green colors) can cause inaccurate pulse oximeter readings."
+        }
+      },
+      {
+        "id": "mecee2020-q134",
+        "subject": "Physiology",
+        "stem": "The lateral spinothalamic tract on the spinal cord carries",
+        "options": [
+          "Fine touch and pressure",
+          "Equilibrium and posture",
+          "Pain and temperature",
+          "Vibration, proprioception"
+        ],
+        "correctIndex": 2,
+        "explanation": "The lateral spinothalamic tract carries contralateral pain and temperature sensation from the body to the thalamus.",
+        "distractors": {
+          "0": "Fine touch/discriminative touch is carried primarily in the dorsal column-medial lemniscal pathway.",
+          "1": "Equilibrium and posture involve vestibular and spinocerebellar pathways.",
+          "3": "Vibration and conscious proprioception travel in the dorsal columns (fasciculus gracilis and cuneatus)."
+        }
+      },
+      {
+        "id": "mecee2020-q135",
+        "subject": "Physiology",
+        "stem": "Tissue thromboplastin activates which pathway of a coagulation cascade?",
+        "options": [
+          "Intrinsic pathway",
+          "Extrinsic pathway",
+          "Common pathway",
+          "Fibrinolytic pathway"
+        ],
+        "correctIndex": 1,
+        "explanation": "Tissue thromboplastin (tissue factor, Factor III) combines with Factor VII/VIIa to initiate the extrinsic pathway of coagulation.",
+        "distractors": {
+          "0": "The intrinsic pathway is initiated via contact activation and measured by aPTT.",
+          "2": "The common pathway begins at Factor X activation leading to thrombin and fibrin.",
+          "3": "Fibrinolysis involves plasminogen activation to plasmin breaking down fibrin clots."
+        }
+      },
+      {
+        "id": "mecee2020-q136",
+        "subject": "Physiology",
+        "stem": "Which parameter will be the same in pulmonary and systemic circulation?",
+        "options": [
+          "Resistance",
+          "Flow rate",
+          "Compliance",
+          "Mean pressure"
+        ],
+        "correctIndex": 1,
+        "explanation": "Because the right and left sides of the heart pump in series over time, cardiac output / blood flow rate through the pulmonary and systemic circulations is equal.",
+        "distractors": {
+          "0": "Pulmonary vascular resistance is much lower (~1/10th) than systemic vascular resistance.",
+          "2": "Vascular compliance/capacitance differs between the systemic and pulmonary circuits.",
+          "3": "Mean systemic arterial pressure (~90–100 mmHg) is much higher than mean pulmonary artery pressure (~12–15 mmHg)."
+        }
+      },
+      {
+        "id": "mecee2020-q137",
+        "subject": "Biochemistry",
+        "stem": "The synthetic function of the liver can be assessed by",
+        "options": [
+          "Total serum protein",
+          "Bilirubin secretion",
+          "Prothrombin time",
+          "Aspartate transaminase"
+        ],
+        "correctIndex": 2,
+        "explanation": "Prothrombin time (PT) measures vitamin K-dependent clotting factors synthesized by the liver and prolongs with impaired hepatic synthetic function.",
+        "distractors": {
+          "0": "Total serum protein includes globulins (made by plasma cells/immune system) as well as albumin.",
+          "1": "Bilirubin reflects uptake, conjugation, and biliary excretion rather than protein/clotting-factor synthesis.",
+          "3": "AST (aspartate transaminase) is a marker of hepatocellular injury/leakage, not synthetic function."
+        }
+      },
+      {
+        "id": "mecee2020-q138",
+        "subject": "Physiology",
+        "stem": "What is the nature of Sympathetic Nerve Endings in the Adrenal Medullae?",
+        "options": [
+          "Preganglionic sympathetic",
+          "Postganglionic sympathetic",
+          "Preganglionic parasympathetic",
+          "Postganglionic parasympathetic"
+        ],
+        "correctIndex": 0,
+        "explanation": "The adrenal medulla is embryologically analogous to a sympathetic ganglion; preganglionic sympathetic fibers (cholinergic) innervate chromaffin cells directly to trigger catecholamine release.",
+        "distractors": {
+          "1": "Chromaffin cells themselves act like modified postganglionic neurons releasing epinephrine/norepinephrine into blood.",
+          "2": "Innervation is sympathetic, not parasympathetic.",
+          "3": "The adrenal medulla is not innervated by postganglionic parasympathetic fibers."
+        }
+      },
+      {
+        "id": "mecee2020-q139",
+        "subject": "Physiology",
+        "stem": "Which organ is responsible for memory formation and control of emotion?",
+        "options": [
+          "Thalamus",
+          "Basal ganglia",
+          "Amygdala",
+          "Neocortex"
+        ],
+        "correctIndex": 2,
+        "explanation": "The amygdala plays a central role in emotion and emotional memory formation (while the hippocampus is central to declarative memory consolidation).",
+        "distractors": {
+          "0": "The thalamus acts primarily as a sensory/motor relay hub.",
+          "1": "The basal ganglia primarily regulate voluntary motor control and procedural/habit learning.",
+          "3": "The neocortex handles higher cortical processing, language, perception, and long-term cortical storage."
+        }
+      },
+      {
+        "id": "mecee2020-q140",
+        "subject": "Pathology",
+        "stem": "Rouleaux formation with elevated calcium is seen in:",
+        "options": [
+          "Letterer-Siwe syndrome",
+          "Multiple myeloma",
+          "Aplastic anemia",
+          "Immune Thrombocytopenic Purpura"
+        ],
+        "correctIndex": 1,
+        "explanation": "Multiple myeloma produces monoclonal paraproteins (M-spike) causing RBC stacking (rouleaux formation) on blood smear, alongside hypercalcemia (CRAB features).",
+        "distractors": {
+          "0": "Letterer-Siwe syndrome is a severe acute form of Langerhans cell histiocytosis.",
+          "2": "Aplastic anemia causes pancytopenia with hypocellular marrow, not classic paraprotein rouleaux and hypercalcemia.",
+          "3": "ITP causes isolated immune thrombocytopenia without myeloma paraproteinemia or hypercalcemia."
+        }
+      },
+      {
+        "id": "mecee2020-q141",
+        "subject": "Pathology",
+        "stem": "In which of the following condition Starry sky pattern on microscopy is seen",
+        "options": [
+          "CML",
+          "Multiple myeloma",
+          "Burkitt's lymphoma",
+          "Follicular cell carcinoma"
+        ],
+        "correctIndex": 2,
+        "explanation": "Burkitt lymphoma (associated with MYC translocation) classically shows a 'starry sky' pattern on histology—sheets of uniform medium-sized lymphoid cells interspersed with pale, tingible-body macrophages.",
+        "distractors": {
+          "0": "CML shows myeloid hyperplasia across maturation stages and BCR-ABL1.",
+          "1": "Multiple myeloma shows sheets/aggregates of clonal plasma cells in bone marrow.",
+          "3": "Follicular thyroid carcinoma shows follicular architecture with capsular/vascular invasion."
+        }
+      },
+      {
+        "id": "mecee2020-q142",
+        "subject": "Pathology",
+        "stem": "Which of the following micronutrient is accumulated in excess amount in Wilson's disease",
+        "options": [
+          "Zinc",
+          "Iron",
+          "Copper",
+          "Magnesium"
+        ],
+        "correctIndex": 2,
+        "explanation": "Wilson disease (autosomal recessive ATP7B mutation) impairs biliary excretion of copper and ceruloplasmin loading, leading to toxic copper accumulation in the liver, brain, and cornea.",
+        "distractors": {
+          "0": "Zinc is used therapeutically to induce intestinal metallothionein and block copper absorption.",
+          "1": "Iron overload is characteristic of hemochromatosis.",
+          "3": "Magnesium is not the metal accumulated in Wilson disease."
+        }
+      },
+      {
+        "id": "mecee2020-q143",
+        "subject": "Pathology",
+        "stem": "Which of the following disorder is associated with deficiency Collagen type 1",
+        "options": [
+          "Osteogenesis imperfecta",
+          "Achondroplasia",
+          "Alport syndrome",
+          "Marfan syndrome"
+        ],
+        "correctIndex": 0,
+        "explanation": "Osteogenesis imperfecta ('brittle bone disease') is most commonly caused by mutations affecting type I collagen (COL1A1 or COL1A2).",
+        "distractors": {
+          "1": "Achondroplasia is caused by gain-of-function mutations in FGFR3 impairing endochondral ossification.",
+          "2": "Alport syndrome involves type IV collagen defects in basement membranes.",
+          "3": "Marfan syndrome is caused by fibrillin-1 (FBN1) mutations affecting elastic microfibrils."
+        }
+      },
+      {
+        "id": "mecee2020-q144",
+        "subject": "Pathology",
+        "stem": "The most common type of carcinoma in the urinary bladder",
+        "options": [
+          "Squamous cell carcinoma",
+          "Adenocarcinoma",
+          "Transitional cell carcinoma",
+          "Inverted papilloma"
+        ],
+        "correctIndex": 2,
+        "explanation": "Urothelial (transitional cell) carcinoma accounts for ~90% of primary urinary bladder cancers.",
+        "distractors": {
+          "0": "Squamous cell carcinoma is much less common overall (associated with chronic irritation, schistosomiasis, or long-term catheters).",
+          "1": "Adenocarcinoma is a rare subtype.",
+          "3": "Inverted papilloma is a benign urothelial lesion."
+        }
+      },
+      {
+        "id": "mecee2020-q145",
+        "subject": "Pathology",
+        "stem": "Alzheimer disease associated with",
+        "options": [
+          "Lewy body",
+          "Negri bodies",
+          "Cowdry type A bodies",
+          "Accumulation of tau protein"
+        ],
+        "correctIndex": 3,
+        "explanation": "Alzheimer disease is characterized pathologically by extracellular amyloid-beta plaques and intracellular neurofibrillary tangles composed of hyperphosphorylated tau protein.",
+        "distractors": {
+          "0": "Lewy bodies (alpha-synuclein) are characteristic of Parkinson disease and dementia with Lewy bodies.",
+          "1": "Negri bodies are eosinophilic cytoplasmic inclusions seen in rabies.",
+          "2": "Cowdry type A inclusions are intranuclear inclusions seen in herpesvirus infections (such as HSV/VZV)."
+        }
+      },
+      {
+        "id": "mecee2020-q146",
+        "subject": "Pathology",
+        "stem": "The most common site of metastasis of Renal Cell Carcinoma is:",
+        "options": [
+          "Bones",
+          "Liver",
+          "Lungs",
+          "Lymph nodes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Because renal cell carcinoma invades the renal vein and spreads hematogenously via the vena cava to the right heart, the lungs are the most common site of distant metastasis.",
+        "distractors": {
+          "0": "Bone is a common metastatic site (often lytic), second to the lungs.",
+          "1": "Liver is less common than the lungs as the primary distant metastatic site.",
+          "3": "Regional/para-aortic lymph nodes are nodal sites, whereas the lungs are the most common visceral/distant metastatic site."
+        }
+      },
+      {
+        "id": "mecee2020-q147",
+        "subject": "Pathology",
+        "stem": "In which of the following condition the pathologic dystrophic calcification is seen?",
+        "options": [
+          "Fat necrosis",
+          "Hyperparathyroidism",
+          "Sarcoidosis",
+          "Multiple myeloma"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dystrophic calcification occurs in dead or damaged tissues (such as areas of fat necrosis, caseous necrosis, or atherosclerotic plaques) despite normal serum calcium levels.",
+        "distractors": {
+          "1": "Hyperparathyroidism causes elevated serum calcium and is associated with metastatic calcification.",
+          "2": "Sarcoidosis can cause hypercalcemia (via excess 1,25-dihydroxyvitamin D) and metastatic calcification.",
+          "3": "Multiple myeloma causes hypercalcemia from osteolytic bone resorption rather than classic dystrophic calcification of necrotic tissue."
+        }
+      },
+      {
+        "id": "mecee2020-q148",
+        "subject": "Pathology",
+        "stem": "Patient having intense itching and jaundice is found to be positive for anti-mitochondrial antibodies. What is the most likely diagnosis in this case?",
+        "options": [
+          "Primary biliary cholangitis",
+          "Primary biliary cirrhosis",
+          "Primary sclerosing cholangitis",
+          "Dermatomyositis"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cholestatic pruritus/jaundice with anti-mitochondrial antibodies (AMA) is characteristic of primary biliary cholangitis (historically termed primary biliary cirrhosis).",
+        "distractors": {
+          "1": "Older nomenclature for the same condition; Primary biliary cholangitis is the modern term keyed here.",
+          "2": "Primary sclerosing cholangitis involves stricturing of intra- and extrahepatic bile ducts (often with IBD and p-ANCA rather than AMA).",
+          "3": "Dermatomyositis is an inflammatory myopathy with characteristic skin rashes, not AMA-positive cholestatic liver disease."
+        }
+      },
+      {
+        "id": "mecee2020-q149",
+        "subject": "Pathology",
+        "stem": "What is the main cause of coagulation inside the venous system in case of malignancy?",
+        "options": [
+          "Endothelial injury",
+          "Due to blockage of blood vessels",
+          "Invasion of the cancer cell to the vessel wall",
+          "Release of pro-coagulants from cancer cells"
+        ],
+        "correctIndex": 3,
+        "explanation": "Malignancy induces a hypercoagulable state (Trousseau phenomenon/cancer-associated thrombosis) largely through release of pro-coagulant factors (such as tissue factor and cancer procoagulant) by tumor cells.",
+        "distractors": {
+          "0": "While vascular/endothelial effects can contribute, tumor pro-coagulant release is a central mechanism of malignancy-associated thrombosis.",
+          "1": "Mechanical vessel compression/occlusion is distinct from systemic pro-coagulant-driven venous thromboembolism.",
+          "2": "Direct tumor invasion into veins occurs in specific tumors, whereas pro-coagulant release drives systemic venous thrombosis."
+        }
+      },
+      {
+        "id": "mecee2020-q150",
+        "subject": "Pharmacology",
+        "stem": "P- Drugs means",
+        "options": [
+          "Personal drug",
+          "Particular drug",
+          "Private drug",
+          "Patient drug"
+        ],
+        "correctIndex": 0,
+        "explanation": "In WHO pharmacology teaching, P-drugs ('personal drugs') are the priority medicines a clinician chooses for a given indication based on efficacy, safety, suitability, and cost.",
+        "distractors": {
+          "1": "Not the standard WHO term.",
+          "2": "Not the standard WHO term.",
+          "3": "Not the standard WHO term."
+        }
+      },
+      {
+        "id": "mecee2020-q151",
+        "subject": "Pharmacology",
+        "stem": "The drug of choice in case of postural hypotension is",
+        "options": [
+          "Clonidine",
+          "Propranolol",
+          "Fludrocortisone",
+          "Phenylephrine"
+        ],
+        "correctIndex": 2,
+        "explanation": "Fludrocortisone increases renal sodium/water retention and expands intravascular volume to treat orthostatic/postural hypotension.",
+        "distractors": {
+          "0": "Clonidine is a central alpha-2 agonist that lowers blood pressure/sympathetic outflow and can worsen hypotension.",
+          "1": "Propranolol is a beta-blocker that can lower blood pressure.",
+          "3": "Phenylephrine is an alpha-1 agonist used intravenously for acute hypotension rather than standard oral management keyed here."
+        }
+      },
+      {
+        "id": "mecee2020-q152",
+        "subject": "Pharmacology",
+        "stem": "Which of the following is the side effect of salbutamol",
+        "options": [
+          "Hyperkalemia",
+          "Hypoglycemia",
+          "Tumor",
+          "Tachycardia"
+        ],
+        "correctIndex": 3,
+        "explanation": "Beta-2 adrenergic stimulation commonly causes tachycardia, tremor, nervousness, and hypokalemia.",
+        "distractors": {
+          "0": "Beta-2 agonists drive potassium into cells, causing hypokalemia, not hyperkalemia.",
+          "1": "Beta-2 stimulation promotes glycogenolysis/gluconeogenesis, tending to raise rather than lower blood glucose.",
+          "2": "Salbutamol is not a carcinogen/tumor cause."
+        }
+      },
+      {
+        "id": "mecee2020-q153",
+        "subject": "Pharmacology",
+        "stem": "Digoxin toxicity can be precipitated by",
+        "options": [
+          "Hypokalemia",
+          "Hyperkalemia",
+          "Hyperglycemia",
+          "Hypercalcemia"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hypokalemia reduces competition for potassium binding on Na+/K+-ATPase, enhancing digoxin binding and precipitating arrhythmias/toxicity.",
+        "distractors": {
+          "1": "Hyperkalemia inhibits digoxin binding to Na+/K+-ATPase (and severe hyperkalemia is a feature of acute massive overdose).",
+          "2": "Hyperglycemia is not a classic precipitant of digoxin toxicity.",
+          "3": "Hypercalcemia also sensitizes the myocardium to digitalis, though hypokalemia is the classic answer here."
+        }
+      },
+      {
+        "id": "mecee2020-q154",
+        "subject": "Pharmacology",
+        "stem": "Atropine and diphenoxylate are used in combination because of",
+        "options": [
+          "To decrease its abuse",
+          "To ameliorate its side effects",
+          "To potentiate its action",
+          "To increase its onset of action"
+        ],
+        "correctIndex": 0,
+        "explanation": "Diphenoxylate is an opioid agonist; a sub-therapeutic dose of atropine is added in combination products to cause unpleasant anticholinergic side effects if taken in high doses, deterring abuse.",
+        "distractors": {
+          "1": "The combination is designed to deter misuse/abuse rather than improve the drug's own therapeutic tolerability at standard doses.",
+          "2": "Atropine is not added to boost antidiarrheal efficacy.",
+          "3": "Atropine does not speed up the antidiarrheal onset of diphenoxylate."
+        }
+      },
+      {
+        "id": "mecee2020-q155",
+        "subject": "Pharmacology",
+        "stem": "According to FDA Drug Risk Classification, if there are no adequate studies in pregnant women, animal studies lack or have shown an adverse effect on the fetus. It falls under which risk category?",
+        "options": [
+          "Category A",
+          "Category B",
+          "Category C",
+          "Category D"
+        ],
+        "correctIndex": 2,
+        "explanation": "Under the legacy FDA letter categories, Category C applies when animal reproduction studies have shown an adverse effect on the fetus and there are no adequate/well-controlled human studies—or when no animal/human studies are available.",
+        "distractors": {
+          "0": "Category A requires adequate, well-controlled human studies failing to demonstrate risk to the fetus.",
+          "1": "Category B applies when animal studies show no fetal risk (without adequate human studies) or when animal adverse effects were not confirmed in adequate controlled human studies.",
+          "3": "Category D indicates positive evidence of human fetal risk."
+        }
+      },
+      {
+        "id": "mecee2020-q156",
+        "subject": "Pharmacology",
+        "stem": "Which of the following drug is given prophylactically before giving Cisplatin?",
+        "options": [
+          "Folinic acid",
+          "Folic acid",
+          "Ondansetron",
+          "Mesna"
+        ],
+        "correctIndex": 2,
+        "explanation": "Ondansetron (a 5-HT3 receptor antagonist) is standard antiemetic prophylaxis given before highly emetogenic chemotherapy such as cisplatin.",
+        "distractors": {
+          "0": "Folinic acid (leucovorin) is used with methotrexate ('leucovorin rescue') or to modulate 5-fluorouracil.",
+          "1": "Folic acid is not the standard prophylaxis before cisplatin.",
+          "3": "Mesna prevents hemorrhagic cystitis associated with ifosfamide and cyclophosphamide, not cisplatin."
+        }
+      },
+      {
+        "id": "mecee2020-q157",
+        "subject": "Pharmacology",
+        "stem": "Angiotensin-converting enzyme inhibitors cause cough by increasing the level of?",
+        "options": [
+          "Serotonin",
+          "Bradykinin",
+          "Histamine",
+          "Acetylcholine"
+        ],
+        "correctIndex": 1,
+        "explanation": "ACE (kininase II) normally degrades bradykinin and substance P; ACE inhibitors increase bradykinin (and substance P/prostaglandins) in the upper respiratory tract, causing a dry cough.",
+        "distractors": {
+          "0": "Serotonin is not the mediator of ACE-inhibitor cough.",
+          "2": "Histamine is not the primary mechanism of ACE-inhibitor dry cough.",
+          "3": "Acetylcholine is not the mediator of ACE-inhibitor cough."
+        }
+      },
+      {
+        "id": "mecee2020-q158",
+        "subject": "Pharmacology",
+        "stem": "Which of the following functions does cyclosporine A primarily inhibit?",
+        "options": [
+          "Macrophage function",
+          "Antibody production",
+          "Interleukin 1 production",
+          "Interleukin 2 production"
+        ],
+        "correctIndex": 3,
+        "explanation": "Cyclosporine binds cyclophilin and inhibits calcineurin, preventing NFAT dephosphorylation and nuclear translocation, which primarily blocks interleukin-2 (IL-2) transcription and T-cell proliferation.",
+        "distractors": {
+          "0": "Its primary molecular target is T-cell calcineurin/IL-2 signaling rather than macrophage phagocytosis.",
+          "1": "B-cell antibody reduction is secondary to reduced T-cell help rather than the primary direct target.",
+          "2": "IL-1 is produced largely by monocytes/macrophages, whereas cyclosporine classically inhibits T-cell IL-2 production."
+        }
+      },
+      {
+        "id": "mecee2020-q159",
+        "subject": "Pharmacology",
+        "stem": "Which of the following is true about the nature of Beta receptors?",
+        "options": [
+          "cAMP receptor",
+          "Gi receptor",
+          "Gq receptor",
+          "Gs protein"
+        ],
+        "correctIndex": 3,
+        "explanation": "Beta-adrenergic receptors (beta-1, beta-2, beta-3) couple to Gs (stimulatory G-protein), activating adenylyl cyclase to increase intracellular cAMP and PKA activity.",
+        "distractors": {
+          "0": "cAMP is a second messenger, not the receptor protein itself.",
+          "1": "Gi (inhibitory) couples to receptors such as alpha-2 adrenergic or M2 muscarinic receptors to decrease cAMP.",
+          "2": "Gq couples to receptors such as alpha-1 adrenergic, M1/M3 muscarinic, or H1 receptors to activate phospholipase C."
+        }
+      },
+      {
+        "id": "mecee2020-q160",
+        "subject": "Pharmacology",
+        "stem": "Which of the following is an analog of Hypoxanthine",
+        "options": [
+          "Allopurinol",
+          "Ribose sugar",
+          "Xanthine oxidase",
+          "Ornithine"
+        ],
+        "correctIndex": 0,
+        "explanation": "Allopurinol is a structural isomer/analog of hypoxanthine that inhibits xanthine oxidase (and is converted to oxypurinol).",
+        "distractors": {
+          "1": "Ribose is a pentose sugar, not a hypoxanthine purine analog.",
+          "2": "Xanthine oxidase is the enzyme inhibited, not a hypoxanthine analog.",
+          "3": "Ornithine is a non-proteinogenic amino acid in the urea cycle."
+        }
+      },
+      {
+        "id": "mecee2020-q161",
+        "subject": "Biochemistry",
+        "stem": "Which is the non-protein part of rhodopsin?",
+        "options": [
+          "Retinol",
+          "Retinal",
+          "Carotene",
+          "Repsin"
+        ],
+        "correctIndex": 1,
+        "explanation": "Rhodopsin consists of the protein opsin bound to the light-sensitive chromophore 11-cis-retinal (the aldehyde form of vitamin A).",
+        "distractors": {
+          "0": "Retinol is the alcohol form of vitamin A; the chromophore bound to opsin in rhodopsin is retinal.",
+          "2": "Beta-carotene is a provitamin A carotenoid precursor.",
+          "3": "'Repsin' is not the chromophore of rhodopsin."
+        }
+      },
+      {
+        "id": "mecee2020-q162",
+        "subject": "Biochemistry",
+        "stem": "Which one of the following is used as the template for PCR?",
+        "options": [
+          "Double-stranded DNA",
+          "Single-stranded DNA",
+          "RNA",
+          "Protein"
+        ],
+        "correctIndex": 0,
+        "explanation": "Standard polymerase chain reaction (PCR) uses double-stranded DNA (denaturing the two strands upon heating so primers anneal to each strand and DNA polymerase extends them).",
+        "distractors": {
+          "1": "Double-stranded DNA is the standard starting template in PCR (which separates into single strands during denaturation).",
+          "2": "RNA requires reverse transcription to cDNA first (RT-PCR) before standard DNA amplification.",
+          "3": "PCR amplifies nucleic acids (DNA), not proteins."
+        }
+      },
+      {
+        "id": "mecee2020-q163",
+        "subject": "Biochemistry",
+        "stem": "Which is the earliest manifestation seen in carnitine defect?",
+        "options": [
+          "Hypoketotic hypoglycemia",
+          "Liver disease",
+          "Cardiomyopathy",
+          "Skeletal myopathy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Carnitine shuttles long-chain fatty acids into mitochondria for beta-oxidation; deficiency impairs fatty acid oxidation and ketogenesis during fasting/stress, causing hypoketotic hypoglycemia.",
+        "distractors": {
+          "1": "Hepatic steatosis/dysfunction can occur with impaired fatty acid oxidation, while hypoketotic hypoglycemia is a classic early metabolic presentation during fasting.",
+          "2": "Cardiomyopathy can develop over time in chronic carnitine/LCFA oxidation defects.",
+          "3": "Skeletal myopathy/weakness is a chronic/muscular manifestation rather than the classic acute fasting metabolic presentation."
+        }
+      },
+      {
+        "id": "mecee2020-q164",
+        "subject": "Biochemistry",
+        "stem": "Which one of the following is a hereditary amino acids metabolism defect?",
+        "options": [
+          "Branched chain aminoaciduria",
+          "Phenylketonuria",
+          "Albinism",
+          "Homocystinuria"
+        ],
+        "correctIndex": 1,
+        "explanation": "Phenylketonuria (PKU) is a classic autosomal recessive disorder of phenylalanine (amino acid) metabolism, typically due to phenylalanine hydroxylase deficiency.",
+        "distractors": {
+          "0": "Branched-chain aminoaciduria (e.g., maple syrup urine disease) also involves branched-chain amino acids, with PKU being the classic example here.",
+          "2": "Oculocutaneous albinism involves melanin synthesis/tyrosinase pathways.",
+          "3": "Homocystinuria also involves methionine/homocysteine amino acid metabolism, though PKU is the primary textbook answer here."
+        }
+      },
+      {
+        "id": "mecee2020-q165",
+        "subject": "Biochemistry",
+        "stem": "Accumulation of Homogentisic acid is seen in",
+        "options": [
+          "Phenylketonuria",
+          "Homocystinuria",
+          "Alkaptonuria",
+          "Maple syrup urine disease"
+        ],
+        "correctIndex": 2,
+        "explanation": "Alkaptonuria is caused by deficiency of homogentisate 1,2-dioxygenase in the tyrosine degradation pathway, leading to accumulation and excretion of homogentisic acid.",
+        "distractors": {
+          "0": "PKU involves phenylalanine hydroxylase deficiency.",
+          "1": "Homocystinuria involves homocysteine/methionine metabolism.",
+          "3": "Maple syrup urine disease involves branched-chain ketoacid dehydrogenase."
+        }
+      },
+      {
+        "id": "mecee2020-q166",
+        "subject": "Biochemistry",
+        "stem": "Which of the Vitamin is toxic to the liver",
+        "options": [
+          "Vitamin B1",
+          "Vitamin B2",
+          "Vitamin B3",
+          "Vitamin D"
+        ],
+        "correctIndex": 2,
+        "explanation": "Pharmacologic doses of Vitamin B3 (niacin)—especially sustained-release formulations—can cause hepatotoxicity.",
+        "distractors": {
+          "0": "Thiamine (B1) has a wide safety margin with minimal direct hepatotoxicity.",
+          "1": "Riboflavin (B2) is water-soluble and rarely causes liver toxicity.",
+          "3": "Vitamin D hypervitaminosis causes hypercalcemia and calcinosis rather than direct hepatotoxicity as its hallmark."
+        }
+      },
+      {
+        "id": "mecee2020-q167",
+        "subject": "Biochemistry",
+        "stem": "True about proofreading of DNA is.",
+        "options": [
+          "5' to 3' exonuclease activity",
+          "3' to 5' exonuclease activity",
+          "5' to 3' endonuclease activity",
+          "3' to 5' endonuclease activity"
+        ],
+        "correctIndex": 1,
+        "explanation": "DNA polymerases perform proofreading via 3' to 5' exonuclease activity, backing up to excise a misincorporated nucleotide at the 3' growing end.",
+        "distractors": {
+          "0": "5' to 3' exonuclease activity removes RNA primers/nick translation, not the main proofreading activity.",
+          "2": "Proofreading is an exonuclease function, not endonuclease cleavage.",
+          "3": "Proofreading is 3' to 5' exonuclease activity."
+        }
+      },
+      {
+        "id": "mecee2020-q168",
+        "subject": "Microbiology",
+        "stem": "Infection with which organism is used to differentiate between T cell and B cell infection",
+        "options": [
+          "Neisseria gonorrhoeae",
+          "Pneumocystis jiroveci",
+          "Herpes zoster",
+          "Mycobacterium tuberculosis"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pneumocystis jirovecii is a classic opportunistic infection of T-cell (cell-mediated) deficiency (such as advanced HIV/CD4 depletion), distinguishing cellular immunodeficiency from humoral/B-cell defects.",
+        "distractors": {
+          "0": "Neisseria gonorrhoeae (especially disseminated) is classically linked to terminal complement deficiencies (C5–C9).",
+          "2": "Herpes zoster reactivation reflects waning cell-mediated immunity rather than serving as the classic primary T- vs. B-cell test organism.",
+          "3": "Mycobacterium tuberculosis involves cell-mediated immunity, with P. jirovecii commonly used in immunology questions for T-cell deficiency."
+        }
+      },
+      {
+        "id": "mecee2020-q169",
+        "subject": "Microbiology",
+        "stem": "Drug of choice for Brucella is?",
+        "options": [
+          "Tetracycline",
+          "Chloramphenicol",
+          "Azithromycin",
+          "Ampicillin"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tetracyclines (specifically doxycycline, in combination regimens such as doxycycline + rifampin or streptomycin) form the backbone of treatment for Brucella infections.",
+        "distractors": {
+          "1": "Chloramphenicol is not a preferred first-line agent for brucellosis.",
+          "2": "Azithromycin is not first-line therapy for brucellosis.",
+          "3": "Penicillins/ampicillin alone are not standard first-line therapy for brucellosis."
+        }
+      },
+      {
+        "id": "mecee2020-q170",
+        "subject": "Microbiology",
+        "stem": "Which of the following Mollicutes has the characteristic 'fried egg' appearance on suitable agar media within 5–7 days of incubation?",
+        "options": [
+          "Mycoplasma fermentans",
+          "Mycoplasma orale",
+          "Mycoplasma hominis",
+          "Mycoplasma pneumoniae"
+        ],
+        "correctIndex": 2,
+        "explanation": "Mycoplasma hominis characteristically forms 'fried egg' colonies on agar media within ~2–7 days of incubation.",
+        "distractors": {
+          "0": "M. fermentans is less commonly tested as the classic answer compared with M. hominis.",
+          "1": "M. orale is a commensal oral mycoplasma rather than the classic organism tested here.",
+          "3": "M. pneumoniae typically grows slowly (often 1–3 weeks) with small mulberry/granular colonies rather than a classic large fried-egg colony."
+        }
+      },
+      {
+        "id": "mecee2020-q171",
+        "subject": "Microbiology",
+        "stem": "WHO declared pandemic to a disease caused by which virus in the year of 2020 A.D.?",
+        "options": [
+          "Influenza A",
+          "Parainfluenza",
+          "SARS COV-2",
+          "COVID-19"
+        ],
+        "correctIndex": 2,
+        "explanation": "SARS-CoV-2 is the coronavirus causing the COVID-19 pandemic declared by the WHO in 2020.",
+        "distractors": {
+          "0": "Influenza A (H1N1) caused the 2009 pandemic, not the 2020 pandemic.",
+          "1": "Parainfluenza causes respiratory infections/croup, not the 2020 pandemic.",
+          "3": "COVID-19 is the disease caused by the virus, whereas the question asks which virus causes it."
+        }
+      },
+      {
+        "id": "mecee2020-q172",
+        "subject": "Microbiology",
+        "stem": "HIV-positive case present with mild fever and dry cough for two weeks duration. On chest X-ray, there is bilateral ground-glass opacity with pulmonary infiltrates. The most likely organism responsible for this case is",
+        "options": [
+          "Pneumocystis carini",
+          "Mycobacterium tuberculosis",
+          "Herpes simplex",
+          "Klebsiella pneumoniae"
+        ],
+        "correctIndex": 0,
+        "explanation": "Subacute fever, dry cough, and bilateral interstitial/ground-glass infiltrates in an HIV-positive patient are classic for Pneumocystis jirovecii (historically P. carinii) pneumonia (PJP).",
+        "distractors": {
+          "1": "Tuberculosis more commonly causes subacute/chronic constitutional symptoms, cavitary/upper-lobe or miliary/adenopathy patterns rather than classic diffuse ground-glass PJP.",
+          "2": "HSV is an uncommon cause of diffuse ground-glass pneumonia in HIV compared with Pneumocystis.",
+          "3": "Klebsiella causes acute bacterial lobar/necrotizing pneumonia rather than classic subacute bilateral ground-glass infiltrates."
+        }
+      },
+      {
+        "id": "mecee2020-q173",
+        "subject": "Microbiology",
+        "stem": "The patient developed a fever for three days; he had not started any antibiotics yet. You suspect this is a case of enteric fever. To confirm your diagnosis, which investigation will you order?",
+        "options": [
+          "Blood culture",
+          "Widal test",
+          "Stool culture",
+          "Urine culture"
+        ],
+        "correctIndex": 0,
+        "explanation": "During the first week of enteric fever (before antibiotics are started), blood culture has the highest diagnostic yield (~60–80%) and confirms the diagnosis by isolating Salmonella Typhi or Paratyphi.",
+        "distractors": {
+          "1": "The Widal test has limited sensitivity and specificity in endemic areas and is less reliable early in the first week.",
+          "2": "Stool culture yield is higher later in the course (around the 2nd–3rd week) than in the first 3 days.",
+          "3": "Urine culture has lower yield than blood culture in early enteric fever."
+        }
+      },
+      {
+        "id": "mecee2020-q174",
+        "subject": "Microbiology",
+        "stem": "The drug of choice for clostridium difficile infection is:",
+        "options": [
+          "Metronidazole",
+          "Chloramphenicol",
+          "Ampicillin",
+          "Clindamycin"
+        ],
+        "correctIndex": 0,
+        "explanation": "Metronidazole is the intended answer in this exam's key (and historically used for mild-to-moderate CDI when oral vancomycin/fidaxomicin are unavailable).",
+        "distractors": {
+          "1": "Chloramphenicol is not a treatment for C. difficile infection.",
+          "2": "Ampicillin can disrupt gut flora and trigger C. difficile infection rather than treat it.",
+          "3": "Clindamycin is a classic antibiotic precipitant of C. difficile colitis."
+        }
+      },
+      {
+        "id": "mecee2020-q175",
+        "subject": "Microbiology",
+        "stem": "The patient presented 14 hours after ingestion of food in a restaurant with complaints of vomiting and non-bloody diarrhea. What is the least likely responsible causative organism for this case?",
+        "options": [
+          "Staphylococcus",
+          "Shigella",
+          "Clostridium perfringens",
+          "Bacillus cereus"
+        ],
+        "correctIndex": 0,
+        "explanation": "Staphylococcus aureus preformed enterotoxin food poisoning classically presents much sooner (~1–6 hours after eating) with vomiting as the predominant early feature rather than at 14 hours.",
+        "distractors": {
+          "1": "Shigella typically causes bloody/inflammatory diarrhea (dysentery) rather than simple non-bloody food poisoning.",
+          "2": "Clostridium perfringens food poisoning classically occurs ~8–16 hours after eating contaminated meat/gravy.",
+          "3": "Bacillus cereus can cause emetic or diarrheal food poisoning."
+        }
+      },
+      {
+        "id": "mecee2020-q176",
+        "subject": "Community Medicine",
+        "stem": "Chi-square value 2.7, degree of difference 1. What is the P-value?",
+        "options": [
+          "0.1",
+          "0.01",
+          "> 0.05",
+          "< 0.05"
+        ],
+        "correctIndex": 2,
+        "explanation": "For 1 degree of freedom (df = 1), the critical chi-square value for p = 0.05 is 3.84; because 2.7 < 3.84, the p-value is > 0.05.",
+        "distractors": {
+          "0": "> 0.05 is the standard statistical conclusion for non-significance at alpha = 0.05.",
+          "1": "p = 0.01 at df = 1 requires chi-square ~6.63.",
+          "3": "p < 0.05 at df = 1 requires chi-square > 3.84."
+        }
+      },
+      {
+        "id": "mecee2020-q177",
+        "subject": "Community Medicine",
+        "stem": "What is the method of finding a known case in an apparently healthy individual?",
+        "options": [
+          "Screening",
+          "Monitoring",
+          "Surveillance",
+          "Case finding tools"
+        ],
+        "correctIndex": 0,
+        "explanation": "Screening is the presumptive identification of unrecognized disease or defect in apparently healthy individuals using rapid tests, examinations, or other procedures.",
+        "distractors": {
+          "1": "Monitoring involves ongoing performance/implementation tracking of health programs or interventions.",
+          "2": "Surveillance is the systematic, ongoing collection, analysis, and interpretation of health data for public health action.",
+          "3": "'Case finding tools' is not the standard epidemiological term for population screening of apparently healthy individuals."
+        }
+      },
+      {
+        "id": "mecee2020-q178",
+        "subject": "Community Medicine",
+        "stem": "What is the recommended minimum number of antenatal care visits according to WHO's 2016 ANC Model",
+        "options": [
+          "2",
+          "4",
+          "8",
+          "12"
+        ],
+        "correctIndex": 2,
+        "explanation": "The 2016 WHO Antenatal Care Model increased the recommended minimum number of ANC contacts from 4 to 8 contacts.",
+        "distractors": {
+          "0": "Two visits is far below WHO recommendations.",
+          "1": "Four visits was the older focused ANC model prior to the 2016 update to 8 contacts.",
+          "3": "Twelve is not the WHO 2016 minimum contact recommendation."
+        }
+      },
+      {
+        "id": "mecee2020-q179",
+        "subject": "Community Medicine",
+        "stem": "According to the national immunization schedule of Nepal, the vaccine to be given to a child at the age of 9 months are",
+        "options": [
+          "Hepatitis B, Hemophilus influenza, Pneumococcal",
+          "Diphtheria, Pertussis, Tetanus",
+          "Measles, Rubella, Pneumococcal",
+          "Measles, Rubella"
+        ],
+        "correctIndex": 2,
+        "explanation": "At 9 months in Nepal's National Immunization Schedule, children receive Measles-Rubella (MR-1) and the third dose of Pneumococcal conjugate vaccine (PCV-3).",
+        "distractors": {
+          "0": "HepB and Hib are given earlier as part of the pentavalent series (6, 10, and 14 weeks).",
+          "1": "DPT/pentavalent primary doses are given earlier in infancy (6, 10, 14 weeks).",
+          "3": "Omits PCV-3, which is also scheduled at 9 months in Nepal's schedule."
+        }
+      },
+      {
+        "id": "mecee2020-q180",
+        "subject": "Community Medicine",
+        "stem": "Decrease in the incidence of a disease to a level where it ceases to be a public health problem is:",
+        "options": [
+          "Control",
+          "Elimination",
+          "Eradication",
+          "Surveillance"
+        ],
+        "correctIndex": 1,
+        "explanation": "Elimination reduces incidence of a specified disease in a defined geographic area to a level where it ceases to be a public health problem.",
+        "distractors": {
+          "0": "Control reduces disease frequency/burden to a locally acceptable level through ongoing intervention, without necessarily ceasing to be a public health problem.",
+          "2": "Eradication means permanent global reduction to zero incidence of the infectious agent.",
+          "3": "Surveillance is ongoing data collection and analysis, not a reduction in disease incidence."
+        }
+      },
+      {
+        "id": "mecee2020-q181",
+        "subject": "Community Medicine",
+        "stem": "What will be the contraceptive method of choice for newly married women with uncontrolled diabetes and a history of liver disease and atherosclerosis?",
+        "options": [
+          "Barrier method",
+          "Oral contraceptive pills",
+          "Progesterone only pill",
+          "IUDS"
+        ],
+        "correctIndex": 0,
+        "explanation": "With uncontrolled diabetes with vascular disease/atherosclerosis and liver disease, a barrier method provides a safe, hormone-free option without systemic metabolic/hepatic contraindications.",
+        "distractors": {
+          "1": "Combined oral contraceptives are generally avoided/contraindicated in vascular disease/atherosclerosis and severe/active liver disease.",
+          "2": "Progestin-only pills undergo hepatic metabolism and are not the option keyed here.",
+          "3": "Barrier method is the specific answer keyed in this exam set."
+        }
+      },
+      {
+        "id": "mecee2020-q182",
+        "subject": "Community Medicine",
+        "stem": "Which of the following is used to plot the patient's systolic blood pressure over a period of time?",
+        "options": [
+          "Line diagram",
+          "Bar diagram",
+          "Histogram",
+          "Pictogram"
+        ],
+        "correctIndex": 0,
+        "explanation": "A line diagram (line graph) is ideal for displaying continuous numerical trends—such as a patient's systolic blood pressure—over time.",
+        "distractors": {
+          "1": "Bar charts compare discrete categories rather than continuous time-series trends.",
+          "2": "Histograms show frequency distributions of continuous quantitative data across intervals.",
+          "3": "Pictograms use icons/symbols to represent quantities visually."
+        }
+      },
+      {
+        "id": "mecee2020-q183",
+        "subject": "Community Medicine",
+        "stem": "The most effective way to control COVID 19 disease globally is",
+        "options": [
+          "Isolation and quarantine of cases",
+          "Vaccination",
+          "Early case detection",
+          "Management of cases"
+        ],
+        "correctIndex": 1,
+        "explanation": "At a population and global level, widespread vaccination provides the most effective scalable protection against severe disease, hospitalization, death, and transmission waves.",
+        "distractors": {
+          "0": "Isolation and quarantine help contain transmission clusters, but population-level immunity via vaccination is key for long-term global control.",
+          "2": "Testing/early detection supports containment but does not build broad population immunity on its own.",
+          "3": "Clinical case management reduces mortality in sick individuals rather than preventing transmission globally."
+        }
+      },
+      {
+        "id": "mecee2020-q184",
+        "subject": "Community Medicine",
+        "stem": "The parameters of sensitivity and specificity are used for assessing:",
+        "options": [
+          "Criterion validity",
+          "Construct validity",
+          "Discriminant validity",
+          "Content validity"
+        ],
+        "correctIndex": 0,
+        "explanation": "Criterion validity evaluates how well a test/measure corresponds with a reference ('gold standard') criterion—quantified for diagnostic tests using sensitivity and specificity.",
+        "distractors": {
+          "1": "Construct validity assesses whether a test measures the theoretical construct it claims to measure.",
+          "2": "Discriminant validity shows that a measure does not correlate strongly with unrelated constructs.",
+          "3": "Content validity assesses whether test items adequately cover the domain of interest."
+        }
+      },
+      {
+        "id": "mecee2020-q185",
+        "subject": "Psychiatry",
+        "stem": "What is the Intelligence Quotient (IQ) for mild mental retardation?",
+        "options": [
+          "< 20",
+          "21-34",
+          "35-49",
+          "50-69"
+        ],
+        "correctIndex": 3,
+        "explanation": "In traditional IQ-banded classifications (such as ICD-10), mild intellectual disability/mental retardation corresponds to an IQ of roughly 50–69.",
+        "distractors": {
+          "0": "IQ < 20 corresponds to profound mental retardation.",
+          "1": "IQ ~20–34 corresponds to severe mental retardation.",
+          "2": "IQ ~35–49 corresponds to moderate mental retardation."
+        }
+      },
+      {
+        "id": "mecee2020-q186",
+        "subject": "Forensic Medicine",
+        "stem": "Rigor mortis has first seen in which organ",
+        "options": [
+          "Heart muscle",
+          "Right iliac fossa",
+          "Inferior surface of liver",
+          "Lower limbs"
+        ],
+        "correctIndex": 0,
+        "explanation": "In forensic medicine, rigor mortis develops first in involuntary smooth/cardiac muscle—classically the heart muscle.",
+        "distractors": {
+          "1": "Right iliac fossa is a classic site where postmortem green discoloration (putrefaction) first appears, not rigor mortis.",
+          "2": "Not the classic site of initial rigor mortis onset.",
+          "3": "Voluntary muscles of the lower limbs stiffen later in the sequence."
+        }
+      },
+      {
+        "id": "mecee2020-q187",
+        "subject": "Forensic Medicine",
+        "stem": "The main cause of death in Road Traffic accidents is",
+        "options": [
+          "Head injury",
+          "Abdominal injury",
+          "Pulmonary contusion",
+          "Pelvic fracture"
+        ],
+        "correctIndex": 0,
+        "explanation": "Head injury (traumatic brain injury) is the leading cause of death in road traffic accidents.",
+        "distractors": {
+          "1": "Intra-abdominal hemorrhage is a major cause of trauma mortality, behind head injury.",
+          "2": "Pulmonary contusion can contribute to thoracic trauma mortality, but head injury is #1 overall.",
+          "3": "Pelvic fractures can cause severe hemorrhage, but head injury remains the leading cause of RTA deaths."
+        }
+      },
+      {
+        "id": "mecee2020-q188",
+        "subject": "Forensic Medicine",
+        "stem": "Primary impact injury (1°) most commonly seen in:",
+        "options": [
+          "Head",
+          "Thorax",
+          "Legs",
+          "Abdomen"
+        ],
+        "correctIndex": 2,
+        "explanation": "In a standing pedestrian struck by a vehicle (RTA), the bumper/front fender typically strikes the legs first, making the lower legs the most common site of primary impact injury.",
+        "distractors": {
+          "0": "Head injuries often occur as secondary impact (striking the hood/windshield) or secondary ground impact.",
+          "1": "Thorax is less commonly the primary bumper strike point than the legs in a standing pedestrian.",
+          "3": "Abdomen is less commonly the initial bumper impact site than the lower extremities."
+        }
+      },
+      {
+        "id": "mecee2020-q189",
+        "subject": "Forensic Medicine",
+        "stem": "Which is the most dangerous pathway during electrocution",
+        "options": [
+          "Right hand to left hand",
+          "Left hand to the left leg",
+          "Left hand to right hand",
+          "Right hand to the right leg"
+        ],
+        "correctIndex": 1,
+        "explanation": "Current passing from left hand to left leg passes through the thorax/heart region, carrying high risk of ventricular fibrillation or cardiac arrest.",
+        "distractors": {
+          "0": "B is listed as the intended answer in this key.",
+          "2": "B is listed as the intended answer in this key.",
+          "3": "Right hand to right leg carries lower direct cardiac exposure than pathways passing through the left side/thorax."
+        }
+      },
+      {
+        "id": "mecee2020-q190",
+        "subject": "Forensic Medicine",
+        "stem": "An Elderly man died due to myocardial infarction due to coronary atherosclerosis. In this case, atherosclerosis is?",
+        "options": [
+          "Cause of death",
+          "Mechanism of death",
+          "Manner of death",
+          "Unnatural death"
+        ],
+        "correctIndex": 0,
+        "explanation": "In forensic pathology, coronary atherosclerosis is the underlying disease/cause of death leading to myocardial infarction.",
+        "distractors": {
+          "1": "The physiologic derangement (such as arrhythmia or cardiogenic shock/MI) is the mechanism of death.",
+          "2": "Manner of death classifies deaths into natural, accident, suicide, homicide, or undetermined (here, natural).",
+          "3": "Death from atherosclerotic heart disease is natural, not unnatural."
+        }
+      },
+      {
+        "id": "mecee2020-q191",
+        "subject": "Community Medicine",
+        "stem": "In a government program of 2016 in rural districts, weekly iron tablets were given to the Adolescent girls on a bi-annual basis for three months. According to this program, what is the total no. of iron tablets supplemented in a year?",
+        "options": [
+          "13",
+          "26",
+          "52",
+          "104"
+        ],
+        "correctIndex": 1,
+        "explanation": "Three months (~13 weeks) of weekly supplementation equals 13 tablets per cycle; given bi-annually (twice a year), 13 x 2 = 26 tablets per year.",
+        "distractors": {
+          "0": "13 tablets is for a single 3-month cycle, not twice a year.",
+          "2": "52 would be weekly for an entire 52-week year.",
+          "3": "104 would be twice weekly for a full year."
+        }
+      },
+      {
+        "id": "mecee2020-q192",
+        "subject": "Forensic Medicine",
+        "stem": "If the registered medical practitioner is accused of medical negligence, compensation needs to be paid to the suffering party is determined by?",
+        "options": [
+          "Chief district officer",
+          "Consumer welfare protection forum",
+          "Nepal medical council",
+          "Nepal medical association"
+        ],
+        "correctIndex": 2,
+        "explanation": "In this Nepal medical exam context, the Nepal Medical Council is the primary medical regulatory body tested for registered medical practitioners.",
+        "distractors": {
+          "0": "The Chief District Officer (CDO) is an executive district administrator rather than the medical regulatory authority.",
+          "1": "Not the primary medical practitioner regulatory body tested here.",
+          "3": "The Nepal Medical Association (NMA) is a professional association, not the statutory licensing/disciplinary council."
+        }
+      },
+      {
+        "id": "mecee2020-q193",
+        "subject": "Forensic Medicine",
+        "stem": "While breaking bad news, the patient suddenly starts crying. What will be your appropriate response in such a case?",
+        "options": [
+          "Give empathy to the patient",
+          "Convince him not to cry",
+          "Ignore and move to the next patient",
+          "Call attendant and ask to give empathy"
+        ],
+        "correctIndex": 0,
+        "explanation": "Allowing emotional expression and offering empathy (acknowledging feelings, sitting calmly, offering support) is core compassionate clinical communication when breaking bad news.",
+        "distractors": {
+          "1": "Telling a grieving patient not to cry invalidates their emotion.",
+          "2": "Ignoring distress or rushing to the next patient is poor communication and harmful.",
+          "3": "The clinician should directly provide empathetic support rather than deflecting to an attendant."
+        }
+      },
+      {
+        "id": "mecee2020-q194",
+        "subject": "Pediatrics",
+        "stem": "A mother brings her child to an OPD chamber. What will be the most appropriate step taken to restrain the child?",
+        "options": [
+          "Ask mother to hold child on lap and talk to mother",
+          "Ask mother to keep child on table and proceed examination",
+          "Give toys to children and talk to mother",
+          "Ask mother to keep child on chair and talk to child"
+        ],
+        "correctIndex": 0,
+        "explanation": "Having the mother hold the child comfortably on her lap while engaging/reassuring keeps the child secure and calm without traumatic physical restraint.",
+        "distractors": {
+          "1": "Placing a young child abruptly on an exam table can increase fear and fall risk.",
+          "2": "Option A directly addresses gentle positioning/holding with the mother.",
+          "3": "A young child on a chair alone may feel insecure or wiggly during examination."
+        }
+      },
+      {
+        "id": "mecee2020-q195",
+        "subject": "Forensic Medicine",
+        "stem": "While examining the breast of a rape victim, what is the most appropriate step taken during an examination?",
+        "options": [
+          "Take photographic images which is sufficient for proof",
+          "Examine both breasts at once to complete examination in a short time",
+          "Don't touch and press the nipple",
+          "Examine both breasts one by one in the clockwise direction"
+        ],
+        "correctIndex": 3,
+        "explanation": "Systematic, methodical examination of each breast (e.g., clockwise clock-face mapping) with proper consent and gentle technique ensures thorough clinical and medicolegal documentation.",
+        "distractors": {
+          "0": "Photographs alone are not a substitute for a thorough clinical/medicolegal examination.",
+          "1": "Examining both breasts simultaneously is awkward and incomplete rather than systematic.",
+          "2": "Appropriate examination includes gentle assessment when indicated and consented to."
+        }
+      },
+      {
+        "id": "mecee2020-q196",
+        "subject": "Community Medicine",
+        "stem": "Although mass chemoprophylaxis for filariasis is given to endemic places, it is still not in control in few districts because",
+        "options": [
+          "Mass chemoprophylaxis is ineffective in filariasis",
+          "Filaria is seen in non-endemic area",
+          "Data collection is not adequate",
+          "People immigrates from another endemic area"
+        ],
+        "correctIndex": 3,
+        "explanation": "Movement/migration of people from endemic areas (alongside coverage/compliance challenges) can reintroduce microfilaremia and sustain transmission in certain districts.",
+        "distractors": {
+          "0": "Mass drug administration (MDA) with antifilarial drugs is effective when high population coverage is achieved.",
+          "1": "Lymphatic filariasis transmission occurs in endemic transmission zones.",
+          "2": "Migration from endemic areas is the specific factor indicated by the key."
+        }
+      },
+      {
+        "id": "mecee2020-q197",
+        "subject": "Community Medicine",
+        "stem": "What is the most appropriate program conducted for Infection control at the regional level",
+        "options": [
+          "Make protocol to control nosocomial infections at each hospital",
+          "Make a regional level program to control infection",
+          "Conducting national-level surveillance and make a program to control infection",
+          "Minimise the risks related to climate change and disasters"
+        ],
+        "correctIndex": 1,
+        "explanation": "For regional-level infection control, establishing a coordinated regional infection control program aligns guidelines, resource sharing, and monitoring across regional healthcare facilities.",
+        "distractors": {
+          "0": "Individual hospital protocols operate at the facility level rather than the regional level.",
+          "2": "National surveillance/programs operate at the national level.",
+          "3": "Climate/disaster risk reduction addresses environmental hazards rather than a regional healthcare infection-control program."
+        }
+      },
+      {
+        "id": "mecee2020-q198",
+        "subject": "Forensic Medicine",
+        "stem": "Which one is of the following is not considered professional misconduct according to the Nepal Medical Council act?",
+        "options": [
+          "Sell sample drugs",
+          "Attend conferences sponsored by pharmaceuticals",
+          "Do private practice",
+          "Adulterism"
+        ],
+        "correctIndex": 2,
+        "explanation": "Engaging in lawful private practice is permitted for registered medical practitioners and is not by itself professional misconduct.",
+        "distractors": {
+          "0": "Selling physician sample drugs is unethical/improper under medical ethics/regulations.",
+          "1": "Improper pharmaceutical sponsorship/inducements or conflicts of interest are scrutinized under professional conduct rules.",
+          "3": "Immoral/unethical conduct involving patients or professional boundaries constitutes misconduct under medical council standards."
+        }
+      },
+      {
+        "id": "mecee2020-q199",
+        "subject": "Community Medicine",
+        "stem": "All of the following statements about Alcohol hand sanitizer are true except",
+        "options": [
+          "70% alcohol is used",
+          "It can be substitute of handwashing in soiled hand",
+          "Hand sanitizer is flammable and should be stored away from heat or flame.",
+          "4 % chlorhexidine can be used"
+        ],
+        "correctIndex": 1,
+        "explanation": "Alcohol-based hand rub is not a substitute when hands are visibly soiled or dirtied (or after C. difficile / spore exposure), where soap and water handwashing is required.",
+        "distractors": {
+          "0": "Alcohol concentrations around 60–80% (commonly ~70% ethanol/isopropanol) are effective antimicrobial rubs.",
+          "2": "Alcohol hand sanitizers are flammable and must be kept away from flames, sparks, and heat sources.",
+          "3": "Chlorhexidine (including 2–4% formulations) is used as an antiseptic agent (listed among the true choices here)."
+        }
+      },
+      {
+        "id": "mecee2020-q200",
+        "subject": "Community Medicine",
+        "stem": "What is the first step you do when the patient visits your OPD chamber?",
+        "options": [
+          "Lock the door as soon as the patient enters the chamber",
+          "Ask presenting complaints as soon as patients enter the room",
+          "Greet and introduce yourself",
+          "Proceed to examination immediately"
+        ],
+        "correctIndex": 2,
+        "explanation": "Greeting the patient warmly and introducing yourself establishes rapport, respect, and psychological safety at the start of an OPD consultation.",
+        "distractors": {
+          "0": "Locking the door immediately upon entry is inappropriate and unsafe in an OPD setting.",
+          "1": "Jumping straight into interrogating complaints without greeting/rapport misses foundational bedside manner.",
+          "3": "Examining a patient immediately before greeting, history-taking, and consent is clinically and ethically inappropriate."
+        }
+      }
+    ]
+  },
+  {
+    id: 'iom-2009',
+    board: 'IOM',
+    year: 2009,
+    label: 'IOM 2009',
+    questions: [
+      // Paste your 100 IOM 2009 question objects here:
+      // {
+      //   id: 'iom2009-q1', // optional; normalized below so IDs never collide across years
+      //   subject: 'Physiology',
+      //   stem: '...',
+      //   options: ['...', '...', '...', '...'],
+      //   correctIndex: 0,
+      //   explanation: '...',
+      //   distractors: { 1: '...', 2: '...', 3: '...' }
+      // }
+    ]
+  },
+  {
+    id: 'mec-cee-2022',
+    board: 'MEC CEE',
+    year: 2022,
+    label: 'MEC CEE 2022',
+    questions: [
+      // Paste your 200 MEC CEE 2022 question objects here
+    ]
+  }
+];
+
+export const PYQ_SETS = rawPyqSets.map((set) => ({
+  ...set,
+  questions: (set.questions || []).map((q, idx) => ({
+    ...q,
+    id: `pyq:${set.id}:${q.id ?? idx + 1}`,
+    pyqSetId: set.id,
+    pyqBoard: set.board,
+    pyqYear: set.year,
+    pyqLabel: set.label
+  }))
+}));

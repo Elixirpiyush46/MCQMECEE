@@ -12,7 +12,11 @@ import {
   Sparkles, ChevronRight, Clock, ShieldAlert, BookMarked, Search, 
   FilePlus, RefreshCw, Trash2, Download, Upload, AlertCircle, Award, Zap, Play, RotateCcw, Moon, Sun, Key, Flame, EyeOff, Bookmark
 } from 'lucide-react';
+import { PYQ_SETS } from './pastQuestionsData';
 import questionBankData from './questionbank.json';
+import FlagQuestionModal from './FlagQuestionModal';
+import AdminFlaggedTab from './AdminFlaggedTab';
+import PastYearQuestionsTab from './PastYearQuestionsTab';
 import {
   addDoc,
   arrayRemove,
@@ -650,6 +654,8 @@ function AppInner() {
   const currentUserName = authUser?.displayName || 'Peer Contributor';
   const isAdmin = Boolean(authUser && isAdminUser(authUser));
   const [coreOnlyMode, setCoreOnlyMode] = useState(false);
+const [flagTargetQuestion, setFlagTargetQuestion] = useState(null);
+const [flaggedQuestionIds, setFlaggedQuestionIds] = useState([]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -765,6 +771,16 @@ function AppInner() {
   const studyQuestions = coreOnlyMode
     ? questions.filter((q) => !isUserUploaded(q))
     : questions;
+
+  const pyqPoolWithYear = useMemo(() => {
+    return (PYQ_SETS || []).flatMap((setObj) =>
+      (setObj.questions || []).map((q) => ({
+        ...q,
+        isPyqInNormalPool: true,
+        pyqYearLabel: q.pyqLabel || setObj.label || 'PYQ'
+      }))
+    );
+  }, []);
 
   const [user, setUser] = useState(null);
   const userScope = user?.uid || authUser?.uid || 'guest';
@@ -1188,8 +1204,8 @@ const handleGoogleLogin = () => handleGoogleSignIn();
     setCurrentQIndex(randomIdx);
     setSelectedOption(practiceSessionAnswers[nextQ.id] ?? null);
   };
-  // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
- useEffect(() => {
+ // Keyboard shortcuts in Practice: A-D / 1-4 to answer, Enter / → for next
+  useEffect(() => {
     if (activeTab !== 'practice') return;
     const h = (e) => {
       if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
@@ -1202,7 +1218,7 @@ const handleGoogleLogin = () => handleGoogleSignIn();
     return () => window.removeEventListener('keydown', h);
   });
 
- // --- TIMED EXAM MODE STATE ---
+  // --- TIMED EXAM MODE STATE ---
   const [examConfigCount, setExamConfigCount] = useState(10);
   const [examSubject, setExamSubject] = useState('All');
   const [examNeg, setExamNeg] = useState(0.25);
@@ -1212,6 +1228,32 @@ const handleGoogleLogin = () => handleGoogleSignIn();
   const [examAnswers, setExamAnswers] = useState({}); // { qIndex: optionIndex }
   const [examCurrentIdx, setExamCurrentIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState(0); // seconds
+
+  // Keyboard shortcuts in Timed Exam: A-D / 1-4 to select option, ArrowLeft / ArrowRight for nav
+  useEffect(() => {
+    if (activeTab !== 'exam' || examStatus !== 'running') return;
+    const currentQ = examQuestions[examCurrentIdx];
+    if (!currentQ) return;
+
+    const h = (e) => {
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const k =
+        e.key.length === 1 && 'abcd1234'.includes(e.key.toLowerCase())
+          ? 'abcd1234'.indexOf(e.key.toLowerCase()) % 4
+          : -1;
+
+      if (k >= 0 && k < (currentQ.options?.length || 0)) {
+        setExamAnswers((prev) => ({ ...prev, [examCurrentIdx]: k }));
+      } else if (e.key === 'ArrowLeft') {
+        setExamCurrentIdx((prev) => Math.max(0, prev - 1));
+      } else if (e.key === 'ArrowRight') {
+        setExamCurrentIdx((prev) => Math.min(examQuestions.length - 1, prev + 1));
+      }
+    };
+
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [activeTab, examStatus, examQuestions, examCurrentIdx]);
 
   const startTimedExam = () => {
     if (examSubject !== 'All') {
@@ -1999,34 +2041,48 @@ if (authLoading) {
           </div>
 
           {/* NAVIGATION TABS */}
-          <nav className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
-            {[
-              { id: 'practice', label: 'Practice', icon: BookOpen },
-              { id: 'exam', label: 'Timed Exam', icon: Clock },
-              { id: 'high_yield', label: 'High-Yield', icon: Zap },
-              { id: 'ai_gen', label: 'AI Generator', icon: Sparkles },
-              { id: 'qbank', label: 'Build Q-Bank', icon: PlusCircle },
-              { id: 'analytics', label: 'Analytics', icon: BarChart3 }
-            ].map(tab => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                    active
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
+<nav className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 no-scrollbar">
+  {[
+    { id: 'practice', label: 'Practice', icon: BookOpen },
+    { id: 'exam', label: 'Timed Exam', icon: Clock },
+    { id: 'pyq', label: 'Past Year Questions', icon: Clock },
+    { id: 'high_yield', label: 'High-Yield', icon: Zap },
+    { id: 'ai_gen', label: 'AI Generator', icon: Sparkles },
+    { id: 'qbank', label: 'Build Q-Bank', icon: PlusCircle },
+    { id: 'analytics', label: 'Analytics', icon: BarChart3 }
+  ].map(tab => {
+    const Icon = tab.icon;
+    const active = activeTab === tab.id;
+    return (
+      <button
+        key={tab.id}
+        onClick={() => setActiveTab(tab.id)}
+        className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+          active
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+        }`}
+      >
+        <Icon className="w-4 h-4" />
+        <span>{tab.label}</span>
+      </button>
+    );
+  })}
+  {isAdmin && (
+    <button
+      type="button"
+      onClick={() => setActiveTab('flagged')}
+      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+        activeTab === 'flagged'
+          ? 'bg-amber-600 text-white shadow-sm'
+          : 'text-amber-300 hover:bg-slate-800 hover:text-amber-200'
+      }`}
+    >
+      <ShieldAlert className="w-4 h-4" />
+      <span>Flagged</span>
+    </button>
+  )}
+</nav>
           <div className="flex items-center gap-2 shrink-0">
             {streak > 1 && (
               <span className="flex items-center gap-1 text-xs font-extrabold text-amber-300 bg-amber-500/15 px-2.5 py-1.5 rounded-xl">
@@ -2064,6 +2120,20 @@ if (authLoading) {
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
         
+        {activeTab === 'pyq' && (
+  <PastYearQuestionsTab
+    renderOptionCard={renderOptionCard}
+    bookmarks={bookmarks}
+    missed={missed}
+    flaggedQuestionIds={flaggedQuestionIds}
+    toggleBookmark={toggleBookmark}
+    setFlagTargetQuestion={setFlagTargetQuestion}
+    setStats={setStats}
+    setMissed={setMissed}
+    currentUserId={authUser?.uid}
+    currentUserName={authUser?.displayName}
+  />
+)}
         {/* =========================================================
             TAB 1: PRACTICE MODE (NEUTRAL UNTIL SELECTED)
            ========================================================= */}
@@ -2168,26 +2238,48 @@ if (authLoading) {
             </div>
 
             {/* Active Question Card */}
-            {activeQuestion ? (
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
-                      {activeQuestion.subject}
-                    </span>
-                    <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-  By {activeQuestion.createdByName || (activeQuestion.createdBy === currentUserId ? currentUserName : activeQuestion.createdBy) || 'Core Bank'}
-</span>
-                  </div>
-                  <span className="flex items-center gap-3">
-                    {missed[activeQuestion.id] && <span className="text-[11px] font-bold text-rose-600">Missed ×{missed[activeQuestion.id].count}</span>}
-                    <span className="text-xs text-slate-500 font-medium hidden sm:inline">Single Best Answer · ⌨ A–D / Enter</span>
-                    <button type="button" onClick={() => toggleBookmark(activeQuestion.id)} title="Bookmark" className={bookmarks.includes(activeQuestion.id) ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}>
-                      <Bookmark className={`w-5 h-5 ${bookmarks.includes(activeQuestion.id) ? 'fill-current' : ''}`} />
-                    </button>
-                  </span>
-                </div>
-
+{activeQuestion ? (
+  <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg">
+          {activeQuestion.subject}
+        </span>
+        {activeQuestion.isPyqInNormalPool && (
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg">
+            {activeQuestion.pyqYearLabel}
+          </span>
+        )}
+        <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+          By {activeQuestion.createdByName || (activeQuestion.createdBy === currentUserId ? currentUserName : activeQuestion.createdBy) || 'Core Bank'}
+        </span>
+      </div>
+      <span className="flex items-center gap-3">
+        {missed[activeQuestion.id] && <span className="text-[11px] font-bold text-rose-600">Missed ×{missed[activeQuestion.id].count}</span>}
+        <span className="text-xs text-slate-500 font-medium hidden sm:inline">Single Best Answer · ⌨ A–D / Enter</span>
+        <button type="button" onClick={() => toggleBookmark(activeQuestion.id)} title="Bookmark" className={bookmarks.includes(activeQuestion.id) ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}>
+          <Bookmark className={`w-5 h-5 ${bookmarks.includes(activeQuestion.id) ? 'fill-current' : ''}`} />
+        </button>
+        {(() => {
+          const alreadyFlagged = flaggedQuestionIds.includes(String(activeQuestion.id));
+          return (
+            <button
+              type="button"
+              onClick={() => setFlagTargetQuestion(activeQuestion)}
+              title="Flag question for admin review"
+              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+                alreadyFlagged
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-slate-300 bg-white text-slate-600 hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800'
+              }`}
+            >
+              <span>🚩</span>
+              <span>{alreadyFlagged ? 'Flagged' : 'Flag'}</span>
+            </button>
+          );
+        })()}
+      </span>
+    </div>
                 <div className="p-5 sm:p-7 space-y-6">
                   <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
                     {activeQuestion.stem}
@@ -2369,224 +2461,298 @@ if (authLoading) {
               </div>
             )}
 
-            {examStatus === 'running' && examQuestions[examCurrentIdx] && (
-              <div className="space-y-4">
-                {/* Exam Sticky Status Bar */}
-                <div className="bg-slate-900 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-md">
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold uppercase bg-indigo-600 px-2.5 py-1 rounded-lg">
-                      Q {examCurrentIdx + 1} / {examQuestions.length}
-                    </span>
-                    <span className="text-xs text-slate-300 hidden sm:inline">
-                      Answered: {Object.keys(examAnswers).length} of {examQuestions.length}
-                    </span>
-                  </div>
+           {examStatus === 'running' && examQuestions[examCurrentIdx] && (() => {
+  const currentExamQ = examQuestions[examCurrentIdx];
+  const alreadyFlagged = flaggedQuestionIds.includes(String(currentExamQ.id));
+  const isBookmarked = bookmarks.includes(currentExamQ.id);
 
-                  <div className={`flex items-center gap-2 font-mono text-lg font-extrabold px-3 py-1 rounded-xl ${timeLeft < 60 ? 'bg-rose-600 animate-pulse' : 'bg-slate-800 text-amber-400'}`}>
-                    <Clock className="w-4 h-4" />
-                    <span>{formatTime(timeLeft)}</span>
-                  </div>
+  return (
+    <div className="space-y-4">
+      {/* Exam Sticky Status Bar */}
+      <div className="bg-slate-900 text-white p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 shadow-md">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-bold uppercase bg-indigo-600 px-2.5 py-1 rounded-lg">
+            Q {examCurrentIdx + 1} / {examQuestions.length}
+          </span>
+          <span className="text-xs text-slate-300 hidden sm:inline">
+            Answered: {Object.keys(examAnswers).length} of {examQuestions.length}
+          </span>
+        </div>
 
-                  <button
-                    onClick={submitTimedExam}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow"
-                  >
-                    Submit Exam
-                  </button>
-                </div>
+        <div className={`flex items-center gap-2 font-mono text-lg font-extrabold px-3 py-1 rounded-xl ${timeLeft < 60 ? 'bg-rose-600 animate-pulse' : 'bg-slate-800 text-amber-400'}`}>
+          <Clock className="w-4 h-4" />
+          <span>{formatTime(timeLeft)}</span>
+        </div>
 
-                {/* Question Palette Pills */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                  {examQuestions.map((_, i) => {
-                    const isAnswered = examAnswers[i] !== undefined;
-                    const isCurrent = i === examCurrentIdx;
-                    return (
-                      <button
-                        key={i}
-                        onClick={() => setExamCurrentIdx(i)}
-                        className={`w-9 h-9 rounded-xl text-xs font-bold shrink-0 border transition-all ${
-                          isCurrent
-                            ? 'border-indigo-600 bg-indigo-600 text-white'
-                            : isAnswered
-                            ? 'border-indigo-200 bg-indigo-100 text-indigo-800'
-                            : 'border-slate-200 bg-white text-slate-600'
-                        }`}
-                      >
-                        {i + 1}
-                      </button>
-                    );
-                  })}
-                </div>
+        <button
+          onClick={submitTimedExam}
+          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow"
+        >
+          Submit Exam
+        </button>
+      </div>
 
-                {/* Current Exam Question Card */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-                        {examQuestions[examCurrentIdx].subject}
-                      </span>
-                      <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-                        By {examQuestions[examCurrentIdx].createdByName || (examQuestions[examCurrentIdx].createdBy === currentUserId ? currentUserName : examQuestions[examCurrentIdx].createdBy) || 'Core Bank'}
-                      </span>
-                    </div>
-                    {examAnswers[examCurrentIdx] !== undefined && (
-                      <button
-                        onClick={() => {
-                          const copy = { ...examAnswers };
-                          delete copy[examCurrentIdx];
-                          setExamAnswers(copy);
-                        }}
-                        className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
-                      >
-                        Clear Selection
-                      </button>
-                    )}
-                  </div>
+      {/* Question Palette Pills */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        {examQuestions.map((_, i) => {
+          const isAnswered = examAnswers[i] !== undefined;
+          const isCurrent = i === examCurrentIdx;
+          return (
+            <button
+              key={i}
+              onClick={() => setExamCurrentIdx(i)}
+              className={`w-9 h-9 rounded-xl text-xs font-bold shrink-0 border transition-all ${
+                isCurrent
+                  ? 'border-indigo-600 bg-indigo-600 text-white'
+                  : isAnswered
+                  ? 'border-indigo-200 bg-indigo-100 text-indigo-800'
+                  : 'border-slate-200 bg-white text-slate-600'
+              }`}
+            >
+              {i + 1}
+            </button>
+          );
+        })}
+      </div>
 
-                  <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
-                    {examQuestions[examCurrentIdx].stem}
-                  </p>
-
-                  <div className="space-y-3">
-                    {examQuestions[examCurrentIdx].options.map((opt, idx) =>
-                      renderOptionCard(
-                        opt,
-                        idx,
-                        examAnswers[examCurrentIdx],
-                        examQuestions[examCurrentIdx].correctIndex,
-                        (chosen) => setExamAnswers(prev => ({ ...prev, [examCurrentIdx]: chosen })),
-                        false // Do NOT reveal answers until exam is submitted
-                      )
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                    <button
-                      onClick={() => setExamCurrentIdx(prev => Math.max(0, prev - 1))}
-                      disabled={examCurrentIdx === 0}
-                      className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold disabled:opacity-40"
-                    >
-                      Previous
-                    </button>
-
-                    {examCurrentIdx < examQuestions.length - 1 ? (
-                      <button
-                        onClick={() => setExamCurrentIdx(prev => prev + 1)}
-                        className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1"
-                      >
-                        <span>Save & Next</span>
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <button
-                        onClick={submitTimedExam}
-                        className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold"
-                      >
-                        Finish & Submit Exam
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
+      {/* Current Exam Question Card */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-xs font-bold uppercase text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+              {currentExamQ.subject}
+            </span>
+            {currentExamQ.isPyqInNormalPool && (
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg">
+                {currentExamQ.pyqYearLabel}
+              </span>
             )}
+            <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+              By {currentExamQ.createdByName || (currentExamQ.createdBy === currentUserId ? currentUserName : currentExamQ.createdBy) || 'Core Bank'}
+            </span>
+          </div>
 
-            {examStatus === 'submitted' && examScoreSummary && (
-              <div className="space-y-6">
-                {/* Score Summary Banner */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Exam Scorecard</span>
-                      <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
-                        Net Score: {examScoreSummary.netScore.toFixed(2)} / {examScoreSummary.maxScore.toFixed(2)}
-                      </h2>
-                    </div>
-                    <button
-                      onClick={() => setExamStatus('idle')}
-                      className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold flex items-center gap-2 self-start"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      <span>Take Another Exam</span>
-                    </button>
-                  </div>
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-slate-400 font-medium hidden sm:inline">
+              ⌨ A–D · ←/→
+            </span>
 
-                  <div className="grid grid-cols-3 gap-4 pt-6 text-center">
-                    <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                      <span className="text-2xl font-extrabold text-emerald-700">{examScoreSummary.correct}</span>
-                      <span className="block text-xs font-bold text-emerald-800 mt-1">Correct (+{examScoreSummary.correct})</span>
-                    </div>
-                    <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
-                      <span className="text-2xl font-extrabold text-rose-700">{examScoreSummary.wrong}</span>
-                      <span className="block text-xs font-bold text-rose-800 mt-1">Wrong (-{(examScoreSummary.wrong * examNeg).toFixed(2)})</span>
-                    </div>
-                    <div className="p-4 rounded-xl bg-slate-100 border border-slate-200">
-                      <span className="text-2xl font-extrabold text-slate-700">{examScoreSummary.unattempted}</span>
-                      <span className="block text-xs font-bold text-slate-600 mt-1">Skipped (0.00)</span>
-                    </div>
-                  </div>
-                </div>
+            <button
+              type="button"
+              onClick={() => toggleBookmark(currentExamQ.id)}
+              title="Bookmark"
+              className={isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}
+            >
+              <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
+            </button>
 
-                {/* Post-Exam Detailed Review */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-bold text-slate-900">Detailed Solution & Distractor Review</h3>
-                  {examQuestions.map((q, idx) => {
-                    const userAns = examAnswers[idx];
-                    const letters = ['A', 'B', 'C', 'D'];
-                    return (
-                      <div key={q.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
-                              Q{idx + 1} • {q.subject}
-                            </span>
-                            <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
-                              By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
-                            </span>
-                          </div>
-                          <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
-                            userAns === undefined
-                              ? 'bg-slate-100 text-slate-600'
-                              : userAns === q.correctIndex
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-rose-100 text-rose-800'
-                          }`}>
-                            {userAns === undefined
-                              ? 'Unattempted (0)'
-                              : userAns === q.correctIndex
-                              ? 'Correct (+1.0)'
-                              : `Your Ans: ${letters[userAns]} (-${examNeg})`}
-                          </span>
-                        </div>
+            <button
+              type="button"
+              onClick={() => setFlagTargetQuestion(currentExamQ)}
+              title="Flag question for admin review"
+              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+                alreadyFlagged
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-slate-300 bg-white text-slate-600 hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800'
+              }`}
+            >
+              <span>🚩</span>
+              <span>{alreadyFlagged ? 'Flagged' : 'Flag'}</span>
+            </button>
 
-                        <p className="font-semibold text-slate-900 text-sm sm:text-base">{q.stem}</p>
-
-                        <div className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
-                          {q.options.map((opt, oIdx) => (
-                            <div
-                              key={oIdx}
-                              className={`p-3 rounded-xl border ${
-                                oIdx === q.correctIndex
-                                  ? 'bg-emerald-50 border-emerald-400 font-bold text-emerald-950'
-                                  : oIdx === userAns
-                                  ? 'bg-rose-50 border-rose-400 text-rose-950'
-                                  : 'bg-slate-50 border-slate-200 text-slate-600'
-                              }`}
-                            >
-                              <span className="font-bold mr-1.5">{letters[oIdx]}.</span>
-                              {opt}
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
-                          <p><strong className="text-slate-900">Explanation:</strong> {q.explanation}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+            {examAnswers[examCurrentIdx] !== undefined && (
+              <button
+                onClick={() => {
+                  const copy = { ...examAnswers };
+                  delete copy[examCurrentIdx];
+                  setExamAnswers(copy);
+                }}
+                className="text-xs text-slate-500 hover:text-rose-600 font-semibold"
+              >
+                Clear Selection
+              </button>
             )}
+          </div>
+        </div>
+
+        <p className="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+          {currentExamQ.stem}
+        </p>
+
+        <div className="space-y-3">
+          {currentExamQ.options.map((opt, idx) =>
+            renderOptionCard(
+              opt,
+              idx,
+              examAnswers[examCurrentIdx],
+              currentExamQ.correctIndex,
+              (chosen) => setExamAnswers(prev => ({ ...prev, [examCurrentIdx]: chosen })),
+              false // Do NOT reveal answers until exam is submitted
+            )
+          )}
+        </div>
+
+        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button
+            onClick={() => setExamCurrentIdx(prev => Math.max(0, prev - 1))}
+            disabled={examCurrentIdx === 0}
+            className="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold disabled:opacity-40"
+          >
+            Previous
+          </button>
+
+          {examCurrentIdx < examQuestions.length - 1 ? (
+            <button
+              onClick={() => setExamCurrentIdx(prev => prev + 1)}
+              className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center gap-1"
+            >
+              <span>Save & Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              onClick={submitTimedExam}
+              className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-bold"
+            >
+              Finish & Submit Exam
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+})()}
+           {examStatus === 'submitted' && examScoreSummary && (
+  <div className="space-y-6">
+    {/* Score Summary Banner */}
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Exam Scorecard</span>
+          <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
+            Net Score: {examScoreSummary.netScore.toFixed(2)} / {examScoreSummary.maxScore.toFixed(2)}
+          </h2>
+        </div>
+        <button
+          onClick={() => setExamStatus('idle')}
+          className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold flex items-center gap-2 self-start"
+        >
+          <RotateCcw className="w-4 h-4" />
+          <span>Take Another Exam</span>
+        </button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-4 pt-6 text-center">
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <span className="text-2xl font-extrabold text-emerald-700">{examScoreSummary.correct}</span>
+          <span className="block text-xs font-bold text-emerald-800 mt-1">Correct (+{examScoreSummary.correct})</span>
+        </div>
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200">
+          <span className="text-2xl font-extrabold text-rose-700">{examScoreSummary.wrong}</span>
+          <span className="block text-xs font-bold text-rose-800 mt-1">Wrong (-{(examScoreSummary.wrong * examNeg).toFixed(2)})</span>
+        </div>
+        <div className="p-4 rounded-xl bg-slate-100 border border-slate-200">
+          <span className="text-2xl font-extrabold text-slate-700">{examScoreSummary.unattempted}</span>
+          <span className="block text-xs font-bold text-slate-600 mt-1">Skipped (0.00)</span>
+        </div>
+      </div>
+    </div>
+
+    {/* Post-Exam Detailed Review */}
+    <div className="space-y-4">
+      <h3 className="text-lg font-bold text-slate-900">Detailed Solution & Distractor Review</h3>
+      {examQuestions.map((q, idx) => {
+        const userAns = examAnswers[idx];
+        const letters = ['A', 'B', 'C', 'D'];
+        const alreadyFlagged = flaggedQuestionIds.includes(String(q.id));
+        const isBookmarked = bookmarks.includes(q.id);
+
+        return (
+          <div key={q.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+                  Q{idx + 1} • {q.subject}
+                </span>
+                {q.isPyqInNormalPool && (
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg">
+                    {q.pyqYearLabel}
+                  </span>
+                )}
+                <span className="text-[11px] font-medium text-slate-300 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-lg">
+                  By {q.createdByName || (q.createdBy === currentUserId ? currentUserName : q.createdBy) || 'Core Bank'}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(q.id)}
+                  title="Bookmark"
+                  className={isBookmarked ? 'text-amber-500' : 'text-slate-400 hover:text-amber-500'}
+                >
+                  <Bookmark className={`w-5 h-5 ${isBookmarked ? 'fill-current' : ''}`} />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFlagTargetQuestion(q)}
+                  title="Flag question for admin review"
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs font-semibold transition ${
+                    alreadyFlagged
+                      ? 'border-amber-300 bg-amber-50 text-amber-800'
+                      : 'border-slate-300 bg-white text-slate-600 hover:border-amber-400 hover:bg-amber-50 hover:text-amber-800'
+                  }`}
+                >
+                  <span>🚩</span>
+                  <span>{alreadyFlagged ? 'Flagged' : 'Flag'}</span>
+                </button>
+
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-lg ${
+                  userAns === undefined
+                    ? 'bg-slate-100 text-slate-600'
+                    : userAns === q.correctIndex
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-rose-100 text-rose-800'
+                }`}>
+                  {userAns === undefined
+                    ? 'Unattempted (0)'
+                    : userAns === q.correctIndex
+                    ? 'Correct (+1.0)'
+                    : `Your Ans: ${letters[userAns]} (-${examNeg})`}
+                </span>
+              </div>
+            </div>
+
+            <p className="font-semibold text-slate-900 text-sm sm:text-base">{q.stem}</p>
+
+            <div className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              {q.options.map((opt, oIdx) => (
+                <div
+                  key={oIdx}
+                  className={`p-3 rounded-xl border ${
+                    oIdx === q.correctIndex
+                      ? 'bg-emerald-50 border-emerald-400 font-bold text-emerald-950'
+                      : oIdx === userAns
+                      ? 'bg-rose-50 border-rose-400 text-rose-950'
+                      : 'bg-slate-50 border-slate-200 text-slate-600'
+                  }`}
+                >
+                  <span className="font-bold mr-1.5">{letters[oIdx]}.</span>
+                  {opt}
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <p><strong className="text-slate-900">Explanation:</strong> {q.explanation}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+)}
           </div>
         )}
 
@@ -3834,7 +4000,23 @@ if (authLoading) {
             </div>
           </div>
         )}
+
+        {/* =========================================================
+            ADMIN TAB: FLAGGED QUESTIONS REVIEW
+           ========================================================= */}
+       {activeTab === 'flagged' && isAdmin && (
+  <AdminFlaggedTab />
+)}
       </main>
+
+      <FlagQuestionModal
+        question={flagTargetQuestion}
+        user={authUser}
+        onClose={() => setFlagTargetQuestion(null)}
+        onSuccess={(qId) => {
+          setFlaggedQuestionIds((prev) => (prev.includes(qId) ? prev : [...prev, qId]));
+        }}
+      />
     </div>
   );
 }
