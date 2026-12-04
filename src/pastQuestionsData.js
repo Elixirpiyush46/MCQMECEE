@@ -5594,14 +5594,14 @@ const rawPyqSets = [
         "Alpha chain disease",
         "Leukemia",
         "Waldenstrom's macroglobulinemia",
-        "Option D cut off in image"
+        "Hypercalcemia"
       ],
       "correctIndex": 2,
       "explanation": "Waldenstrom's macroglobulinemia is a lymphoplasmacytic lymphoma producing a monoclonal IgM paraprotein that yields a sharp M spike on serum protein electrophoresis.",
       "distractors": {
         "0": "Alpha chain disease (heavy chain disease) often lacks a discrete sharp spike or shows a broad band.",
         "1": "Leukemias typically do not present with a classic monoclonal M spike.",
-        "3": "Option D is cut off in the source image."
+        "3": "Hypercalcemia can cause a broad band rather than a sharp M spike."
       }
     },
     {
@@ -6119,11 +6119,11 @@ const rawPyqSets = [
         "Inactivation of lysosome"
       ],
       "correctIndex": 1,
-      "explanation": "Following the printed key (B), while noting clinically that Shigella escapes the phagocytic vacuole into the cytoplasm and moves via actin polymerization (whereas M. tuberculosis is the classic inhibitor of phagolysosome fusion).",
+      "explanation": "While noting clinically that Shigella escapes the phagocytic vacuole into the cytoplasm and moves via actin polymerization, Shigella escapes from the phagosome before lysosomal destruction. (whereas M. tuberculosis is the classic inhibitor of phagolysosome fusion).",
       "distractors": {
         "0": "Shigella avoids lysosomal destruction rather than relying on host apoptosis as its primary intracellular survival mechanism.",
-        "2": "Not the marked key choice.",
-        "3": "Not the marked key choice."
+        "2": "Not the characteristic mechanism. Shigella escapes from the phagosome instead of simply inactivating it.",
+        "3": "Shigella does not primarily survive by directly inactivating lysosomal enzymes."
       }
     },
     {
@@ -6455,7 +6455,7 @@ const rawPyqSets = [
       "subject": "Pathology",
       "stem": "A child presented with type 1 collagen defect. He also had recurrent fracture and blue sclera? Diagnosis",
       "options": [
-        "Osteogenesis Imperfect",
+        "Osteogenesis Imperfecta",
         "Marfan syndrome",
         "Achondroplasia",
         "Battered baby syndrome"
@@ -6705,7 +6705,7 @@ const rawPyqSets = [
     {
       "id": "IOM2018-q72",
       "subject": "Anatomy",
-      "stem": "A child and suck milk and breath at the same time due to",
+      "stem": "A child can suck milk and breathe at the same time due to",
       "options": [
         "High pharynx",
         "Short and broad tongue",
