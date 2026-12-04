@@ -3611,21 +3611,1811 @@ const rawPyqSets = [
     ]
   },
   {
-    id: 'iom-2009',
+    id: 'iom-2018',
     board: 'IOM',
-    year: 2009,
-    label: 'IOM 2009',
+    year: 2018,
+    label: 'IOM 2018',
     questions: [
-      // Paste your 100 IOM 2009 question objects here:
-      // {
-      //   id: 'iom2009-q1', // optional; normalized below so IDs never collide across years
-      //   subject: 'Physiology',
-      //   stem: '...',
-      //   options: ['...', '...', '...', '...'],
-      //   correctIndex: 0,
-      //   explanation: '...',
-      //   distractors: { 1: '...', 2: '...', 3: '...' }
-      // }
+      {
+      "id": "IOM2018-q1",
+      "subject": "Anatomy",
+      "stem": "Musculocutaneous nerve ends as",
+      "options": [
+        "Medial cutaneous nerves of arm",
+        "Medial cutaneous nerve of forearm",
+        "Lateral cutaneous nerve of forearm",
+        "Medial cutaneous nerve of arm"
+      ],
+      "correctIndex": 2,
+      "explanation": "After piercing coracobrachialis and running between brachialis and biceps brachii, the musculocutaneous nerve continues past the elbow as the lateral cutaneous nerve of the forearm.",
+      "distractors": {
+        "0": "Medial cutaneous nerves of the arm and forearm arise from the medial cord of the brachial plexus (and note option A and D are duplicated in the printed stem).",
+        "1": "Medial cutaneous nerves of the arm and forearm arise from the medial cord of the brachial plexus.",
+        "3": "Medial cutaneous nerves of the arm and forearm arise from the medial cord of the brachial plexus (duplicated option)."
+      }
+    },
+    {
+      "id": "IOM2018-q2",
+      "subject": "Anatomy",
+      "stem": "Spinal cord ends at the lower border of",
+      "options": [
+        "L1–L2",
+        "L2–L3",
+        "L3–L4",
+        "L4–L5"
+      ],
+      "correctIndex": 0,
+      "explanation": "In adults, the conus medullaris typically terminates at the lower border of the L1 vertebra (or L1–L2 intervertebral disc), whereas in neonates it lies lower (around L3).",
+      "distractors": {
+        "1": "L2–L3 is lower than standard adult termination (though L3 is typical at birth).",
+        "2": "L3–L4 is lower than standard adult termination.",
+        "3": "L4–L5 is in the lumbar cistern zone below the spinal cord."
+      }
+    },
+    {
+      "id": "IOM2018-q3",
+      "subject": "Anatomy",
+      "stem": "Fourth parapharyngeal pouch develops into",
+      "options": [
+        "Superior parathyroid",
+        "Inferior parathyroid",
+        "C cells of thyroid gland",
+        "Thymus"
+      ],
+      "correctIndex": 0,
+      "explanation": "The dorsal wing of the fourth pharyngeal pouch gives rise to the superior parathyroid glands.",
+      "distractors": {
+        "1": "The inferior parathyroid glands arise from the third pharyngeal pouch.",
+        "2": "Parafollicular (C) cells derive primarily from the ultimobranchial body (neural crest via the fourth/fifth pouch complex).",
+        "3": "The thymus arises from the third pharyngeal pouch."
+      }
+    },
+    {
+      "id": "IOM2018-q4",
+      "subject": "Anatomy",
+      "stem": "Cricothyroid muscle develops from mesoderm of",
+      "options": [
+        "3rd pharyngeal arch",
+        "4th pharyngeal arch",
+        "5th pharyngeal arch",
+        "6th pharyngeal arch"
+      ],
+      "correctIndex": 1,
+      "explanation": "The cricothyroid muscle is innervated by the external laryngeal nerve (branch of the superior laryngeal nerve, CN X) and develops from the 4th pharyngeal arch mesoderm.",
+      "distractors": {
+        "0": "The 3rd arch forms stylopharyngeus (CN IX).",
+        "2": "A distinct 5th pharyngeal arch is rudimentary/absent in humans.",
+        "3": "Most intrinsic laryngeal muscles develop from the 6th pharyngeal arch (recurrent laryngeal nerve)."
+      }
+    },
+    {
+      "id": "IOM2018-q5",
+      "subject": "Anatomy",
+      "stem": "Cystic artery is a branch of",
+      "options": [
+        "Common hepatic artery",
+        "Gastroduodenal artery",
+        "Right hepatic artery",
+        "Left hepatic artery"
+      ],
+      "correctIndex": 2,
+      "explanation": "The cystic artery classically originates from the right hepatic artery within Calot's (hepatocystic) triangle to supply the gallbladder.",
+      "distractors": {
+        "0": "Common hepatic artery is not the standard origin of the cystic artery.",
+        "1": "Gastroduodenal artery is not the standard origin of the cystic artery.",
+        "3": "Left hepatic artery is not the standard origin of the cystic artery."
+      }
+    },
+    {
+      "id": "IOM2018-q6",
+      "subject": "Anatomy",
+      "stem": "Cremasteric fascia is continuation of",
+      "options": [
+        "External oblique",
+        "Fascia transversalis",
+        "Internal oblique",
+        "Rectus abdominis"
+      ],
+      "correctIndex": 2,
+      "explanation": "The cremasteric fascia and cremaster muscle are derived from the internal oblique muscle layer of the anterior abdominal wall.",
+      "distractors": {
+        "0": "External oblique forms the external spermatic fascia.",
+        "1": "Fascia transversalis forms the internal spermatic fascia.",
+        "3": "Rectus abdominis is an anterior strap muscle and does not form the cremasteric fascia."
+      }
+    },
+    {
+      "id": "IOM2018-q7",
+      "subject": "Anatomy",
+      "stem": "Parotid gland is directly pierced by",
+      "options": [
+        "Common facial vein",
+        "Retromandibular vein",
+        "Posterior auricular vein",
+        "Ascending pharyngeal vein"
+      ],
+      "correctIndex": 1,
+      "explanation": "Within the substance of the parotid gland lie the external carotid artery, retromandibular vein, and facial nerve (CN VII).",
+      "distractors": {
+        "0": "Common facial vein does not directly pierce the parotid gland substance.",
+        "2": "Posterior auricular vein does not directly pierce the parotid gland substance.",
+        "3": "Ascending pharyngeal vein does not directly pierce the parotid gland substance."
+      }
+    },
+    {
+      "id": "IOM2018-q8",
+      "subject": "Biochemistry",
+      "stem": "25-hydroxy-cholecalciferol is converted into 1,25-dihydroxycholecalciferol in which organ?",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Thyroid",
+        "Bone Marrow"
+      ],
+      "correctIndex": 0,
+      "explanation": "Renal proximal tubular 1-alpha-hydroxylase converts 25-hydroxyvitamin D (calcidiol) into active 1,25-dihydroxyvitamin D (calcitriol).",
+      "distractors": {
+        "1": "The liver converts cholecalciferol into 25-hydroxyvitamin D via 25-hydroxylase.",
+        "2": "The thyroid does not perform this primary vitamin D activation step.",
+        "3": "Bone marrow does not perform this primary vitamin D activation step."
+      }
+    },
+    {
+      "id": "IOM2018-q9",
+      "subject": "Physiology",
+      "stem": "Onset and progress of puberty in female is due",
+      "options": [
+        "Estrogen",
+        "Progesterone",
+        "GnRH",
+        "FSH"
+      ],
+      "correctIndex": 0,
+      "explanation": "Rising estradiol levels drive breast development (thelarche), growth spurt, and female secondary sexual maturation during puberty (printed key marks A, while pulsatile GnRH initiates HPG axis reactivation centrally).",
+      "distractors": {
+        "1": "Progesterone rises mainly post-ovulation/luteal phase.",
+        "2": "GnRH triggers axis reactivation centrally rather than directly driving peripheral secondary sex traits.",
+        "3": "FSH stimulates follicular recruitment rather than directly driving somatic secondary sex traits."
+      }
+    },
+    {
+      "id": "IOM2018-q10",
+      "subject": "Pathology",
+      "stem": "M spike in serum electrophoresis is seen in",
+      "options": [
+        "Alpha chain disease",
+        "Leukemia",
+        "Waldenstrom's macroglobulinemia",
+        "Option D cut off in image"
+      ],
+      "correctIndex": 2,
+      "explanation": "Waldenstrom's macroglobulinemia is a lymphoplasmacytic lymphoma producing a monoclonal IgM paraprotein that yields a sharp M spike on serum protein electrophoresis.",
+      "distractors": {
+        "0": "Alpha chain disease (heavy chain disease) often lacks a discrete sharp spike or shows a broad band.",
+        "1": "Leukemias typically do not present with a classic monoclonal M spike.",
+        "3": "Option D is cut off in the source image."
+      }
+    },
+    {
+      "id": "IOM2018-q11",
+      "subject": "Biochemistry",
+      "stem": "Role of vitamin D is",
+      "options": [
+        "Osteoclast activation",
+        "Absorption of calcium",
+        "Bone resorption",
+        "Calcitonin activation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Calcitriol (active vitamin D) increases intestinal calcium (and phosphate) absorption to support bone mineralization and maintain calcium homeostasis.",
+      "distractors": {
+        "0": "Vitamin D promotes mineralization rather than direct net osteoclast activation as its primary role.",
+        "2": "Vitamin D supports bone mineralization rather than net bone resorption.",
+        "3": "Vitamin D does not activate calcitonin."
+      }
+    },
+    {
+      "id": "IOM2018-q12",
+      "subject": "Community Medicine",
+      "stem": "Temperature and dissolved oxygen content in water surface is related",
+      "options": [
+        "Direct Relation",
+        "Inverse relation",
+        "No relation",
+        "Depends upon environmental condition"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gas solubility in water decreases as temperature rises, so warmer water holds less dissolved oxygen (inverse relationship).",
+      "distractors": {
+        "0": "A direct relationship is opposite to gas solubility physics.",
+        "2": "Temperature has a clear physical effect on dissolved gas solubility.",
+        "3": "Dissolved oxygen solubility shows a predictable inverse relationship with water temperature."
+      }
+    },
+    {
+      "id": "IOM2018-q13",
+      "subject": "Physiology",
+      "stem": "Which of the following is increased if the liver is removed",
+      "options": [
+        "Fibrinogen",
+        "Conjugated bilirubin",
+        "Glucose",
+        "Estrogen"
+      ],
+      "correctIndex": 3,
+      "explanation": "The liver metabolizes and conjugates estrogens for biliary/urinary excretion, so loss of hepatic function raises circulating estrogen levels (printed key marks D; unconjugated bilirubin also rises with loss of hepatic conjugation).",
+      "distractors": {
+        "0": "Fibrinogen is synthesized by the liver and falls in liver failure.",
+        "1": "Conjugated bilirubin formation requires hepatocyte conjugation, whereas unconjugated bilirubin rises more prominently.",
+        "2": "Glucose tends to fall due to impaired glycogenolysis and gluconeogenesis."
+      }
+    },
+    {
+      "id": "IOM2018-q14",
+      "subject": "Physiology",
+      "stem": "Which of the following doesn't change with age?",
+      "options": [
+        "Hematocrit",
+        "OGTT",
+        "GFR",
+        "FEV1"
+      ],
+      "correctIndex": 0,
+      "explanation": "In healthy older adults, baseline hematocrit is generally preserved unless anemia is present, whereas GFR, FEV1, and glucose tolerance typically decline/worsen with age.",
+      "distractors": {
+        "1": "2-hour post-load glucose on OGTT tends to rise with age-related insulin resistance.",
+        "2": "GFR progressively declines with normal aging.",
+        "3": "FEV1 progressively declines with normal aging."
+      }
+    },
+    {
+      "id": "IOM2018-q15",
+      "subject": "Biochemistry",
+      "stem": "Cholesterol content of cell wall is correlated with ?",
+      "options": [
+        "Thickness",
+        "Ion permeability",
+        "Fluidity",
+        "Hydrophobicity"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cholesterol acts as a bidirectional fluid buffer in lipid bilayers—reducing excess fluidity at high temperatures and preventing acyl chain packing/solidification at low temperatures.",
+      "distractors": {
+        "0": "Thickness is not the classic primary biophysical property correlated with cholesterol in exam questions.",
+        "1": "Ion permeability is not the primary classic correlation.",
+        "3": "Hydrophobicity is not the primary classic correlation."
+      }
+    },
+    {
+      "id": "IOM2018-q16",
+      "subject": "Physiology",
+      "stem": "Which of the following is associated with spastic cardiac contraction?",
+      "options": [
+        "Increase in ECF potassium",
+        "Decrease in ECF calcium",
+        "Sympathetic activity",
+        "Decrease in ECF potassium"
+      ],
+      "correctIndex": 3,
+      "explanation": "Following the printed key (D), altered extracellular potassium affects membrane excitability, while noting that sustained/spastic myocardial contraction is classically driven by elevated extracellular calcium.",
+      "distractors": {
+        "0": "Increased ECF potassium depolarizes and inactivates sodium channels leading to flaccidity and conduction block.",
+        "1": "Decreased ECF calcium reduces contractility rather than causing spasticity.",
+        "2": "Sympathetic activity increases rate and contractility rather than being the marked key here."
+      }
+    },
+    {
+      "id": "IOM2018-q17",
+      "subject": "Physiology",
+      "stem": "Insulin causes uptake of glucose in",
+      "options": [
+        "Liver",
+        "Kidney",
+        "Skeletal muscle",
+        "Brain"
+      ],
+      "correctIndex": 2,
+      "explanation": "Skeletal muscle (along with adipose tissue) relies on insulin-stimulated GLUT4 translocation to rapidly take up glucose after a meal.",
+      "distractors": {
+        "0": "Hepatocytes use insulin-independent GLUT2.",
+        "1": "Renal tubular glucose handling is not primarily driven by insulin-stimulated GLUT4 uptake.",
+        "3": "Brain/neurons primarily use GLUT1/GLUT3 independently of insulin."
+      }
+    },
+    {
+      "id": "IOM2018-q18",
+      "subject": "Biochemistry",
+      "stem": "Major source of gluconeogenesis",
+      "options": [
+        "Protein",
+        "Fatty acid",
+        "Glycerol",
+        "Fat"
+      ],
+      "correctIndex": 0,
+      "explanation": "Amino acids (especially alanine and glutamine from proteolysis/protein turnover) serve as the largest carbon source for hepatic gluconeogenesis during fasting.",
+      "distractors": {
+        "1": "Even-chain fatty acids cannot yield net glucose in animals because acetyl-CoA cannot be converted to pyruvate.",
+        "2": "Glycerol from lipolysis contributes a smaller fraction than amino acids.",
+        "3": "Fatty acids from fat cannot yield net glucose via beta-oxidation/TCA."
+      }
+    },
+    {
+      "id": "IOM2018-q19",
+      "subject": "Biochemistry",
+      "stem": "A child presented with vomiting, lactic acidosis and failure to thrive. Her parents told the doctor that she was suffering from a disease called pyruvate carboxylase deficiency. This enzyme converts pyruvate into",
+      "options": [
+        "Acetyl-CoA",
+        "Lactate",
+        "Alanine",
+        "Oxaloacetate"
+      ],
+      "correctIndex": 3,
+      "explanation": "Pyruvate carboxylase is a biotin-dependent mitochondrial enzyme that carboxylates pyruvate into oxaloacetate, replenishing TCA cycle intermediates and enabling gluconeogenesis.",
+      "distractors": {
+        "0": "Pyruvate dehydrogenase converts pyruvate to acetyl-CoA.",
+        "1": "Lactate dehydrogenase converts pyruvate to lactate.",
+        "2": "Alanine aminotransferase forms alanine from pyruvate."
+      }
+    },
+    {
+      "id": "IOM2018-q20",
+      "subject": "Biochemistry",
+      "stem": "Instant energy is given by",
+      "options": [
+        "Glucose",
+        "Sucrose",
+        "Maltose",
+        "Glycogen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Glucose is a monosaccharide that can be immediately absorbed and oxidized via glycolysis without prior enzymatic hydrolysis.",
+      "distractors": {
+        "1": "Sucrose is a disaccharide requiring digestive cleavage.",
+        "2": "Maltose is a disaccharide requiring digestive cleavage.",
+        "3": "Glycogen is a polymeric storage form requiring glycogenolysis."
+      }
+    },
+    {
+      "id": "IOM2018-q21",
+      "subject": "Physiology",
+      "stem": "Which of the following is most common interstitial fluid buffer?",
+      "options": [
+        "Carbonic acid",
+        "H2PO4",
+        "Hemoglobin",
+        "Anions containing histidine"
+      ],
+      "correctIndex": 0,
+      "explanation": "The carbonic acid–bicarbonate buffer pair is central to extracellular and interstitial acid-base buffering (printed key marks A).",
+      "distractors": {
+        "1": "Inorganic phosphate is more prominent intracellularly and in renal tubular fluid.",
+        "2": "Hemoglobin is confined to red blood cells.",
+        "3": "Histidine-containing proteins are less prominent as the primary interstitial buffer in this key."
+      }
+    },
+    {
+      "id": "IOM2018-q22",
+      "subject": "Pharmacology",
+      "stem": "Hidden component of over the counter (OTC) antitussives is:",
+      "options": [
+        "Sympathomimetics",
+        "Alcohol",
+        "Caffeine",
+        "Codeine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Many liquid OTC cough/cold syrups contain ethanol as a solvent/vehicle.",
+      "distractors": {
+        "0": "Sympathomimetics are decongestants rather than the hidden antitussive solvent.",
+        "2": "Caffeine is not a standard hidden antitussive base.",
+        "3": "Codeine is typically a prescription opioid antitussive rather than a hidden OTC staple."
+      }
+    },
+    {
+      "id": "IOM2018-q23",
+      "subject": "Pharmacology",
+      "stem": "Torsad de pointes is caused by",
+      "options": [
+        "Verapamil",
+        "Quinidine",
+        "Phenytoin",
+        "Alcohol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Class IA antiarrhythmics like quinidine block cardiac potassium channels, prolonging the QT interval and predisposing to torsades de pointes.",
+      "distractors": {
+        "0": "Verapamil generally does not cause classic QT-prolongation torsades de pointes.",
+        "2": "Phenytoin generally does not cause classic QT-prolongation torsades de pointes.",
+        "3": "Alcohol is more classically linked to atrial arrhythmias ('holiday heart')."
+      }
+    },
+    {
+      "id": "IOM2018-q24",
+      "subject": "Pharmacology",
+      "stem": "Which of the following is both alpha and beta blocker",
+      "options": [
+        "Propranolol",
+        "Pindolol",
+        "Carvedilol",
+        "Metoprolol"
+      ],
+      "correctIndex": 2,
+      "explanation": "Carvedilol is a non-selective beta blocker with alpha-1 adrenergic blocking activity.",
+      "distractors": {
+        "0": "Propranolol is a non-selective beta blocker without alpha-blocking activity.",
+        "1": "Pindolol is a non-selective beta blocker with intrinsic sympathomimetic activity.",
+        "3": "Metoprolol is a selective beta-1 blocker."
+      }
+    },
+    {
+      "id": "IOM2018-q25",
+      "subject": "Pharmacology",
+      "stem": "Serotonin syndrome is seen with",
+      "options": [
+        "Morphine",
+        "Meperidine",
+        "Propoxyphene",
+        "Hydroxocodone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Meperidine (pethidine) inhibits serotonin reuptake and can precipitate serotonin syndrome, especially when combined with MAO inhibitors or SSRIs.",
+      "distractors": {
+        "0": "Morphine is not a classic serotonergic trigger like meperidine.",
+        "2": "Propoxyphene is not a classic serotonergic trigger like meperidine.",
+        "3": "Hydrocodone is not a classic serotonergic trigger like meperidine."
+      }
+    },
+    {
+      "id": "IOM2018-q26",
+      "subject": "Pharmacology",
+      "stem": "Which of the following drugs is a phosphodiesterase-4 inhibitor",
+      "options": [
+        "Mebeverine",
+        "Drotaverine",
+        "Flavoxate",
+        "Hyoscine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Drotaverine exerts smooth-muscle antispasmodic effects via phosphodiesterase inhibition (predominantly PDE4), raising intracellular cAMP (printed key marks B).",
+      "distractors": {
+        "0": "Mebeverine is a musculotropic antispasmodic.",
+        "2": "Flavoxate is a urinary antimuscarinic/smooth muscle relaxant.",
+        "3": "Hyoscine (scopolamine) is an antimuscarinic."
+      }
+    },
+    {
+      "id": "IOM2018-q27",
+      "subject": "Pharmacology",
+      "stem": "Hyperkalemia is caused by",
+      "options": [
+        "Benzothiazide",
+        "Furosemide",
+        "Amiloride",
+        "Acetazolamide"
+      ],
+      "correctIndex": 2,
+      "explanation": "Amiloride is a potassium-sparing diuretic that blocks epithelial sodium channels (ENaC) in the collecting duct, reducing potassium secretion and causing hyperkalemia.",
+      "distractors": {
+        "0": "Thiazides (benzothiazide) increase distal potassium excretion and tend to cause hypokalemia.",
+        "1": "Loop diuretics (furosemide) increase distal potassium excretion and tend to cause hypokalemia.",
+        "3": "Carbonic anhydrase inhibitors (acetazolamide) increase distal potassium excretion and tend to cause hypokalemia."
+      }
+    },
+    {
+      "id": "IOM2018-q28",
+      "subject": "Pharmacology",
+      "stem": "Which of the following is completely absorbed in different stages from GI tract",
+      "options": [
+        "Propylthiouracil",
+        "Methimazole",
+        "Carbimazole",
+        "Lugol's iodine"
+      ],
+      "correctIndex": 2,
+      "explanation": "Following the marked key (C), carbimazole is absorbed in the gastrointestinal tract and converted to its active metabolite methimazole.",
+      "distractors": {
+        "0": "Propylthiouracil has a different pharmacokinetic/metabolism profile.",
+        "1": "Methimazole is the active metabolite of carbimazole.",
+        "3": "Lugol's iodine is an inorganic iodine/iodide solution."
+      }
+    },
+    {
+      "id": "IOM2018-q29",
+      "subject": "Pharmacology",
+      "stem": "Alpha methyldopa is contraindicated in",
+      "options": [
+        "Hypertension",
+        "Psychosis",
+        "Diabetes mellitus",
+        "Hyperemesis gravidarum"
+      ],
+      "correctIndex": 1,
+      "explanation": "Central catecholamine depletion by methyldopa can exacerbate mood/psychiatric disturbances, making psychosis/depression a key precaution/contraindication in the printed key.",
+      "distractors": {
+        "0": "Methyldopa is an antihypertensive agent.",
+        "2": "Diabetes mellitus is not a primary contraindication to methyldopa.",
+        "3": "Hyperemesis gravidarum is not its primary contraindication."
+      }
+    },
+    {
+      "id": "IOM2018-q30",
+      "subject": "Pharmacology",
+      "stem": "Commonest side effect of lithium",
+      "options": [
+        "Obesity",
+        "Alopecia",
+        "Tremor",
+        "SIADH"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fine postural tremor is one of the most common early neurological adverse effects of lithium therapy.",
+      "distractors": {
+        "0": "Weight gain/obesity is less common than tremor.",
+        "1": "Alopecia is less common than tremor.",
+        "3": "Lithium classically causes nephrogenic diabetes insipidus rather than SIADH."
+      }
+    },
+    {
+      "id": "IOM2018-q31",
+      "subject": "Pharmacology",
+      "stem": "Bronchodilation is caused by",
+      "options": [
+        "Cold air",
+        "Acetylcholine",
+        "Leukotrienes",
+        "Vasoactive intestinal peptide"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vasoactive intestinal peptide (VIP) is a neuropeptide in the non-adrenergic non-cholinergic (NANC) bronchodilator pathway that relaxes airway smooth muscle.",
+      "distractors": {
+        "0": "Cold air triggers bronchoconstriction.",
+        "1": "Acetylcholine (via M3 receptors) causes bronchoconstriction.",
+        "2": "Cysteinyl leukotrienes cause bronchoconstriction."
+      }
+    },
+    {
+      "id": "IOM2018-q32",
+      "subject": "Pharmacology",
+      "stem": "Hemolysis in G-6-PD deficiency is seen in",
+      "options": [
+        "Phenylbutazone",
+        "Chloroquine",
+        "Cephalosporin",
+        "Ampicillin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Oxidative drugs such as antimalarials (including chloroquine) can trigger acute hemolytic anemia in G6PD-deficient individuals.",
+      "distractors": {
+        "0": "Phenylbutazone is not the marked option here.",
+        "2": "Cephalosporins are not classic primary G6PD hemolytic triggers compared with antimalarials.",
+        "3": "Ampicillin is not a classic primary G6PD hemolytic trigger compared with antimalarials."
+      }
+    },
+    {
+      "id": "IOM2018-q33",
+      "subject": "Pharmacology",
+      "stem": "Which of the following doesn't cross placenta?",
+      "options": [
+        "Morphine",
+        "Heparin",
+        "Warfarin",
+        "Naloxone"
+      ],
+      "correctIndex": 1,
+      "explanation": "Heparin is a large, negatively charged polysaccharide molecule that does not cross the placenta, making it safe for the fetus during pregnancy.",
+      "distractors": {
+        "0": "Morphine crosses the placental barrier.",
+        "2": "Warfarin is a small lipophilic molecule that crosses the placenta and is teratogenic.",
+        "3": "Naloxone crosses the placental barrier."
+      }
+    },
+    {
+      "id": "IOM2018-q34",
+      "subject": "Pathology",
+      "stem": "Ulcerative colitis is characterized by",
+      "options": [
+        "Skip lesions",
+        "Perianal fistula",
+        "Mucosal inflammation",
+        "Transmural inflammation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ulcerative colitis causes continuous inflammation limited to the mucosa and submucosa, starting from the rectum and extending proximally.",
+      "distractors": {
+        "0": "Skip lesions are characteristic of Crohn's disease rather than ulcerative colitis.",
+        "1": "Perianal fistulas are characteristic of Crohn's disease rather than ulcerative colitis.",
+        "3": "Transmural inflammation is characteristic of Crohn's disease rather than ulcerative colitis."
+      }
+    },
+    {
+      "id": "IOM2018-q35",
+      "subject": "Pathology",
+      "stem": "Piecemeal necrosis is present in",
+      "options": [
+        "Chronic active hepatitis",
+        "Alcoholic hepatitis",
+        "Wilson disease",
+        "Indian childhood cirrhosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Piecemeal necrosis (interface hepatitis) refers to hepatocyte necrosis at the limiting plate adjacent to portal tracts, a classic histological hallmark of chronic active hepatitis.",
+      "distractors": {
+        "1": "Alcoholic hepatitis typically shows ballooning degeneration, Mallory-Denk bodies, and neutrophilic infiltrate.",
+        "2": "Wilson disease shows copper accumulation and liver injury/cirrhosis features.",
+        "3": "Indian childhood cirrhosis is associated with copper/cirrhotic changes rather than classic chronic active hepatitis piecemeal necrosis."
+      }
+    },
+    {
+      "id": "IOM2018-q36",
+      "subject": "Pathology",
+      "stem": "Which of the following process releases IL-1 due to death of cells?",
+      "options": [
+        "Apoptosis",
+        "Necrosis",
+        "Necroptosis",
+        "Pyroptosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Following the printed key (A), while noting clinically that pyroptosis is the lytic inflammatory cell death driven by inflammasomes/caspase-1 that releases IL-1beta and IL-18.",
+      "distractors": {
+        "1": "Necrosis is unprogrammed cell injury/death.",
+        "2": "Necroptosis is programmed necrosis mediated by RIPK1/RIPK3/MLKL.",
+        "3": "Pyroptosis is clinically the canonical IL-1-releasing inflammatory cell death pathway, though A is marked in the key."
+      }
+    },
+    {
+      "id": "IOM2018-q37",
+      "subject": "Pathology",
+      "stem": "Which of the following is poor prognostic factor in ALL?",
+      "options": [
+        "Age >10 years",
+        "Female sex",
+        "T cell leukemia",
+        "Hyperdiploidy"
+      ],
+      "correctIndex": 0,
+      "explanation": "In pediatric acute lymphoblastic leukemia (ALL), age >10 years (alongside infants <1 year and T-cell immunophenotype) is associated with a poorer prognosis than age 1–10 years.",
+      "distractors": {
+        "1": "Female sex generally has a slightly more favorable prognosis than male sex.",
+        "2": "T-cell ALL also carries higher-risk features, with age >10 years marked in the printed key.",
+        "3": "High hyperdiploidy (>50 chromosomes) is a favorable cytogenetic prognostic marker in ALL."
+      }
+    },
+    {
+      "id": "IOM2018-q38",
+      "subject": "Pathology",
+      "stem": "Air dried specimen is stained by",
+      "options": [
+        "Papanicolau",
+        "Giemsa",
+        "Hemoatoxylin and eosin",
+        "Hematoxylin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Air-dried smears are standard for Romanowsky-type stains such as Giemsa (and Wright-Giemsa) in cytology and hematology.",
+      "distractors": {
+        "0": "Papanicolaou (Pap) stain requires immediate wet fixation to preserve nuclear detail without air-drying artifact.",
+        "2": "H&E is used on formalin-fixed paraffin-embedded tissue.",
+        "3": "Hematoxylin alone is a nuclear stain rather than the standard air-dried smear stain keyed here."
+      }
+    },
+    {
+      "id": "IOM2018-q39",
+      "subject": "Microbiology",
+      "stem": "Shigelladysenteriae can remain in the cell due to which mechanism?",
+      "options": [
+        "Apoptosis of the cell",
+        "Evasion of phago-lysosome fusion",
+        "Inactivation of phagosome",
+        "Inactivation of lysosome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Following the printed key (B), while noting clinically that Shigella escapes the phagocytic vacuole into the cytoplasm and moves via actin polymerization (whereas M. tuberculosis is the classic inhibitor of phagolysosome fusion).",
+      "distractors": {
+        "0": "Shigella avoids lysosomal destruction rather than relying on host apoptosis as its primary intracellular survival mechanism.",
+        "2": "Not the marked key choice.",
+        "3": "Not the marked key choice."
+      }
+    },
+    {
+      "id": "IOM2018-q40",
+      "subject": "Microbiology",
+      "stem": "Complement activation leads to which of the following harmful effect?",
+      "options": [
+        "Phagocytosis",
+        "Excess Antibody production",
+        "Hypersensitivity reaction",
+        "Opsonization"
+      ],
+      "correctIndex": 2,
+      "explanation": "Immune complex–mediated (Type III) hypersensitivity involves complement activation, anaphylatoxins (C3a, C5a), and neutrophil recruitment causing tissue injury.",
+      "distractors": {
+        "0": "Phagocytosis is a beneficial innate immune clearance function rather than a harmful effect.",
+        "1": "Complement does not directly cause excess antibody production.",
+        "3": "Opsonization (via C3b) is a beneficial immune effector function rather than a harmful effect."
+      }
+    },
+    {
+      "id": "IOM2018-q41",
+      "subject": "Forensic Medicine",
+      "stem": "Paltauf hemorrhage is characteristic of",
+      "options": [
+        "Hanging",
+        "Drowning",
+        "Strangulation",
+        "Nitrite poisoning"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paltauf hemorrhages are subpleural hemorrhages resulting from overdistension and rupture of pulmonary alveoli during drowning.",
+      "distractors": {
+        "0": "Hanging is not characterized by Paltauf drowning hemorrhages.",
+        "2": "Strangulation is not characterized by Paltauf drowning hemorrhages.",
+        "3": "Nitrite poisoning is not characterized by Paltauf drowning hemorrhages."
+      }
+    },
+    {
+      "id": "IOM2018-q42",
+      "subject": "Pathology",
+      "stem": "Sickle cell anemia patients are most resistant to",
+      "options": [
+        "Malaria",
+        "Filaria",
+        "Kala-azar",
+        "Typhoid"
+      ],
+      "correctIndex": 0,
+      "explanation": "Heterozygosity (HbAS) and sickling traits confer a survival advantage against severe Plasmodium falciparum malaria.",
+      "distractors": {
+        "1": "Sickle cell disease does not confer resistance to filariasis.",
+        "2": "Sickle cell disease does not confer resistance to kala-azar (visceral leishmaniasis).",
+        "3": "Sickle cell disease does not confer resistance to typhoid/Salmonella (Salmonella osteomyelitis is a classic risk)."
+      }
+    },
+    {
+      "id": "IOM2018-q43",
+      "subject": "Internal Medicine",
+      "stem": "Which of the following ECG finding is first seen in acute pulmonary embolism?",
+      "options": [
+        "S1Q3T3",
+        "Sinus tachycardia",
+        "ST-elevation",
+        "T wave inversion"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sinus tachycardia is the most common and earliest ECG rhythm abnormality seen in acute pulmonary embolism.",
+      "distractors": {
+        "0": "S1Q3T3 occurs in only a minority of acute pulmonary embolism cases.",
+        "2": "ST elevation is less common early than sinus tachycardia.",
+        "3": "Right-precordial T-wave inversions are less common early findings than sinus tachycardia."
+      }
+    },
+    {
+      "id": "IOM2018-q44",
+      "subject": "Biochemistry",
+      "stem": "Which isoenzyme of LDH is raised in myocardial infarction?",
+      "options": [
+        "LDH-1",
+        "LDH-2",
+        "LDH-3",
+        "LDH-4"
+      ],
+      "correctIndex": 0,
+      "explanation": "LDH-1 (predominant in myocardium and RBCs) rises in myocardial injury, leading to a 'flipped' LDH-1 > LDH-2 pattern.",
+      "distractors": {
+        "1": "LDH-2 is normally higher than LDH-1 in serum.",
+        "2": "LDH-3 is associated with lung/lymphoid tissue.",
+        "3": "LDH-4 is associated with liver/skeletal muscle."
+      }
+    },
+    {
+      "id": "IOM2018-q45",
+      "subject": "Internal Medicine",
+      "stem": "Metabolic alkalosis is caused by:",
+      "options": [
+        "Duodenal obstruction",
+        "Spironolactone",
+        "Diarrhoea",
+        "Renal tubular acidosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "High gastrointestinal obstruction (such as pyloric or duodenal obstruction) causes persistent vomiting of gastric acid (H+ and Cl-) and volume depletion, producing contraction metabolic alkalosis.",
+      "distractors": {
+        "1": "Spironolactone can cause mild hyperkalemic metabolic acidosis rather than metabolic alkalosis.",
+        "2": "Diarrhea causes metabolic acidosis due to gastrointestinal bicarbonate loss.",
+        "3": "Renal tubular acidosis causes non-anion-gap metabolic acidosis."
+      }
+    },
+    {
+      "id": "IOM2018-q46",
+      "subject": "Community Medicine",
+      "stem": "A patient of MDR-TB is counseled in the best way by physician by",
+      "options": [
+        "Immediately start DOTS",
+        "Explain about disease, diagnosis, effects and necessity of treatment",
+        "Counsel family members",
+        "Community intervention"
+      ],
+      "correctIndex": 1,
+      "explanation": "Effective patient counseling centers on clear communication about the illness, diagnosis, treatment adherence/duration, and adverse effects to ensure completion.",
+      "distractors": {
+        "0": "Standard first-line DOTS alone is insufficient for MDR-TB without tailored second-line regimens.",
+        "2": "Counseling family members supports care but does not replace direct counseling of the patient.",
+        "3": "Community intervention is broader public health action rather than direct individual patient counseling."
+      }
+    },
+    {
+      "id": "IOM2018-q47",
+      "subject": "Pediatrics",
+      "stem": "Not a major criteria in diagnosis of rheumatic fever?",
+      "options": [
+        "Arthritis",
+        "Carditis",
+        "Chorea",
+        "Fever"
+      ],
+      "correctIndex": 3,
+      "explanation": "Under the revised Jones criteria, fever is a minor clinical criterion, whereas carditis, arthritis, Sydenham chorea, erythema marginatum, and subcutaneous nodules are major criteria.",
+      "distractors": {
+        "0": "Arthritis (polyarthritis) is a major Jones criterion.",
+        "1": "Carditis is a major Jones criterion.",
+        "2": "Sydenham chorea is a major Jones criterion."
+      }
+    },
+    {
+      "id": "IOM2018-q48",
+      "subject": "Surgery",
+      "stem": "Calcium gluconate is used in burn of",
+      "options": [
+        "HCL",
+        "H2SO4",
+        "Acetic acid",
+        "Hydroflouric acid"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hydrofluoric acid burns cause deep tissue liquefaction and hypocalcemia because free fluoride ions bind calcium and magnesium; topical and/or systemic calcium gluconate neutralizes fluoride ions.",
+      "distractors": {
+        "0": "Hydrochloric acid does not bind calcium via fluoride chelation.",
+        "1": "Sulfuric acid does not bind calcium via fluoride chelation.",
+        "2": "Acetic acid does not bind calcium via fluoride chelation."
+      }
+    },
+    {
+      "id": "IOM2018-q49",
+      "subject": "Surgery",
+      "stem": "A child with absent of testes on palpation is first evaluated with",
+      "options": [
+        "CT",
+        "X-Ray pelvis",
+        "USG abdomen and pelvis",
+        "Vasography"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ultrasonography of the inguinal canal and abdomen/pelvis is a non-invasive, radiation-free initial imaging modality to look for undescended testes.",
+      "distractors": {
+        "0": "CT exposes the child to ionizing radiation.",
+        "1": "Plain pelvic X-ray does not reliably visualize non-calcified gonads.",
+        "3": "Vasography is invasive and not an initial evaluation."
+      }
+    },
+    {
+      "id": "IOM2018-q50",
+      "subject": "Community Medicine",
+      "stem": "START in triage means",
+      "options": [
+        "Standard triage and response treatment",
+        "Simple triage and response treatment",
+        "Simple triage and rapid treatment",
+        "Sophisticated treatment and rapid triage"
+      ],
+      "correctIndex": 2,
+      "explanation": "START stands for Simple Triage and Rapid Treatment, a mass-casualty triage system categorizing victims rapidly into immediate, delayed, minor, and expectant/deceased groups.",
+      "distractors": {
+        "0": "Does not match the standard disaster triage acronym START.",
+        "1": "Does not match the standard disaster triage acronym START.",
+        "3": "Does not match the standard disaster triage acronym START."
+      }
+    },
+    {
+      "id": "IOM2018-q51",
+      "subject": "Surgery",
+      "stem": "Chronic subdural hematoma occurs due to rupture of",
+      "options": [
+        "Bridging veins",
+        "Dural sinuses",
+        "Diploic veins",
+        "Cortical veins"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subdural hematomas typically result from tearing of the cerebral bridging veins crossing the subdural space into dural venous sinuses.",
+      "distractors": {
+        "1": "Dural sinuses are not the classic source of chronic subdural hematoma.",
+        "2": "Diploic veins are not the classic source of chronic subdural hematoma.",
+        "3": "Isolated cortical veins are not the classic source compared with bridging veins."
+      }
+    },
+    {
+      "id": "IOM2018-q52",
+      "subject": "Internal Medicine",
+      "stem": "Pinpoint pupil, pyrexia and paraplegia occur in",
+      "options": [
+        "Multiple sclerosis",
+        "Pontine hemorrhage",
+        "Cerebral infarction",
+        "Hydrocephalus"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pontine lesions disrupt descending sympathetic pathways (producing bilateral pinpoint pupils) and pontine centers, presenting with severe neurological deficits and high fever (printed key marks B).",
+      "distractors": {
+        "0": "Multiple sclerosis does not classically present with acute pinpoint pupils and hyperpyrexia.",
+        "2": "Typical cerebral infarction does not classically present with this acute brainstem sign combination.",
+        "3": "Uncomplicated hydrocephalus does not classically present with pinpoint pupils and hyperpyrexia."
+      }
+    },
+    {
+      "id": "IOM2018-q53",
+      "subject": "Surgery",
+      "stem": "A 32 - year woman presented with winging of scapula after mastectomy with axillary dissection of Ca breast is due to injury of",
+      "options": [
+        "Long thoracic nerve",
+        "Thoracodorsal nerve",
+        "Axillary nerve",
+        "Median nerve"
+      ],
+      "correctIndex": 0,
+      "explanation": "The long thoracic nerve (C5–C7) innervates serratus anterior; injury causes medial winging of the scapula and difficulty abducting the arm above the horizontal.",
+      "distractors": {
+        "1": "Thoracodorsal nerve supplies latissimus dorsi.",
+        "2": "Axillary nerve supplies deltoid and teres minor.",
+        "3": "Median nerve supplies forearm flexors and thenar muscles."
+      }
+    },
+    {
+      "id": "IOM2018-q54",
+      "subject": "Surgery",
+      "stem": "Appendicitis is most difficult to diagnose in",
+      "options": [
+        "In Older age > 65 years",
+        "In pregnant women",
+        "Infants less than one year old",
+        "Women 35 -40 years age"
+      ],
+      "correctIndex": 2,
+      "explanation": "Infants under one year cannot localize or verbally describe pain well and often present with non-specific symptoms (vomiting, irritability, lethargy), leading to delayed diagnosis (printed key marks C).",
+      "distractors": {
+        "0": "Older adults also have atypical presentations, though infants <1 year are marked in the printed key.",
+        "1": "Pregnant women have anatomical displacement of the appendix, though infants <1 year are marked in the printed key.",
+        "3": "Adults aged 35–40 typically have more classic presentations than infants."
+      }
+    },
+    {
+      "id": "IOM2018-q55",
+      "subject": "Surgery",
+      "stem": "Placing the graft in same site is known as",
+      "options": [
+        "Heterotrophic",
+        "Orthotropic",
+        "Syngeneic",
+        "Allograft"
+      ],
+      "correctIndex": 1,
+      "explanation": "An orthotopic graft is transplanted into its normal anatomical location.",
+      "distractors": {
+        "0": "Heterotopic means placement in an abnormal or different anatomical site.",
+        "2": "Syngeneic refers to genetically identical donors (such as monozygotic twins).",
+        "3": "Allograft refers to a genetically non-identical donor of the same species."
+      }
+    },
+    {
+      "id": "IOM2018-q56",
+      "subject": "Surgery",
+      "stem": "Which of the following vitamin deficiencies is seen in ileal resection?",
+      "options": [
+        "Folate",
+        "Vitamin B12",
+        "Iron",
+        "Vitamin A"
+      ],
+      "correctIndex": 1,
+      "explanation": "Intrinsic factor–bound vitamin B12 (cobalamin) and bile salts are absorbed in the terminal ileum; resection of the terminal ileum impairs B12 absorption.",
+      "distractors": {
+        "0": "Folate is absorbed primarily in the proximal small intestine (jejunum).",
+        "2": "Iron is absorbed primarily in the duodenum and proximal jejunum.",
+        "3": "Vitamin A is not the classic primary vitamin deficiency highlighted for ileal resection here."
+      }
+    },
+    {
+      "id": "IOM2018-q57",
+      "subject": "Surgery",
+      "stem": "A lady presented with anemia and occult blood in stool. On examination she had lesions in lips and mouth Diagnosis?",
+      "options": [
+        "Gardner syndrome",
+        "PeutzJegher syndrome",
+        "Familial adenomatous polyposis",
+        "Turcot syndrome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Peutz-Jeghers syndrome features mucocutaneous hyperpigmented macules on the lips/oral mucosa/digits along with hamartomatous GI polyps that can bleed and cause iron-deficiency anemia.",
+      "distractors": {
+        "0": "Gardner syndrome involves adenomatous colon polyposis with osteomas and desmoid tumors.",
+        "2": "Familial adenomatous polyposis causes numerous colonic adenomas without classic lip mucocutaneous lentigines as the hallmark.",
+        "3": "Turcot syndrome pairs GI polyposis with CNS tumors."
+      }
+    },
+    {
+      "id": "IOM2018-q58",
+      "subject": "Pathology",
+      "stem": "A child presented with type 1 collagen defect. He also had recurrent fracture and blue sclera? Diagnosis",
+      "options": [
+        "Osteogenesis Imperfect",
+        "Marfan syndrome",
+        "Achondroplasia",
+        "Battered baby syndrome"
+      ],
+      "correctIndex": 0,
+      "explanation": "Osteogenesis imperfecta is caused by mutations in COL1A1/COL1A2 (type I collagen), leading to bone fragility/recurrent fractures and blue sclerae.",
+      "distractors": {
+        "1": "Marfan syndrome involves fibrillin-1 (FBN1) mutations.",
+        "2": "Achondroplasia involves FGFR3 gain-of-function mutations.",
+        "3": "Battered baby syndrome is non-accidental trauma rather than a type I collagen defect."
+      }
+    },
+    {
+      "id": "IOM2018-q59",
+      "subject": "Pediatrics",
+      "stem": "4-9th ribs notching is characteristic of",
+      "options": [
+        "Co-arctation of aorta",
+        "Tetralogy of Fallot",
+        "Ventricular septal defect",
+        "Patent ductus arteriosus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inferior rib notching (typically on the 3rd–9th ribs) occurs in coarctation of the aorta due to dilated, tortuous intercostal collateral arteries eroding the inferior rib margins.",
+      "distractors": {
+        "1": "Tetralogy of Fallot does not characteristically cause inferior rib notching from intercostal collaterals.",
+        "2": "Ventricular septal defect does not characteristically cause inferior rib notching.",
+        "3": "Patent ductus arteriosus does not characteristically cause inferior rib notching."
+      }
+    },
+    {
+      "id": "IOM2018-q60",
+      "subject": "Pediatrics",
+      "stem": "Which of the following is most responsive to steroid treatment?",
+      "options": [
+        "MCD",
+        "FSGS",
+        "MPGN",
+        "Membranous nephropathy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Minimal change disease (MCD) is the most common cause of nephrotic syndrome in children and typically responds rapidly and dramatically to corticosteroids.",
+      "distractors": {
+        "1": "Focal segmental glomerulosclerosis (FSGS) has lower/less uniform steroid responsiveness than MCD.",
+        "2": "Membranoproliferative glomerulonephritis (MPGN) does not typically show rapid steroid remission like MCD.",
+        "3": "Membranous nephropathy is not classically steroid-responsive as first-line therapy like MCD."
+      }
+    },
+    {
+      "id": "IOM2018-q61",
+      "subject": "Pediatrics",
+      "stem": "While playing ball with a child, infant searches and seeks for the ball at the age of",
+      "options": [
+        "3 month",
+        "6 month",
+        "9 month",
+        "12 month"
+      ],
+      "correctIndex": 3,
+      "explanation": "Following the printed key (D), intentional searching for a hidden/lost ball reflects maturing object permanence by late infancy (12 months).",
+      "distractors": {
+        "0": "A 3-month-old infant generally does not actively search for a disappeared object.",
+        "1": "6 months is earlier than the age marked in the printed key.",
+        "2": "9 months is earlier than the age marked in the printed key."
+      }
+    },
+    {
+      "id": "IOM2018-q62",
+      "subject": "Pediatrics",
+      "stem": "In children of HIV infected mothers which is true",
+      "options": [
+        "Exclusive breast feeding for six months",
+        "Stop breast feeding after one year",
+        "Breast feeding is contraindicated",
+        "Mixed feeding does not increase the chance of HIV transmission"
+      ],
+      "correctIndex": 0,
+      "explanation": "Where safe replacement feeding is not assured, exclusive breastfeeding for the first 6 months with maternal/infant antiretroviral prophylaxis is recommended over mixed feeding.",
+      "distractors": {
+        "1": "Not the standard guideline statement marked in the key.",
+        "2": "Breastfeeding is not universally contraindicated when ARV support is provided.",
+        "3": "Mixed feeding increases the risk of HIV transmission compared with exclusive breastfeeding."
+      }
+    },
+    {
+      "id": "IOM2018-q63",
+      "subject": "Pediatrics",
+      "stem": "Wasting is defined as",
+      "options": [
+        "Low weight for height",
+        "Low height for age",
+        "Low weight for age",
+        "BMI"
+      ],
+      "correctIndex": 0,
+      "explanation": "Wasting (acute malnutrition) is defined as low weight-for-height/length (weight-for-height z-score < -2 SD).",
+      "distractors": {
+        "1": "Low height-for-age defines stunting (chronic malnutrition).",
+        "2": "Low weight-for-age defines underweight.",
+        "3": "BMI is a weight-to-height ratio rather than the definition of wasting."
+      }
+    },
+    {
+      "id": "IOM2018-q64",
+      "subject": "Pathology",
+      "stem": "Gilbert syndrome is characterized by",
+      "options": [
+        "Seen in one ear",
+        "Asymptomatic unconjugated hyperbilirubinemia",
+        "Conjugated hyperbilirubinemia",
+        "Black colored liver"
+      ],
+      "correctIndex": 1,
+      "explanation": "Gilbert syndrome is a benign inherited condition caused by reduced UGT1A1 glucuronidation activity, leading to mild unconjugated hyperbilirubinemia often triggered by fasting, stress, or illness.",
+      "distractors": {
+        "0": "Distractor text from the printed option list.",
+        "2": "Conjugated hyperbilirubinemia is not the primary feature of Gilbert syndrome.",
+        "3": "A black liver is classically associated with Dubin-Johnson syndrome."
+      }
+    },
+    {
+      "id": "IOM2018-q65",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "A lady with Antiphospholipid syndrome and history of Ischemic stroke visits your clinic for planning of next conception. Which drug will you prescribe for prophylaxis?",
+      "options": [
+        "Warfarin",
+        "Low molecular weight heparin",
+        "Dabigatran",
+        "Aspirin"
+      ],
+      "correctIndex": 1,
+      "explanation": "In pregnant patients with antiphospholipid syndrome and prior thrombosis/ischemic stroke, anticoagulation is managed with low-molecular-weight heparin (LMWH) (typically alongside low-dose aspirin).",
+      "distractors": {
+        "0": "Warfarin is teratogenic in pregnancy.",
+        "2": "Direct oral anticoagulants like dabigatran are avoided in pregnancy and APS.",
+        "3": "LMWH (with low-dose aspirin) is the standard anticoagulant prophylaxis keyed here for prior thrombosis/stroke in APS."
+      }
+    },
+    {
+      "id": "IOM2018-q66",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Primary dysmenorrhoea is due to",
+      "options": [
+        "Hypercontractility of uterus",
+        "Coitus during menses",
+        "Fibroid uterus",
+        "Recurrent abortion"
+      ],
+      "correctIndex": 0,
+      "explanation": "Primary dysmenorrhea is driven by elevated endometrial prostaglandins (PGF2alpha, PGE2) causing uterine hypercontractility, vasoconstriction, and ischemia without pelvic pathology.",
+      "distractors": {
+        "1": "Coitus during menses is not the cause of primary dysmenorrhea.",
+        "2": "Fibroids cause secondary dysmenorrhea rather than primary dysmenorrhea.",
+        "3": "Recurrent abortion is not the underlying cause of primary dysmenorrhea."
+      }
+    },
+    {
+      "id": "IOM2018-q67",
+      "subject": "Physiology",
+      "stem": "Progesterone helps in secretion of milk by",
+      "options": [
+        "Enlargement of ducts",
+        "Proliferation of alveoli",
+        "Ejection of milk",
+        "Secretion of milk"
+      ],
+      "correctIndex": 1,
+      "explanation": "During pregnancy, progesterone (alongside estrogen and prolactin) promotes lobuloalveolar proliferation in the breast.",
+      "distractors": {
+        "0": "Ductal growth is primarily stimulated by estrogen.",
+        "2": "Milk ejection (let-down) is driven by oxytocin.",
+        "3": "Milk secretion is initiated by prolactin once progesterone levels fall postpartum."
+      }
+    },
+    {
+      "id": "IOM2018-q68",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "In obstructive azoospermia which biochemical change is seen?",
+      "options": [
+        "High FSH low LH",
+        "Low FSH low LH",
+        "Low FSH high LH",
+        "Normal FSH normal LH"
+      ],
+      "correctIndex": 3,
+      "explanation": "In obstructive azoospermia, spermatogenesis and the hypothalamic-pituitary-gonadal axis are intact, so serum FSH, LH, and testosterone are typically normal.",
+      "distractors": {
+        "0": "High FSH suggests primary testicular failure rather than obstructive azoospermia.",
+        "1": "Low FSH and LH indicate secondary (hypogonadotropic) hypogonadism.",
+        "2": "Low FSH with high LH is not the classic obstructive azoospermia pattern."
+      }
+    },
+    {
+      "id": "IOM2018-q69",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Mucinous ovarian carcinoma is diagnosed with",
+      "options": [
+        "CA-125",
+        "CEA",
+        "LDH",
+        "AFP"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mucinous ovarian tumors more frequently express carcinoembryonic antigen (CEA) compared with non-mucinous epithelial ovarian cancers.",
+      "distractors": {
+        "0": "CA-125 is more commonly elevated in serous epithelial ovarian cancer.",
+        "2": "LDH is associated with dysgerminoma.",
+        "3": "AFP is associated with yolk sac tumor."
+      }
+    },
+    {
+      "id": "IOM2018-q70",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "False labour pain is characterized by",
+      "options": [
+        "Pain of lower abdomen and groin",
+        "Absence of hardening of uterus",
+        "Formation of bag of membrane",
+        "Cervical dilatation"
+      ],
+      "correctIndex": 1,
+      "explanation": "Following the printed key (B), false labor lacks progressive cervical changes of true labor (while clinically Braxton Hicks contractions are irregular and do not dilate the cervix).",
+      "distractors": {
+        "0": "Lower abdominal/groin discomfort can occur in false labor.",
+        "2": "Amniotic membrane presence is not a defining feature of false labor vs. true labor.",
+        "3": "Progressive cervical dilatation characterizes true labor rather than false labor."
+      }
+    },
+    {
+      "id": "IOM2018-q71",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Cord prolapse most commonly occurs in:",
+      "options": [
+        "Flexed breech",
+        "Extended breech",
+        "Footling breech",
+        "Knee"
+      ],
+      "correctIndex": 2,
+      "explanation": "A footling breech presentation leaves an ill-fitting presenting part over the pelvic inlet, allowing the umbilical cord to prolapse downward past the presenting part.",
+      "distractors": {
+        "0": "Flexed/complete breech fits the pelvic inlet more snugly than a footling breech.",
+        "1": "Extended/frank breech fits the pelvic inlet more snugly than a footling breech.",
+        "3": "Knee presentation is less common than footling breech as the classic cord prolapse association here."
+      }
+    },
+    {
+      "id": "IOM2018-q72",
+      "subject": "Anatomy",
+      "stem": "A child and suck milk and breath at the same time due to",
+      "options": [
+        "High pharynx",
+        "Short and broad tongue",
+        "High larynx",
+        "Short larynx"
+      ],
+      "correctIndex": 2,
+      "explanation": "Infants have a high-positioned larynx allowing the epiglottis to approximate the soft palate, creating a pathway for simultaneous breathing and suckling/swallowing.",
+      "distractors": {
+        "0": "High laryngeal position is the classic anatomical adaptation enabling simultaneous sucking and breathing.",
+        "1": "A relatively large tongue sits in a small oral cavity, whereas the high larynx is the classic answer.",
+        "3": "High position of the larynx rather than a short larynx is the classic anatomical feature."
+      }
+    },
+    {
+      "id": "IOM2018-q73",
+      "subject": "ENT",
+      "stem": "A woman presented with progressive bilateral hearing loss and tinnitus. On tympanogram A, type of graph is seen, Diagnosis",
+      "options": [
+        "B/L otitis media with effusion",
+        "B/L acute otitis media",
+        "B/L chronic suppurative otitis media",
+        "Otosclerosis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Otosclerosis classically presents in young-to-middle-aged women with progressive hearing loss and tinnitus, with a stiffened ossicular chain (Type A / As tympanogram).",
+      "distractors": {
+        "0": "Otitis media with effusion typically produces a flat Type B tympanogram.",
+        "1": "Acute otitis media typically produces a flat Type B tympanogram.",
+        "2": "CSOM features chronic tympanic membrane perforation/otorrhea."
+      }
+    },
+    {
+      "id": "IOM2018-q74",
+      "subject": "ENT",
+      "stem": "Site of pain in ethmoidal sinusitis is",
+      "options": [
+        "Over the cheek",
+        "Vertex and Temple",
+        "Behind the eyeball",
+        "Below the eyebrows"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ethmoid air cells lie between the orbits and nasal cavity, causing pain referred behind/between the eyes and over the nasal bridge.",
+      "distractors": {
+        "0": "Cheek pain points to maxillary sinusitis.",
+        "1": "Vertex/occipital pain is more characteristic of sphenoid sinusitis.",
+        "3": "Pain below/above the eyebrows points to frontal sinusitis."
+      }
+    },
+    {
+      "id": "IOM2018-q75",
+      "subject": "Orthopedics",
+      "stem": "Shoulder impingement is manifestation of tear of which muscle?",
+      "options": [
+        "Supraspinatus",
+        "Infraspinatus",
+        "Teres Minor",
+        "Subscapularis"
+      ],
+      "correctIndex": 0,
+      "explanation": "The supraspinatus tendon passes through the subacromial space beneath the coracoacromial arch and is the rotator cuff tendon most commonly involved in subacromial impingement and tears.",
+      "distractors": {
+        "1": "Infraspinatus is less commonly the primary site of classic subacromial impingement tears.",
+        "2": "Teres minor is less commonly the primary site of subacromial impingement tears.",
+        "3": "Subscapularis lies anteriorly and is less commonly the primary site of subacromial impingement."
+      }
+    },
+    {
+      "id": "IOM2018-q76",
+      "subject": "Orthopedics",
+      "stem": "In which site acute osteomyelitis first occurs?",
+      "options": [
+        "Epiphysis",
+        "Metaphysis",
+        "Diaphysis",
+        "Physis"
+      ],
+      "correctIndex": 1,
+      "explanation": "In children, hematogenous acute osteomyelitis typically begins in the richly vascularized metaphysis where slow-flowing sinusoidal hairpin loops predispose to bacterial lodging.",
+      "distractors": {
+        "0": "Epiphysis is less commonly the primary site in older children due to the physeal barrier.",
+        "2": "Diaphysis is the shaft rather than the classic initial metaphyseal site in children.",
+        "3": "Physis (growth plate) acts as a partial barrier in older children."
+      }
+    },
+    {
+      "id": "IOM2018-q77",
+      "subject": "Orthopedics",
+      "stem": "Spondylolisthesis is seen in fracture of",
+      "options": [
+        "Transverse process",
+        "Spinous process",
+        "Pars interarticularis",
+        "Vertebral disc"
+      ],
+      "correctIndex": 2,
+      "explanation": "A defect or fracture of the pars interarticularis (spondylolysis) allows forward slippage of one vertebra over the one below (spondylolisthesis).",
+      "distractors": {
+        "0": "Transverse process fractures do not define isthmic spondylolisthesis.",
+        "1": "Spinous process fractures do not define isthmic spondylolisthesis.",
+        "3": "Vertebral disc injury does not define isthmic spondylolisthesis."
+      }
+    },
+    {
+      "id": "IOM2018-q78",
+      "subject": "Ophthalmology",
+      "stem": "Difficulty while looking downstairs occurs due to the lesion of",
+      "options": [
+        "Oculomotor nerve",
+        "Trochlear nerve",
+        "Trigeminal nerve",
+        "Abducens nerve"
+      ],
+      "correctIndex": 1,
+      "explanation": "The trochlear nerve (CN IV) innervates the superior oblique muscle, which depresses and intorts the adducted eye; palsy causes vertical diplopia and difficulty looking down (such as descending stairs).",
+      "distractors": {
+        "0": "Oculomotor nerve (CN III) innervates most extraocular muscles and levator palpebrae.",
+        "2": "Trigeminal nerve (CN V) provides facial sensation and mastication.",
+        "3": "Abducens nerve (CN VI) abducts the eye via the lateral rectus."
+      }
+    },
+    {
+      "id": "IOM2018-q79",
+      "subject": "Ophthalmology",
+      "stem": "Orbital cellulitis is differentiated from pre-septal cellulitis with",
+      "options": [
+        "Swelling of orbit",
+        "Sinusitis",
+        "Chemosis",
+        "Massive lid swelling"
+      ],
+      "correctIndex": 2,
+      "explanation": "Following the printed key (C), chemosis helps distinguish post-septal orbital involvement from pre-septal cellulitis (alongside proptosis, painful/restricted eye movements, and reduced visual acuity).",
+      "distractors": {
+        "0": "Non-specific phrasing compared with the marked key.",
+        "1": "Sinusitis often precedes both pre-septal and orbital cellulitis.",
+        "3": "Massive eyelid swelling occurs prominently in pre-septal cellulitis as well."
+      }
+    },
+    {
+      "id": "IOM2018-q80",
+      "subject": "Microbiology",
+      "stem": "Lysozyme in tear inhibits which of the following component of bacteria",
+      "options": [
+        "Endotoxin",
+        "Nucleic acid",
+        "Peptidoglycan",
+        "Pilus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lysozyme cleaves beta-(1,4)-glycosidic linkages between N-acetylmuramic acid and N-acetylglucosamine in bacterial peptidoglycan cell walls.",
+      "distractors": {
+        "0": "Lysozyme does not degrade endotoxin (LPS).",
+        "1": "Lysozyme does not cleave bacterial nucleic acids.",
+        "3": "Lysozyme does not target bacterial pili."
+      }
+    },
+    {
+      "id": "IOM2018-q81",
+      "subject": "Dermatology",
+      "stem": "Lepra type 1 reaction is which type of hypersensitivity reaction.",
+      "options": [
+        "Type 1",
+        "Type 2",
+        "Type 3",
+        "Type 4"
+      ],
+      "correctIndex": 3,
+      "explanation": "Type 1 (reversal) lepra reaction is a delayed cell-mediated (Type IV) hypersensitivity reaction against Mycobacterium leprae antigens.",
+      "distractors": {
+        "0": "Type 1 is IgE-mediated immediate hypersensitivity.",
+        "1": "Type 2 is antibody-mediated cellular cytotoxicity.",
+        "2": "Type 3 is immune-complex mediated (as seen in Type 2 / ENL reactions)."
+      }
+    },
+    {
+      "id": "IOM2018-q82",
+      "subject": "Anesthesia",
+      "stem": "Fixed dose oxygen can be delivered by:",
+      "options": [
+        "Nasal prongs",
+        "Face mask",
+        "Venturi mask",
+        "Laryngeal mask"
+      ],
+      "correctIndex": 2,
+      "explanation": "A Venturi mask uses fixed entrainment ports/valves to deliver a precise, controlled (fixed) fraction of inspired oxygen (FiO2).",
+      "distractors": {
+        "0": "Nasal prongs deliver variable FiO2 depending on patient breathing pattern.",
+        "1": "A standard simple face mask delivers variable FiO2.",
+        "3": "A laryngeal mask airway is a supraglottic airway device rather than a fixed-FiO2 oxygen mask."
+      }
+    },
+    {
+      "id": "IOM2018-q83",
+      "subject": "Anesthesia",
+      "stem": "Which of the following inhalational anesthetic causes arrhythmia in a patient treated with lidocaine and adrenaline",
+      "options": [
+        "Ether",
+        "Halothane",
+        "Isoflurane",
+        "Sevoflurane"
+      ],
+      "correctIndex": 1,
+      "explanation": "Halothane sensitizes the myocardium to catecholamines (such as injected adrenaline/epinephrine), increasing the risk of ventricular arrhythmias.",
+      "distractors": {
+        "0": "Ether is not the classic catecholamine-sensitizing volatile anesthetic tested here.",
+        "2": "Isoflurane has much lower catecholamine arrhythmogenicity than halothane.",
+        "3": "Sevoflurane has much lower catecholamine arrhythmogenicity than halothane."
+      }
+    },
+    {
+      "id": "IOM2018-q84",
+      "subject": "Radiology",
+      "stem": "Double bubble sign is sign in",
+      "options": [
+        "Esophageal atresia",
+        "Duodenal atresia",
+        "Ileal atresia",
+        "Intussusception"
+      ],
+      "correctIndex": 1,
+      "explanation": "The 'double bubble' sign on abdominal radiograph shows two gas/fluid bubbles—one in the distended stomach and one in the proximal duodenum—caused by duodenal obstruction/atresia.",
+      "distractors": {
+        "0": "Esophageal atresia typically shows coiling of an NG tube in the upper pouch.",
+        "2": "Ileal atresia shows multiple dilated bowel loops.",
+        "3": "Intussusception shows target or coiled-spring signs rather than a classic double bubble."
+      }
+    },
+    {
+      "id": "IOM2018-q85",
+      "subject": "Psychiatry",
+      "stem": "De ja vu means",
+      "options": [
+        "Unfamiliarity of familiar situations",
+        "Familiarity of unfamiliar situations",
+        "Hearing of unfamiliar events",
+        "Complete forgetfulness of past even"
+      ],
+      "correctIndex": 1,
+      "explanation": "Déjà vu is the subjective feeling that a current, unfamiliar experience has already been seen or lived through before.",
+      "distractors": {
+        "0": "Feeling unfamiliarity toward a familiar situation is jamais vu.",
+        "2": "Hearing unfamiliar events is not the definition of déjà vu.",
+        "3": "Complete forgetfulness of past events is amnesia, not déjà vu."
+      }
+    },
+    {
+      "id": "IOM2018-q86",
+      "subject": "Psychiatry",
+      "stem": "Cognition is",
+      "options": [
+        "Perception",
+        "Thought",
+        "Behavior",
+        "Feeling"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thought/thinking is a core component of cognition alongside memory, reasoning, and judgment.",
+      "distractors": {
+        "0": "Perception is sensory interpretation and is addressed separately in the next question.",
+        "2": "Behavior refers to observable actions.",
+        "3": "Feeling refers to emotion/affect."
+      }
+    },
+    {
+      "id": "IOM2018-q87",
+      "subject": "Psychiatry",
+      "stem": "Information to the brain and interpretation of data is known as",
+      "options": [
+        "Knowledge",
+        "Attitude",
+        "Behavior",
+        "Perception"
+      ],
+      "correctIndex": 3,
+      "explanation": "Perception is the process of receiving sensory information and organizing/interpreting it into meaningful experience.",
+      "distractors": {
+        "0": "Knowledge is stored information or understanding.",
+        "1": "Attitude is an evaluative predisposition.",
+        "2": "Behavior is overt action."
+      }
+    },
+    {
+      "id": "IOM2018-q88",
+      "subject": "Microbiology",
+      "stem": "Scrub typhus is caused by",
+      "options": [
+        "Rickettsia prowazekii",
+        "R. tsutsugmashii",
+        "R. akari",
+        "R. typhi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Scrub typhus is transmitted by larval trombiculid mites (chiggers) and caused by Orientia tsutsugamushi (historically Rickettsia tsutsugamushi).",
+      "distractors": {
+        "0": "Rickettsia prowazekii causes epidemic typhus.",
+        "2": "Rickettsia akari causes rickettsialpox.",
+        "3": "Rickettsia typhi causes endemic (murine) typhus."
+      }
+    },
+    {
+      "id": "IOM2018-q89",
+      "subject": "Community Medicine",
+      "stem": "Which of the following is parametric test?",
+      "options": [
+        "Chi-square",
+        "ANOVA F - test",
+        "Wilcoxson",
+        "Fisher exact"
+      ],
+      "correctIndex": 1,
+      "explanation": "ANOVA (F-test) is a parametric test assuming continuous data drawn from normally distributed populations with equal variances.",
+      "distractors": {
+        "0": "Chi-square is a non-parametric test for categorical data.",
+        "2": "Wilcoxon is a non-parametric rank-based test.",
+        "3": "Fisher's exact test is a non-parametric test for small categorical contingency tables."
+      }
+    },
+    {
+      "id": "IOM2018-q90",
+      "subject": "Community Medicine",
+      "stem": "Ozone layer is depleted by",
+      "options": [
+        "CO2",
+        "Methane",
+        "Chlorofluorocarbon",
+        "SO2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chlorofluorocarbons (CFCs) release chlorine radicals in the stratosphere that catalytically break down ozone (O3) molecules.",
+      "distractors": {
+        "0": "CO2 is primarily a greenhouse gas driving global warming rather than the primary ozone-depleting agent here.",
+        "1": "Methane is primarily a greenhouse gas.",
+        "3": "SO2 contributes to acid rain and air pollution."
+      }
+    },
+    {
+      "id": "IOM2018-q91",
+      "subject": "Community Medicine",
+      "stem": "Calcium content is highest in which milk",
+      "options": [
+        "Human",
+        "Cow",
+        "Buffalo",
+        "Artificial milk"
+      ],
+      "correctIndex": 2,
+      "explanation": "Following the printed key (C), buffalo milk has high total solids, fat, protein, and calcium compared with human milk.",
+      "distractors": {
+        "0": "Human milk has lower calcium and protein than ruminant milks.",
+        "1": "Buffalo milk is marked as highest in this exam key.",
+        "3": "Not the marked key option."
+      }
+    },
+    {
+      "id": "IOM2018-q92",
+      "subject": "Community Medicine",
+      "stem": "Screening is most beneficial in which of the following cancer?",
+      "options": [
+        "Breast",
+        "Ovary",
+        "Lung",
+        "Colorectal"
+      ],
+      "correctIndex": 3,
+      "explanation": "Screening for colorectal cancer detects both precancerous adenomas and early cancers, reducing mortality (marked D in the printed key).",
+      "distractors": {
+        "0": "Breast screening is also beneficial, with colorectal marked in this key.",
+        "1": "Routine population screening for ovarian cancer has not shown mortality benefit.",
+        "2": "Low-dose CT screening applies to high-risk individuals, with colorectal marked in this key."
+      }
+    },
+    {
+      "id": "IOM2018-q93",
+      "subject": "Community Medicine",
+      "stem": "Neglected tropical disease is",
+      "options": [
+        "Hookworm and leprosy",
+        "Leprosy and typhoid",
+        "Leprosy and filariasis",
+        "Hookworm and dysentery"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both leprosy and lymphatic filariasis are on the WHO list of Neglected Tropical Diseases (NTDs).",
+      "distractors": {
+        "0": "Leprosy and filariasis is the specific pair marked in the printed key.",
+        "1": "Typhoid is not listed among the core WHO NTDs in the same way.",
+        "3": "Dysentery is not listed among the core WHO NTDs in the same way."
+      }
+    },
+    {
+      "id": "IOM2018-q94",
+      "subject": "Community Medicine",
+      "stem": "Population growth rate of 1.5-2% is known as",
+      "options": [
+        "No growth",
+        "Moderate",
+        "Rapid",
+        "Very rapid"
+      ],
+      "correctIndex": 3,
+      "explanation": "Following the printed key (D), a 1.5–2% growth rate corresponds to very rapid expansion under the reference scale used in the test bank.",
+      "distractors": {
+        "0": "A 1.5–2% growth rate is well above zero/stationary growth.",
+        "1": "Not the classification marked in the printed key.",
+        "2": "Not the classification marked in the printed key."
+      }
+    },
+    {
+      "id": "IOM2018-q95",
+      "subject": "Community Medicine",
+      "stem": "Period from entry of host to appearance of first symptoms is known as",
+      "options": [
+        "Latent period",
+        "Serial interval",
+        "Incubation period",
+        "Generation time"
+      ],
+      "correctIndex": 2,
+      "explanation": "The incubation period is the time interval from exposure/entry of the pathogen into a host to the onset of the first clinical signs or symptoms.",
+      "distractors": {
+        "0": "Latent period is the time from infection until the host becomes infectious.",
+        "1": "Serial interval is the time between symptom onset in a primary case and a secondary case.",
+        "3": "Generation time is the interval between successive infections."
+      }
+    },
+    {
+      "id": "IOM2018-q96",
+      "subject": "Community Medicine",
+      "stem": "Long term measure of observational intervention is measured by",
+      "options": [
+        "Impact evaluation",
+        "Outcome evaluation",
+        "Review",
+        "Monitoring"
+      ],
+      "correctIndex": 1,
+      "explanation": "Following the printed key (B), outcome evaluation assesses program effects on target behaviors/health indicators.",
+      "distractors": {
+        "0": "Impact evaluation assesses broader long-term health status/morbidity/mortality changes, whereas B is marked in the printed key.",
+        "2": "Review is not the technical evaluation term marked here.",
+        "3": "Monitoring tracks ongoing day-to-day implementation rather than final intervention effects."
+      }
+    },
+    {
+      "id": "IOM2018-q97",
+      "subject": "Community Medicine",
+      "stem": "Randomization in clinical trial is done for",
+      "options": [
+        "For selecting similar characteristics in population",
+        "For double blinding",
+        "To eliminate selection bias",
+        "Comparison of characteristics"
+      ],
+      "correctIndex": 2,
+      "explanation": "Randomization eliminates allocation/selection bias when assigning participants to groups and helps balance known and unknown confounders.",
+      "distractors": {
+        "0": "Randomization balances groups by chance rather than selecting only identical individuals.",
+        "1": "Blinding prevents performance/ascertainment bias rather than being the primary purpose of randomization.",
+        "3": "Baseline characteristic comparison checks balance after allocation rather than being the primary purpose of randomization."
+      }
+    },
+    {
+      "id": "IOM2018-q98",
+      "subject": "Community Medicine",
+      "stem": "Fluoridation of water in community is done upto the level of",
+      "options": [
+        "1 ppm",
+        "3ppm",
+        "300 ppm",
+        "1000 ppm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Optimal community water fluoridation is maintained at approximately 1 ppm (~0.7–1 mg/L) to prevent dental caries while minimizing dental fluorosis.",
+      "distractors": {
+        "1": "3 ppm is excessive and associated with dental fluorosis.",
+        "2": "300 ppm is far above safe drinking water levels.",
+        "3": "1000 ppm is far above safe drinking water levels."
+      }
+    },
+    {
+      "id": "IOM2018-q99",
+      "subject": "Microbiology",
+      "stem": "Normal skin flora",
+      "options": [
+        "Corneybacterium diphtheriae",
+        "Staphylococcus aureus",
+        "Niesseriagonorrhoeae",
+        "Streptococcus pneumonia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Following the printed key (B), Staphylococcus aureus is commonly encountered on skin/mucous membranes (noting that coagulase-negative staphylococci like S. epidermidis are the classic resident skin commensals).",
+      "distractors": {
+        "0": "Corynebacterium diphtheriae causes diphtheria.",
+        "2": "Neisseria gonorrhoeae is a mucosal pathogen causing gonorrhea.",
+        "3": "Streptococcus pneumoniae colonizes the nasopharynx and causes respiratory/invasive infections."
+      }
+    },
+    {
+      "id": "IOM2018-q100",
+      "subject": "Community Medicine",
+      "stem": "Which gives the positional value in central tendency",
+      "options": [
+        "Arithmetic mean",
+        "Geometric mean",
+        "Harmonic mean",
+        "Median"
+      ],
+      "correctIndex": 3,
+      "explanation": "The median is a positional average (the middle value of ordered observations), unaffected by extreme outliers.",
+      "distractors": {
+        "0": "Arithmetic mean is a mathematical average calculated from all values.",
+        "1": "Geometric mean is a mathematical average (nth root of the product) used for ratios/rates.",
+        "2": "Harmonic mean is a mathematical average (reciprocal mean) used for rates/speeds."
+      }
+      }
     ]
   },
   {
