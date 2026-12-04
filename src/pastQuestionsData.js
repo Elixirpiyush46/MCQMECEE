@@ -3611,6 +3611,1814 @@ const rawPyqSets = [
     ]
   },
   {
+    id: 'iom-2019',
+    board: 'IOM',
+    year: 2019,
+    label: 'IOM 2019',
+    questions: [
+     {
+      "id": "IOM2019-q1",
+      "subject": "Anatomy",
+      "stem": "Origin of microglia is:",
+      "options": [
+        "Ectoderm",
+        "Neuroectoderm",
+        "Mesenchyme",
+        "Neural Crest"
+      ],
+      "correctIndex": 2,
+      "explanation": "Microglia act as the resident macrophages of the central nervous system and arise from primitive mesodermal/mesenchymal yolk sac progenitors that migrate into the developing neural tube before vascularization completes.",
+      "distractors": {
+        "0": "Surface ectoderm forms epidermis and cutaneous appendages rather than CNS resident macrophages.",
+        "1": "Neuroectoderm differentiates into neurons, astrocytes, and oligodendrocytes rather than microglia.",
+        "3": "Neural crest gives rise to peripheral neurons, enteric ganglia, Schwann cells, and melanocytes rather than microglia."
+      }
+    },
+    {
+      "id": "IOM2019-q2",
+      "subject": "Anatomy",
+      "stem": "Which of the following is 3rd arch muscle?",
+      "options": [
+        "Stapedius",
+        "Stylohyoid",
+        "Stylopharyngeus",
+        "Cricothyroid"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stylopharyngeus is the only muscle derived from the third pharyngeal arch mesoderm and receives motor innervation from the glossopharyngeal nerve (CN IX) to elevate the pharynx and larynx during swallowing.",
+      "distractors": {
+        "0": "Stapedius develops from the second pharyngeal arch and is innervated by the facial nerve (CN VII).",
+        "1": "Stylohyoid develops from the second pharyngeal arch and is innervated by the facial nerve (CN VII).",
+        "3": "Cricothyroid develops from the fourth pharyngeal arch and is innervated by the external laryngeal branch of the vagus nerve."
+      }
+    },
+    {
+      "id": "IOM2019-q3",
+      "subject": "Anatomy",
+      "stem": "Which of the following structure is present in deep perineal pouch?",
+      "options": [
+        "Bulbospongiosus muscle",
+        "Sphincter urethrae",
+        "Anal sphincter",
+        "Vestibule"
+      ],
+      "correctIndex": 1,
+      "explanation": "The deep perineal pouch in the urogenital triangle houses the external urethral sphincter (sphincter urethrae), deep transverse perineal muscle, membranous urethra, and bulbourethral glands (or greater vestibular glands in females).",
+      "distractors": {
+        "0": "Bulbospongiosus lies superficially within the superficial perineal pouch.",
+        "2": "The external anal sphincter surrounds the anal canal in the anal triangle rather than the deep perineal pouch.",
+        "3": "The vaginal vestibule is a superficial cleft between the labia minora external to the perineal pouches."
+      }
+    },
+    {
+      "id": "IOM2019-q4",
+      "subject": "Anatomy",
+      "stem": "Which of the following passes through thoracic inlet?",
+      "options": [
+        "Azygos vein",
+        "Thoracic duct",
+        "Aorta",
+        "Sympathetic chain"
+      ],
+      "correctIndex": 1,
+      "explanation": "The thoracic duct ascends from the posterior mediastinum through the superior thoracic aperture (thoracic inlet) into the lower neck before curving laterally to empty near the left brachiocephalic/subclavian venous junction.",
+      "distractors": {
+        "0": "The azygos vein arches over the root of the right lung inside the thorax to join the superior vena cava rather than traversing the thoracic inlet.",
+        "2": "The aortic arch lies within the mediastinum below the thoracic inlet, sending its brachiocephalic, left common carotid, and left subclavian branches upward.",
+        "3": "The thoracic sympathetic trunk runs paravertebrally along the posterior thoracic wall rather than crossing the thoracic inlet."
+      }
+    },
+    {
+      "id": "IOM2019-q5",
+      "subject": "Anatomy",
+      "stem": "Stereocilia is present in:",
+      "options": [
+        "Trachea",
+        "Esophagus",
+        "Vas deferens",
+        "Seminiferous tubule"
+      ],
+      "correctIndex": 2,
+      "explanation": "Long, non-motile stereocilia (specialized actin-rich microvilli involved in fluid resorption and luminal sensing) line the pseudostratified columnar epithelium of the ductus (vas) deferens and epididymis.",
+      "distractors": {
+        "0": "The trachea is lined by pseudostratified ciliated columnar epithelium containing true motile cilia and goblet cells.",
+        "1": "The esophagus is lined by non-keratinized stratified squamous epithelium adapted for mechanical abrasion from food.",
+        "3": "Seminiferous tubules contain Sertoli cells and germ cells undergoing spermatogenesis rather than stereociliated columnar lining cells."
+      }
+    },
+    {
+      "id": "IOM2019-q6",
+      "subject": "Anatomy",
+      "stem": "Purkinje fiber is present in:",
+      "options": [
+        "Precentral gyrus",
+        "Post central gyrus",
+        "Cerebellum",
+        "Spinal cord"
+      ],
+      "correctIndex": 2,
+      "explanation": "In neuroanatomy/histology, cerebellar Purkinje cells form a single monolayer of large flask-shaped GABAergic neurons between the molecular and granular layers, serving as the sole output of the cerebellar cortex.",
+      "distractors": {
+        "0": "The precentral gyrus is the primary motor cortex containing giant Betz pyramidal neurons in layer V.",
+        "1": "The postcentral gyrus is the primary somatosensory cortex receiving thalamocortical sensory projections.",
+        "3": "The spinal cord contains motor neurons in the ventral horn and sensory interneurons in the dorsal horn."
+      }
+    },
+    {
+      "id": "IOM2019-q7",
+      "subject": "Physiology",
+      "stem": "AV nodal delay time is:",
+      "options": [
+        "0.09 s",
+        "0.13 s",
+        "0.8 s",
+        "0.5 s"
+      ],
+      "correctIndex": 0,
+      "explanation": "Slowed conduction through the atrioventricular (AV) node introduces an approximate 0.09-second delay (with total AV conduction time around 0.12–0.13 seconds including the AV bundle), allowing atrial contraction to complete ventricular filling before ventricular systole begins.",
+      "distractors": {
+        "1": "0.13 seconds reflects total AV conduction time across the AV node and AV bundle rather than the isolated AV nodal delay.",
+        "2": "0.8 seconds corresponds to one complete cardiac cycle at a resting heart rate of 75 beats/min.",
+        "3": "0.5 seconds is much longer than normal AV nodal conduction time or a normal PR interval."
+      }
+    },
+    {
+      "id": "IOM2019-q8",
+      "subject": "Physiology",
+      "stem": "In normal breathing oxygen consumption is less than 5%. What is the oxygen consumption in laborious breathing?",
+      "options": [
+        "10%",
+        "15%",
+        "30%",
+        "40%"
+      ],
+      "correctIndex": 2,
+      "explanation": "During quiet breathing, the work of breathing requires under 5% of total whole-body oxygen uptake, whereas heavy or laborious breathing markedly increases respiratory muscle work to roughly 30% or more of total oxygen consumption.",
+      "distractors": {
+        "0": "10% underestimates the sharp rise in respiratory oxygen demand during strenuous or labored ventilation.",
+        "1": "15% is below the ~30% proportion associated with laborious breathing.",
+        "3": "40% exceeds the standard 30% figure cited for laborious breathing."
+      }
+    },
+    {
+      "id": "IOM2019-q9",
+      "subject": "Physiology",
+      "stem": "In Acidosis, Hydrogen ion secretion is associated with:",
+      "options": [
+        "Potassium reabsorption",
+        "Sodium reabsorption",
+        "Bicarbonate reabsorption",
+        "Bicarbonate excretion"
+      ],
+      "correctIndex": 2,
+      "explanation": "Secreted H+ in the renal tubule combines with filtered HCO3- in the lumen to form H2CO3, which dissociates into CO2 and H2O; subsequent intracellular re-formation of HCO3- and transport into blood accomplishes net bicarbonate reabsorption and acid-base buffering.",
+      "distractors": {
+        "0": "Acidosis typically reduces renal potassium excretion rather than driving potassium reabsorption as the primary coupled event of H+ secretion.",
+        "1": "Although proximal Na+/H+ exchange links luminal Na+ uptake to H+ secretion, bicarbonate reclamation is the defining acid-base function of H+ secretion in acidosis.",
+        "3": "Acidosis stimulates bicarbonate conservation and generation rather than bicarbonate excretion."
+      }
+    },
+    {
+      "id": "IOM2019-q10",
+      "subject": "Physiology",
+      "stem": "Which of the following has longest lifespan?",
+      "options": [
+        "RBC",
+        "Memory T cells",
+        "Memory B cells",
+        "Platelets"
+      ],
+      "correctIndex": 1,
+      "explanation": "Memory T lymphocytes can persist in the body for years to decades, providing long-term cellular immunity and outliving mature red blood cells and platelets by a wide margin.",
+      "distractors": {
+        "0": "Mature erythrocytes circulate for roughly 100–120 days before splenic clearance.",
+        "2": "Memory B cells generally have shorter individual lifespans or rely on ongoing homeostatic/germinal center dynamics compared with long-lived memory T cells.",
+        "3": "Platelets circulate for approximately 7–10 days."
+      }
+    },
+    {
+      "id": "IOM2019-q11",
+      "subject": "Physiology",
+      "stem": "If a person is deprived of water for 24 hours which of the following changes is seen?",
+      "options": [
+        "Decrease in ADH",
+        "Increase in permeability of water in collecting duct",
+        "Increase in permeability of water in loop of henle",
+        "Increase in blood pressure"
+      ],
+      "correctIndex": 1,
+      "explanation": "Water deprivation raises plasma osmolality and stimulates posterior pituitary antidiuretic hormone (ADH/vasopressin) secretion, which increases aquaporin-2 water channels and water permeability in the renal collecting duct to conserve water.",
+      "distractors": {
+        "0": "Plasma hyperosmolality from water deprivation increases ADH release rather than decreasing it.",
+        "2": "The thin descending limb of the loop of Henle is already freely permeable to water, whereas ADH regulates collecting duct water permeability.",
+        "3": "24-hour water deprivation causes mild volume/osmotic stress rather than sustained blood pressure elevation."
+      }
+    },
+    {
+      "id": "IOM2019-q12",
+      "subject": "Physiology",
+      "stem": "In aerobic condition during exercise, which of the following organ receive constant blood supply?",
+      "options": [
+        "Brain",
+        "Liver",
+        "Heart",
+        "Kidney"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cerebral blood flow stays relatively constant during aerobic exercise due to tight cerebrovascular autoregulation, protecting brain perfusion despite systemic blood redistribution toward exercising skeletal muscles.",
+      "distractors": {
+        "1": "Hepatic and splanchnic blood flow decreases during exercise via sympathetic vasoconstriction.",
+        "2": "Coronary blood flow increases substantially during exercise to meet higher myocardial oxygen demand.",
+        "3": "Renal blood flow decreases during exercise as blood is diverted to active skeletal muscle."
+      }
+    },
+    {
+      "id": "IOM2019-q13",
+      "subject": "Physiology",
+      "stem": "A hormone release from a cell of one tissue acts upon the other cell of same tissue. This regulation is:",
+      "options": [
+        "Autocrine",
+        "Paracrine",
+        "Holocrine",
+        "Endocrine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Paracrine signaling involves a cell releasing a chemical messenger into the local extracellular space to act on neighboring cells within the same or adjacent tissue without systemic circulation.",
+      "distractors": {
+        "0": "Autocrine signaling acts back on the same cell that secreted the messenger.",
+        "2": "Holocrine secretion describes a glandular release mechanism in which the entire cell disintegrates to release its product.",
+        "3": "Endocrine signaling delivers hormones through the bloodstream to distant target organs."
+      }
+    },
+    {
+      "id": "IOM2019-q14",
+      "subject": "Physiology",
+      "stem": "Increase in magnitude of action potential overshoot is due to:",
+      "options": [
+        "Increase in intracellular sodium",
+        "Increase in extracellular potassium",
+        "Increase in diameter of nerve fiber",
+        "Increase in stimulus"
+      ],
+      "correctIndex": 0,
+      "explanation": "Action potential overshoot reflects sodium influx during rapid depolarization, governed by the sodium equilibrium potential across the excitable membrane.",
+      "distractors": {
+        "1": "Elevated extracellular potassium primarily depolarizes the resting membrane potential rather than directly driving overshoot magnitude.",
+        "2": "Larger axon diameter lowers internal axial resistance to speed action potential propagation rather than altering peak overshoot voltage.",
+        "3": "Once threshold is reached, action potential amplitude follows the all-or-none principle and does not scale with suprathreshold stimulus strength."
+      }
+    },
+    {
+      "id": "IOM2019-q15",
+      "subject": "Pharmacology",
+      "stem": "Strong coffee intake causes:",
+      "options": [
+        "Increase action of epinephrine",
+        "Increase release of Noradrenaline",
+        "Release of prostaglandin",
+        "Release of Glucagon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Caffeine antagonizes adenosine receptors and inhibits phosphodiesterase, elevating intracellular cAMP and potentiating catecholamine/epinephrine signaling and lipolytic/metabolic responses.",
+      "distractors": {
+        "1": "Increased norepinephrine release is not the primary mechanism highlighted here compared with enhanced epinephrine action.",
+        "2": "Caffeine does not act primarily by stimulating prostaglandin release.",
+        "3": "Glucagon release is not the main effect produced by coffee intake."
+      }
+    },
+    {
+      "id": "IOM2019-q16",
+      "subject": "Pathology",
+      "stem": "Which of the following is also known as wear and tear pigment?",
+      "options": [
+        "Melanin",
+        "Albumin",
+        "Lipofuscin",
+        "Hemosiderin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lipofuscin is an insoluble yellowish-brown pigment formed by lipid peroxidation and protein oxidation that accumulates in aging or injured long-lived cells (such as cardiomyocytes and neurons), making it known as 'wear-and-tear pigment.'",
+      "distractors": {
+        "0": "Melanin is a brown-black pigment produced by melanocytes to absorb UV radiation.",
+        "1": "Albumin is a circulating plasma protein responsible for maintaining colloid oncotic pressure, not a wear-and-tear pigment.",
+        "3": "Hemosiderin is a golden-brown iron-storage pigment derived from hemoglobin breakdown."
+      }
+    },
+    {
+      "id": "IOM2019-q17",
+      "subject": "Biochemistry",
+      "stem": "Inhibitor of lipoprotein lipase in adipocyte is:",
+      "options": [
+        "Insulin",
+        "Glucagon",
+        "Glucose 6 phosphate",
+        "Ketone bodies"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adipose tissue lipoprotein lipase (LPL) hydrolyzes circulating triglycerides for fatty acid uptake and storage; glucagon and catabolic hormones oppose storage and inhibit adipose LPL activity.",
+      "distractors": {
+        "0": "Insulin induces and activates adipose lipoprotein lipase to promote triglyceride storage.",
+        "2": "Glucose-6-phosphate is an intracellular metabolic intermediate rather than the classic hormonal inhibitor of adipose LPL.",
+        "3": "Ketone bodies serve as extrahepatic energy substrates during fasting rather than acting as the primary inhibitor of adipose LPL."
+      }
+    },
+    {
+      "id": "IOM2019-q18",
+      "subject": "Biochemistry",
+      "stem": "A man is starving for last 4 days. Random blood sugar is done. What is the next test?",
+      "options": [
+        "Fouchet test",
+        "Benedict test",
+        "Rothera test",
+        "Fehling's test"
+      ],
+      "correctIndex": 2,
+      "explanation": "Prolonged starvation over several days shifts metabolism toward fat mobilization and ketogenesis, producing acetoacetate and acetone that can be detected in urine via Rothera's nitroprusside test.",
+      "distractors": {
+        "0": "Fouchet's test detects bilirubin in urine rather than starvation ketosis.",
+        "1": "Benedict's test detects reducing sugars such as glucose rather than ketone bodies.",
+        "3": "Fehling's test detects reducing sugars rather than urinary ketones."
+      }
+    },
+    {
+      "id": "IOM2019-q19",
+      "subject": "Pharmacology",
+      "stem": "Which of the following is caused by digoxin toxicity?",
+      "options": [
+        "Atrial fibrillation",
+        "Atrial flutter",
+        "Bidirectional VT",
+        "Mobitz Type II AV block"
+      ],
+      "correctIndex": 2,
+      "explanation": "Digoxin inhibits Na+/K+-ATPase, leading to intracellular calcium overload and delayed afterdepolarizations that classically produce bidirectional ventricular tachycardia alongside premature ventricular beats and conduction disturbances.",
+      "distractors": {
+        "0": "Atrial fibrillation is a common clinical indication for digoxin rate control rather than a hallmark arrhythmia of toxicity.",
+        "1": "Atrial flutter is not the classic arrhythmia induced by digoxin toxicity.",
+        "3": "Mobitz type II second-degree AV block is an infranodal conduction abnormality rather than the classic digoxin toxicity arrhythmia."
+      }
+    },
+    {
+      "id": "IOM2019-q20",
+      "subject": "Pharmacology",
+      "stem": "Commonest side effect of loop diuretics is:",
+      "options": [
+        "Hyponatremia",
+        "Hypotension",
+        "Hypokalemia",
+        "Hypomagnesemia"
+      ],
+      "correctIndex": 2,
+      "explanation": "By blocking the Na+-K+-2Cl- cotransporter in the thick ascending limb of Henle, loop diuretics increase sodium and water delivery to the distal nephron and enhance potassium excretion, making hypokalemia their most common electrolyte adverse effect.",
+      "distractors": {
+        "0": "Hyponatremia can occur, particularly with thiazide diuretics, but hypokalemia is the classic most common side effect of loop diuretics.",
+        "1": "Hypotension occurs with marked volume depletion or rapid diuresis rather than being the routine commonest adverse effect.",
+        "3": "Hypomagnesemia can result from impaired Mg2+ reabsorption in the thick ascending limb, but hypokalemia is more commonly cited as the leading side effect."
+      }
+    },
+    {
+      "id": "IOM2019-q21",
+      "subject": "Pharmacology",
+      "stem": "Interferon alpha given in hepatitis C virus infection works by:",
+      "options": [
+        "Inhibiting viral polymerase",
+        "Disrupting viral DNA replication",
+        "Developing antiviral property in cells",
+        "Disintegrating viral genome"
+      ],
+      "correctIndex": 2,
+      "explanation": "Interferon alpha binds host cell receptors and activates JAK-STAT signaling to upregulate antiviral proteins (such as protein kinase R, 2',5'-oligoadenylate synthetase, and RNase L), inducing a cellular antiviral state that restricts viral replication.",
+      "distractors": {
+        "0": "Direct-acting antiviral agents inhibit the HCV NS5B RNA-dependent RNA polymerase rather than interferon alpha itself.",
+        "1": "Hepatitis C virus has a single-stranded RNA genome rather than a DNA genome, and interferon acts by inducing host antiviral defenses.",
+        "3": "Interferon alpha does not directly break apart intact viral genomes."
+      }
+    },
+    {
+      "id": "IOM2019-q22",
+      "subject": "Internal Medicine",
+      "stem": "Which of the following decreases potassium level earliest?",
+      "options": [
+        "Calcium gluconate",
+        "Insulin and Glucose",
+        "Binding resins",
+        "Bicarbonate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Insulin stimulates Na+/K+-ATPase pumps in skeletal muscle and liver, driving extracellular potassium into cells within 15–30 minutes (with glucose co-administered to prevent hypoglycemia) to lower serum K+ rapidly.",
+      "distractors": {
+        "0": "Calcium gluconate stabilizes myocardial excitability within minutes to protect against arrhythmias, without shifting K+ into cells or lowering serum K+.",
+        "2": "Potassium-binding resins act gradually in the gut over hours to days to eliminate potassium from the body.",
+        "3": "Sodium bicarbonate has a slower and less consistent potassium-shifting effect than insulin plus glucose."
+      }
+    },
+    {
+      "id": "IOM2019-q23",
+      "subject": "Pharmacology",
+      "stem": "Which of the drug requires therapeutic monitoring?",
+      "options": [
+        "Diazepam",
+        "Lithium carbonate",
+        "Desipramine",
+        "Penicillin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lithium has a narrow therapeutic index and is excreted almost entirely by the kidneys, so serum levels must be monitored regularly to maintain efficacy and avoid neurotoxicity, tremor, or renal/thyroid toxicity.",
+      "distractors": {
+        "0": "Diazepam is titrated clinically based on sedative, anxiolytic, or anticonvulsant response rather than routine serum level monitoring.",
+        "2": "Desipramine is not routinely monitored in standard clinical care like lithium.",
+        "3": "Penicillins have a wide therapeutic margin in normal renal function and do not require routine therapeutic drug monitoring."
+      }
+    },
+    {
+      "id": "IOM2019-q24",
+      "subject": "Pharmacology",
+      "stem": "Which of the following is safe in pregnancy?",
+      "options": [
+        "Propylthiouracil",
+        "Methotrexate",
+        "Warfarin",
+        "Tetracycline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Propylthiouracil (PTU) is the preferred antithyroid medication during the first trimester of pregnancy because methimazole carries a higher association with specific congenital malformations and aplasia cutis.",
+      "distractors": {
+        "1": "Methotrexate inhibits dihydrofolate reductase and is strongly teratogenic and abortifacient, making it contraindicated in pregnancy.",
+        "2": "Warfarin crosses the placenta and can cause fetal hemorrhage as well as warfarin embryopathy (nasal hypoplasia and stippled epiphyses).",
+        "3": "Tetracyclines chelate calcium in developing bone and teeth, causing permanent yellow-brown tooth discoloration and enamel hypoplasia."
+      }
+    },
+    {
+      "id": "IOM2019-q25",
+      "subject": "Pharmacology",
+      "stem": "Hyperuricemia is cause by:",
+      "options": [
+        "Isoniazide",
+        "Pyrizinamide",
+        "Rifampicin",
+        "Ethambutol"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pyrazinamide and its metabolite pyrazinoic acid inhibit renal tubular secretion of uric acid, frequently elevating serum uric acid levels and occasionally precipitating arthralgia or gout flares.",
+      "distractors": {
+        "0": "Isoniazid is characteristically associated with peripheral neuropathy and hepatotoxicity rather than hyperuricemia.",
+        "2": "Rifampicin is associated with hepatotoxicity, orange discoloration of secretions, and hepatic enzyme induction rather than classic hyperuricemia.",
+        "3": "Ethambutol is primarily linked to retrobulbar optic neuritis rather than being the classic hyperuricemic antitubercular agent."
+      }
+    },
+    {
+      "id": "IOM2019-q26",
+      "subject": "Pharmacology",
+      "stem": "Dopamine causes increase in Blood pressure in high dose by acting on:",
+      "options": [
+        "Alpha 1 receptor",
+        "Beta 1 receptor",
+        "Beta 2 receptor",
+        "Alpha 2 receptor"
+      ],
+      "correctIndex": 0,
+      "explanation": "At high infusion doses, dopamine predominantly stimulates peripheral vascular alpha-1 adrenergic receptors, inducing systemic arterial and venous vasoconstriction that elevates blood pressure.",
+      "distractors": {
+        "1": "Beta-1 adrenergic stimulation predominates at moderate doses to increase myocardial contractility and heart rate.",
+        "2": "Beta-2 adrenergic receptors promote vasodilation in specific vascular beds rather than causing high-dose pressor vasoconstriction.",
+        "3": "Presynaptic alpha-2 receptors generally inhibit sympathetic norepinephrine release rather than mediating high-dose arterial vasoconstriction."
+      }
+    },
+    {
+      "id": "IOM2019-q27",
+      "subject": "Pathology",
+      "stem": "In chronic granulomatous disease:",
+      "options": [
+        "Microbicidal activity is reduced",
+        "Phagolysosome formation is diminished",
+        "B cells are activated",
+        "Macrophage activity is reduced"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic granulomatous disease stems from genetic defects in the phagocyte NADPH oxidase complex, preventing the respiratory burst and superoxide/reactive oxygen species generation required for effective intracellular killing of catalase-positive organisms.",
+      "distractors": {
+        "1": "Chemotaxis, engulfment, and phagolysosome fusion remain intact; the defect lies in oxidative microbicidal killing.",
+        "2": "B-cell activation is not the primary abnormality in chronic granulomatous disease.",
+        "3": "Macrophages still phagocytose microbes, with the specific impairment being reduced microbicidal killing."
+      }
+    },
+    {
+      "id": "IOM2019-q28",
+      "subject": "Pathology",
+      "stem": "Prostaglandins produced during inflammation is formed by:",
+      "options": [
+        "Mast Cells",
+        "Endothelium",
+        "Macrophages",
+        "T cells"
+      ],
+      "correctIndex": 0,
+      "explanation": "During acute inflammation, membrane phospholipids release arachidonic acid via phospholipase A2 for conversion through cyclooxygenase (COX) pathways into prostaglandins that mediate vasodilation, edema, and pain sensitization.",
+      "distractors": {
+        "1": "Vascular endothelium primarily generates prostacyclin (PGI2) and nitric oxide to regulate vascular tone and platelet aggregation.",
+        "2": "Macrophages also synthesize eicosanoids during tissue inflammation.",
+        "3": "T lymphocytes mediate adaptive cellular immunity rather than serving as the primary acute inflammatory prostaglandin source here."
+      }
+    },
+    {
+      "id": "IOM2019-q29",
+      "subject": "Microbiology",
+      "stem": "Naive T cell is mostly activated by?",
+      "options": [
+        "Mature dendritic cell",
+        "Macrophage",
+        "B cells",
+        "Antigen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mature dendritic cells migrate to secondary lymphoid organs with high surface density of peptide-MHC complexes and costimulatory ligands (CD80/CD86), making them the principal antigen-presenting cells that prime naive T cells.",
+      "distractors": {
+        "1": "Macrophages primarily present antigen to already-activated/effector T cells at sites of infection or inflammation.",
+        "2": "B cells present processed antigen mainly to helper T cells to receive T-cell help for antibody class switching and affinity maturation.",
+        "3": "Soluble or unprocessed antigen alone cannot properly prime naive T cells without MHC presentation and costimulatory signaling."
+      }
+    },
+    {
+      "id": "IOM2019-q30",
+      "subject": "Microbiology",
+      "stem": "Enterococcus faecalis is intrinsically resistant to:",
+      "options": [
+        "Amoxicillin",
+        "Cephalosporin",
+        "Vancomycin",
+        "Ciprofloxacin"
+      ],
+      "correctIndex": 1,
+      "explanation": "Enterococcus faecalis possesses intrinsic resistance to cephalosporins due to low-affinity penicillin-binding proteins and cell wall characteristics that prevent effective cephalosporin binding/killing.",
+      "distractors": {
+        "0": "Amoxicillin generally maintains activity against many E. faecalis isolates.",
+        "2": "Resistance to vancomycin (VRE) is acquired via van gene clusters rather than being a universal intrinsic property of all E. faecalis.",
+        "3": "Fluoroquinolone resistance such as ciprofloxacin resistance is acquired rather than universally intrinsic."
+      }
+    },
+    {
+      "id": "IOM2019-q31",
+      "subject": "Microbiology",
+      "stem": "Child presented with dog bite. Gram negative bacteria seen in the wound is:",
+      "options": [
+        "Pasteurellamultocida",
+        "BrucellaCanis",
+        "Pseudomonas",
+        "Klebsiella"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pasteurella multocida is a small, facultatively anaerobic Gram-negative coccobacillus present in the upper respiratory/oral tract of dogs and cats, frequently causing rapidly progressive soft-tissue infection after animal bites.",
+      "distractors": {
+        "1": "Brucella canis causes canine brucellosis (systemic/reproductive infection) rather than being the classic acute dog-bite wound pathogen.",
+        "2": "Pseudomonas aeruginosa is an environmental/nosocomial Gram-negative rod rather than a classic primary dog-bite wound organism.",
+        "3": "Klebsiella species are enteric Gram-negative bacilli rather than the characteristic dog-bite wound pathogen."
+      }
+    },
+    {
+      "id": "IOM2019-q32",
+      "subject": "Microbiology",
+      "stem": "Motility of Giardia lamblia is:",
+      "options": [
+        "Falling leaf like",
+        "Gliding",
+        "Tumbling",
+        "Lashing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Flagellated trophozoites of Giardia duodenalis (lamblia) exhibit a characteristic 'falling leaf' motility in wet mounts as they move through intestinal mucus.",
+      "distractors": {
+        "1": "Gliding motility is characteristic of apicomplexan parasites such as Toxoplasma or Plasmodium stages.",
+        "2": "Tumbling motility is classically described in bacteria such as Listeria monocytogenes.",
+        "3": "Lashing is not the standard descriptive term for Giardia trophozoite locomotion."
+      }
+    },
+    {
+      "id": "IOM2019-q33",
+      "subject": "Forensic Medicine",
+      "stem": "Adipocere formation is seen in:",
+      "options": [
+        "Damp environment",
+        "Under water",
+        "Buried body with moist air flowing",
+        "Buried body with hot air flowing"
+      ],
+      "correctIndex": 0,
+      "explanation": "Adipocere (saponification/grave wax) forms when body fat undergoes hydrolysis and hydrogenation into saturated fatty acids in damp, wet, or moisture-retaining environments that inhibit ordinary bacterial putrefaction.",
+      "distractors": {
+        "1": "Submersion can contribute to moisture, but a damp environment is the broader condition specified here.",
+        "2": "Moving moist air is not the phrasing specified for adipocere formation here.",
+        "3": "Hot, dry, or circulating air promotes desiccation and mummification rather than adipocere formation."
+      }
+    },
+    {
+      "id": "IOM2019-q34",
+      "subject": "Internal Medicine",
+      "stem": "Child Pugh Score of Grade C is:",
+      "options": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Child-Turcotte-Pugh classification scores hepatic reserve from 5 to 15 across bilirubin, albumin, INR/PT, ascites, and encephalopathy: Grade A is 5–6, Grade B is 7–9, and Grade C (severe decompensation) is 10–15, making 11 Grade C.",
+      "distractors": {
+        "0": "A score of 5 falls within Child-Pugh Grade A (well-compensated cirrhosis).",
+        "1": "A score of 7 falls within Child-Pugh Grade B.",
+        "2": "A score of 9 falls within Child-Pugh Grade B."
+      }
+    },
+    {
+      "id": "IOM2019-q35",
+      "subject": "Internal Medicine",
+      "stem": "4 year old child presented with ischemic stroke. Gaze is fixed to left side. There is paralysis of face, upper limb and aphasia. Which is the artery involved?",
+      "options": [
+        "Middle cerebral artery",
+        "Anterior cerebral artery",
+        "Posterior cerebral artery",
+        "Basilar Artery"
+      ],
+      "correctIndex": 0,
+      "explanation": "Middle cerebral artery (MCA) territory ischemia classically produces contralateral face and arm weakness, conjugate gaze deviation toward the side of the frontal/hemispheric lesion, and aphasia when the language-dominant hemisphere is affected.",
+      "distractors": {
+        "1": "Anterior cerebral artery strokes predominantly cause contralateral lower-limb weakness and executive/frontal changes rather than face/arm paralysis with aphasia.",
+        "2": "Posterior cerebral artery strokes primarily affect the occipital cortex and thalamus/midbrain, causing contralateral homonymous hemianopia with macular sparing rather than aphasia with face/arm weakness.",
+        "3": "Basilar artery occlusion affects the brainstem and cerebellum, typically causing cranial nerve deficits, ataxia, dysarthria, or impaired consciousness rather than isolated hemispheric aphasia with face/arm weakness."
+      }
+    },
+    {
+      "id": "IOM2019-q36",
+      "subject": "Surgery",
+      "stem": "A man is planned for splenectomy after 1 month. Which vaccine should be given?",
+      "options": [
+        "Meningococcal",
+        "Pneumococcal",
+        "Influenza",
+        "Varicella"
+      ],
+      "correctIndex": 1,
+      "explanation": "Splenectomy impairs clearance of encapsulated bacteria and opsonized pathogens, so pneumococcal vaccination (alongside meningococcal and Haemophilus influenzae type b vaccines) is recommended prior to elective splenectomy.",
+      "distractors": {
+        "0": "Meningococcal immunization is also important in asplenia, though pneumococcal vaccination is the specific encapsulated vaccine indicated here.",
+        "2": "Influenza vaccination is given annually for general respiratory protection rather than targeting post-splenectomy encapsulated bacterial sepsis.",
+        "3": "Varicella vaccine is a live-attenuated virus vaccine not specific to post-splenectomy encapsulated organism prophylaxis."
+      }
+    },
+    {
+      "id": "IOM2019-q37",
+      "subject": "Internal Medicine",
+      "stem": "Pauci immune rapidly progressive glomerulonephritis is:",
+      "options": [
+        "Good pasture's Syndrome",
+        "Microscopic Polyangiitis",
+        "IgA Nephropathy",
+        "Churgg Strauss syndrome"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pauci-immune crescentic glomerulonephritis shows necrotizing/crescentic glomerular injury with scant or absent immunofluorescence staining for immune complexes or immunoglobulins, classically occurring in ANCA-associated small-vessel vasculitides such as microscopic polyangiitis.",
+      "distractors": {
+        "0": "Goodpasture syndrome (anti-GBM disease) displays characteristic linear IgG deposition along glomerular and alveolar basement membranes rather than pauci-immune staining.",
+        "2": "IgA nephropathy is characterized by prominent mesangial IgA immune complex deposition.",
+        "3": "Eosinophilic granulomatosis with polyangiitis (Churg-Strauss) is associated with asthma and eosinophilia, whereas microscopic polyangiitis is the classic pauci-immune RPGN prototype here."
+      }
+    },
+    {
+      "id": "IOM2019-q38",
+      "subject": "Internal Medicine",
+      "stem": "A man could not sleep due to repeated periorbital headache lasting for few hours. He has rhinorrhea and lacrimation. Vitals are within normal limit. What is the diagnosis?",
+      "options": [
+        "Cluster Headache",
+        "Giant cell arteritis",
+        "Subarachnoid hemorrhage",
+        "Tension type headache"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cluster headache causes recurrent bouts of severe unilateral periorbital or temporal pain accompanied by ipsilateral cranial autonomic symptoms—such as lacrimation and rhinorrhea—and often wakes patients from sleep.",
+      "distractors": {
+        "1": "Giant cell arteritis typically occurs in patients over 50 with temporal artery tenderness, jaw claudication, or polymyalgia rheumatica rather than brief nocturnal autonomic bouts.",
+        "2": "Subarachnoid hemorrhage presents acutely with a sudden severe 'thunderclap' headache and meningeal irritation rather than recurrent brief episodes with normal vitals.",
+        "3": "Tension-type headache is typically bilateral, dull or pressing, and lacks prominent ipsilateral tearing and nasal congestion."
+      }
+    },
+    {
+      "id": "IOM2019-q39",
+      "subject": "Internal Medicine",
+      "stem": "Which of the following nerve palsy is seen in weber syndrome?",
+      "options": [
+        "Optic nerve",
+        "Occulomotor nerve",
+        "Trigeminal nerve",
+        "Facial Nerve"
+      ],
+      "correctIndex": 1,
+      "explanation": "Weber syndrome is a midbrain stroke syndrome affecting the exiting oculomotor nerve (CN III) fibers and the crus cerebri, causing ipsilateral oculomotor nerve palsy (ptosis and abducted/depressed eye) with contralateral hemiparesis.",
+      "distractors": {
+        "0": "The optic nerve (CN II) is not the cranial nerve injured in ventral midbrain Weber syndrome.",
+        "2": "The trigeminal nerve (CN V) is associated primarily with the pons rather than Weber syndrome.",
+        "3": "The facial nerve (CN VII) originates at the pontomedullary junction rather than causing Weber syndrome."
+      }
+    },
+    {
+      "id": "IOM2019-q40",
+      "subject": "Internal Medicine",
+      "stem": "Lady presented with cough for 4 months with bilateral hilar lymphadenopathy and normal looking lung parenchyma in chest x ray. Which of the following is the cause?",
+      "options": [
+        "Tuberculosis",
+        "Bronchitis",
+        "Sarcoidosis",
+        "Metastasis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bilateral symmetric hilar lymphadenopathy with clear or normal-appearing lung parenchyma on chest radiography is the classic radiographic presentation of Stage I sarcoidosis.",
+      "distractors": {
+        "0": "Tuberculosis typically causes upper-lobe infiltrates, cavitation, or unilateral hilar/mediastinal adenopathy rather than symmetric bilateral hilar nodes with clear lung fields.",
+        "1": "Bronchitis involves airway inflammation without symmetric bilateral hilar lymphadenopathy as its hallmark.",
+        "3": "Pulmonary metastasis usually presents as multiple parenchymal nodules or masses rather than isolated bilateral hilar adenopathy with normal lung parenchyma."
+      }
+    },
+    {
+      "id": "IOM2019-q41",
+      "subject": "Pathology",
+      "stem": "Which of the following is acute phase reactant in Anemia of Chronic disease?",
+      "options": [
+        "Iron",
+        "Hepcidin",
+        "Albumin",
+        "CRP"
+      ],
+      "correctIndex": 1,
+      "explanation": "In anemia of chronic disease (anemia of inflammation), pro-inflammatory cytokines such as IL-6 stimulate hepatic production of hepcidin, which degrades ferroportin to trap iron in macrophages and enterocytes and restrict erythropoiesis.",
+      "distractors": {
+        "0": "Serum iron levels fall during inflammation due to iron sequestration rather than acting as the inducing acute-phase reactant.",
+        "2": "Albumin is a negative acute-phase reactant whose plasma concentration decreases during systemic inflammation.",
+        "3": "Although C-reactive protein rises as a general marker of inflammation, hepcidin directly drives the iron restriction of anemia of chronic disease."
+      }
+    },
+    {
+      "id": "IOM2019-q42",
+      "subject": "Internal Medicine",
+      "stem": "Zika virus is associated with:",
+      "options": [
+        "Guillain Barre syndrome",
+        "Poliomyelitis",
+        "Transverse myelitis",
+        "Motor Neuron disease"
+      ],
+      "correctIndex": 0,
+      "explanation": "Zika virus infection is a recognized trigger for post-infectious Guillain-Barré syndrome (acute immune-mediated polyneuropathy) and can also cause congenital microcephaly following intrauterine infection.",
+      "distractors": {
+        "1": "Poliomyelitis is caused by polioviruses targeting anterior horn motor neurons.",
+        "2": "Transverse myelitis is not the primary neurologic syndrome classically linked to Zika virus compared with Guillain-Barré syndrome.",
+        "3": "Motor neuron disease is a progressive neurodegenerative disorder unrelated to Zika virus."
+      }
+    },
+    {
+      "id": "IOM2019-q43",
+      "subject": "Surgery",
+      "stem": "Ventricular fibrillation in commotio cordis is due to:",
+      "options": [
+        "Blunt chest trauma",
+        "Hypomagnesemia",
+        "Myocardial infarction",
+        "Hypokalemia"
+      ],
+      "correctIndex": 0,
+      "explanation": "Commotio cordis occurs when a blunt impact to the chest wall over the heart coincides with a narrow vulnerable period of ventricular repolarization, triggering ventricular fibrillation in an otherwise structurally normal heart.",
+      "distractors": {
+        "1": "Hypomagnesemia is an electrolyte disturbance linked to arrhythmias such as torsades de pointes rather than blunt precordial impact commotio cordis.",
+        "2": "Myocardial infarction involves coronary occlusion and myocardial ischemia/necrosis rather than blunt chest impact on a normal heart.",
+        "3": "Hypokalemia alters cardiac repolarization and excitability biochemically rather than representing commotio cordis."
+      }
+    },
+    {
+      "id": "IOM2019-q44",
+      "subject": "Internal Medicine",
+      "stem": "Wilsons disease is confirmed by:",
+      "options": [
+        "Elevated 24 hour serum Ceruloplasmin",
+        "Elevated serum copper",
+        "Anti Liver Kidney 1 antibody",
+        "IgG antibody"
+      ],
+      "correctIndex": 1,
+      "explanation": "Wilson disease impairs biliary copper excretion and ceruloplasmin synthesis/incorporation, leading to copper accumulation with elevated free (non-ceruloplasmin) serum copper and increased 24-hour urinary copper excretion.",
+      "distractors": {
+        "0": "Serum ceruloplasmin is typically decreased (low), not elevated, in Wilson disease.",
+        "2": "Anti-liver-kidney microsomal type 1 (anti-LKM1) antibodies are associated with type 2 autoimmune hepatitis.",
+        "3": "Elevated IgG antibodies are associated with autoimmune hepatitis and polyclonal gammopathies rather than Wilson disease."
+      }
+    },
+    {
+      "id": "IOM2019-q45",
+      "subject": "Surgery",
+      "stem": "Renal tissue is rejected right after the vessels are anastomosed intraoperatively. This is an example of:",
+      "options": [
+        "Acute rejection",
+        "Hyperacute rejection",
+        "Chronic rejection",
+        "Subacute rejection"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hyperacute rejection occurs immediately or within minutes to hours of revascularization when preformed recipient antibodies bind donor endothelial antigens, activating complement and causing widespread microvascular thrombosis and graft necrosis.",
+      "distractors": {
+        "0": "Acute rejection typically develops over days to weeks (or later) via cellular and/or humoral immune responses after graft perfusion is established.",
+        "2": "Chronic rejection develops gradually over months to years with fibrosis and vascular intimal thickening.",
+        "3": "Subacute rejection is not one of the standard hyperacute, acute, and chronic transplant rejection categories."
+      }
+    },
+    {
+      "id": "IOM2019-q46",
+      "subject": "Surgery",
+      "stem": "8 year old boy, 12 kg in body weight has sustained burn injury in 15% of total body surface area. What is the maintenance fluid required?",
+      "options": [
+        "720 ml crystalloid in 24 hours",
+        "720 ml colloid in 24 hours",
+        "720 ml crystalloid in 8 hours",
+        "360 ml colloid in 8 hours"
+      ],
+      "correctIndex": 0,
+      "explanation": "Using the Parkland fluid calculation (4 mL x body weight in kg x %TBSA), 4 x 12 x 15 equals 720 mL of crystalloid over 24 hours.",
+      "distractors": {
+        "1": "Initial burn fluid calculation uses isotonic crystalloid rather than 720 mL of colloid over 24 hours.",
+        "2": "720 mL is the total 24-hour calculated volume rather than the volume infused within the first 8 hours.",
+        "3": "360 mL colloid over 8 hours does not match the 720 mL 24-hour crystalloid calculation."
+      }
+    },
+    {
+      "id": "IOM2019-q47",
+      "subject": "Surgery",
+      "stem": "On colonoscopy, polyps are found. To confirm Peutzjeghers syndrome we need to:",
+      "options": [
+        "Evaluate lips and perianal skin",
+        "Evaluate anal mucosa",
+        "Perform CT",
+        "Perform Barium Enema"
+      ],
+      "correctIndex": 0,
+      "explanation": "Peutz-Jeghers syndrome is characterized clinically by hamartomatous gastrointestinal polyps together with mucocutaneous hyperpigmented macules on the lips, oral mucosa, and perianal or digital skin.",
+      "distractors": {
+        "1": "Inspecting the anal mucosa alone does not capture the classic lip and perianal mucocutaneous pigmentation.",
+        "2": "CT imaging alone does not confirm the characteristic mucocutaneous pigmentation or polyp histology of Peutz-Jeghers syndrome.",
+        "3": "Barium enema evaluates colonic lumen/polyps radiographically rather than establishing the clinical mucocutaneous hallmark."
+      }
+    },
+    {
+      "id": "IOM2019-q48",
+      "subject": "Internal Medicine",
+      "stem": "Ionotropes of choice in septic shock is:",
+      "options": [
+        "Dopamine",
+        "Dobutamine",
+        "Noradrenaline",
+        "Vasopressin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Norepinephrine (noradrenaline) is the first-line vasopressor recommended in septic shock to increase systemic vascular resistance and restore mean arterial pressure after fluid resuscitation.",
+      "distractors": {
+        "0": "Dopamine is not recommended as first-line therapy in septic shock due to higher arrhythmia risk and inferior safety profile compared with norepinephrine.",
+        "1": "Dobutamine is an inotrope used when myocardial dysfunction/low cardiac output persists despite adequate volume and vasopressor support, rather than the primary first-line agent.",
+        "3": "Vasopressin is used as a second-line agent added to norepinephrine rather than as initial monotherapy."
+      }
+    },
+    {
+      "id": "IOM2019-q49",
+      "subject": "Internal Medicine",
+      "stem": "Renal artery stenosis is not caused by:",
+      "options": [
+        "Takayasu's Arteritis",
+        "Atherosclerosis",
+        "Polyarteritisnodosa",
+        "Fibromuscular dysplasia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Atherosclerosis, fibromuscular dysplasia, and Takayasu arteritis are recognized causes of renal artery narrowing, whereas polyarteritis nodosa is a medium-vessel necrotizing vasculitis that causes renal microaneurysms and parenchymal infarctions rather than classic renal artery stenosis.",
+      "distractors": {
+        "0": "Takayasu arteritis is a large-vessel vasculitis that can narrow the aorta and renal arteries.",
+        "1": "Atherosclerosis is the most common cause of renal artery stenosis overall.",
+        "3": "Fibromuscular dysplasia is a well-established cause of renal artery stenosis, especially in younger women."
+      }
+    },
+    {
+      "id": "IOM2019-q50",
+      "subject": "Orthopedics",
+      "stem": "Head of Talus is supported in foot by:",
+      "options": [
+        "Deltoid ligament",
+        "Spring ligament",
+        "Short Plantar ligament",
+        "Long Plantar ligament"
+      ],
+      "correctIndex": 1,
+      "explanation": "The plantar calcaneonavicular (spring) ligament spans from the sustentaculum tali of the calcaneus to the navicular bone, directly supporting the head of the talus and sustaining the medial longitudinal arch.",
+      "distractors": {
+        "0": "The deltoid ligament is the strong medial collateral ligament of the ankle joint.",
+        "2": "The short plantar ligament lies deep to the long plantar ligament and supports the calcaneocuboid joint.",
+        "3": "The long plantar ligament spans from the calcaneus to the cuboid and metatarsal bases to support the lateral longitudinal arch."
+      }
+    },
+    {
+      "id": "IOM2019-q51",
+      "subject": "Surgery",
+      "stem": "In which of the following breast surgery sentinel node biopsy is done:",
+      "options": [
+        "Patey's Operation",
+        "Modified radical mastectomy",
+        "Conservative breast surgery",
+        "Halsted Mastectomy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sentinel lymph node biopsy is commonly performed during breast-conserving surgery (lumpectomy/partial mastectomy) in clinically node-negative early breast cancer to stage the axilla while avoiding routine full axillary dissection if negative.",
+      "distractors": {
+        "0": "Patey's operation is a modified radical mastectomy procedure involving axillary clearance and pectoralis minor excision/retraction.",
+        "1": "Modified radical mastectomy removes the breast and performs axillary lymph node dissection.",
+        "3": "Halsted radical mastectomy is an extensive en bloc resection of the breast, pectoralis major, pectoralis minor, and axillary nodes."
+      }
+    },
+    {
+      "id": "IOM2019-q52",
+      "subject": "Internal Medicine",
+      "stem": "Which of the following is the somogyi affect?",
+      "options": [
+        "Hypoglycemia followed by hyperglycemia",
+        "Hyperglycemia followed by hypoglycemia",
+        "Glycosuria",
+        "Hypoglycemic seizure"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Somogyi effect describes rebound hyperglycemia (commonly in the morning) triggered by a counter-regulatory hormone surge (epinephrine, cortisol, glucagon, growth hormone) after an episode of nocturnal hypoglycemia.",
+      "distractors": {
+        "1": "Hyperglycemia followed by hypoglycemia reverses the sequence of the Somogyi phenomenon.",
+        "2": "Glycosuria occurs when plasma glucose exceeds the renal threshold for tubular reabsorption.",
+        "3": "Hypoglycemic seizure is a severe clinical consequence of low blood glucose rather than rebound post-hypoglycemic hyperglycemia."
+      }
+    },
+    {
+      "id": "IOM2019-q53",
+      "subject": "Internal Medicine",
+      "stem": "Ischemia marker of heart is:",
+      "options": [
+        "Albumin",
+        "Troponin I",
+        "Myoglobin",
+        "BNP"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cardiac troponin I (and troponin T) is a specific cardiac regulatory protein released into circulation upon cardiomyocyte injury/necrosis and serves as a key biomarker in acute coronary evaluation.",
+      "distractors": {
+        "0": "Albumin is a general serum protein rather than a standard clinical cardiac biomarker.",
+        "2": "Myoglobin is released early after muscle damage but lacks cardiac specificity because it is abundant in skeletal muscle.",
+        "3": "Brain natriuretic peptide (BNP) reflects ventricular stretch and volume/pressure overload in heart failure rather than cardiomyocyte necrosis."
+      }
+    },
+    {
+      "id": "IOM2019-q54",
+      "subject": "Pediatrics",
+      "stem": "Timing of Surgery for biliary atresia in children?",
+      "options": [
+        "Immediately after birth",
+        "At 30-60 days after birth",
+        "At 60-90 days after birth",
+        "After 150 days of birth"
+      ],
+      "correctIndex": 1,
+      "explanation": "Kasai hepatoportoenterostomy for extrahepatic biliary atresia achieves the best bile drainage and native liver survival when performed early in infancy—ideally within the first 60 days of life (such as at 30–60 days) before progressive biliary cirrhosis sets in.",
+      "distractors": {
+        "0": "Biliary atresia typically presents with persistent conjugated jaundice over the first weeks of life rather than being operated on immediately at birth.",
+        "2": "Delaying surgery beyond 60 days into 60–90 days progressively diminishes bile flow restoration rates.",
+        "3": "Surgery after 150 days carries poor biliary drainage outcomes and usually requires liver transplantation."
+      }
+    },
+    {
+      "id": "IOM2019-q55",
+      "subject": "Surgery",
+      "stem": "There is an ulcer in tongue with undermine margin. Which of the following is its cause?",
+      "options": [
+        "Tuberculous ulcer",
+        "Carcinoma",
+        "Trophic ulcer",
+        "Burn"
+      ],
+      "correctIndex": 0,
+      "explanation": "A tuberculous ulcer classically exhibits an undermined edge (where overlying mucosa is thinner than the deeper necrotic base), typically arising secondary to pulmonary tuberculosis via coughed-up bacilli.",
+      "distractors": {
+        "1": "Oral squamous cell carcinoma classically presents as a chronic indurated ulcer with everted (rolled) margins.",
+        "2": "Trophic ulcers are neurovascular/pressure ulcers typically over weight-bearing or insensate sites rather than classic tuberculous lingual ulcers.",
+        "3": "Thermal burns cause acute tissue injury rather than a chronic undermined granulomatous ulcer."
+      }
+    },
+    {
+      "id": "IOM2019-q56",
+      "subject": "Surgery",
+      "stem": "Stone is impacted in bladder for prolonged period. Which of the following might result?",
+      "options": [
+        "Squamous cell carcinoma",
+        "Urothelial carcinoma",
+        "Adenocarcinoma",
+        "Basal cell carcinoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic mechanical irritation and inflammation from prolonged urinary bladder calculi (as well as chronic catheterization or schistosomiasis) can induce squamous metaplasia and predispose to squamous cell carcinoma of the bladder.",
+      "distractors": {
+        "1": "Urothelial (transitional cell) carcinoma is the most common bladder cancer overall, whereas squamous cell carcinoma is classically linked to chronic calculi/irritation.",
+        "2": "Bladder adenocarcinoma is classically associated with urachal remnants or bladder exstrophy.",
+        "3": "Basal cell carcinoma is a skin malignancy rather than a primary bladder cancer."
+      }
+    },
+    {
+      "id": "IOM2019-q57",
+      "subject": "Surgery",
+      "stem": "Surgery of Undescended testis is done at:",
+      "options": [
+        "2 years",
+        "6 years",
+        "Puberty",
+        "20 years"
+      ],
+      "correctIndex": 0,
+      "explanation": "Orchidopexy for an undescended testis is performed early in childhood (generally during infancy/toddlerhood and before age 2) to protect germ cell maturation and fertility potential.",
+      "distractors": {
+        "1": "Waiting until 6 years of age risks progressive germ cell loss and impaired fertility.",
+        "2": "Waiting until puberty misses the optimal window to preserve germ cell development.",
+        "3": "Surgical correction at age 20 does not restore early germ cell maturation."
+      }
+    },
+    {
+      "id": "IOM2019-q58",
+      "subject": "Surgery",
+      "stem": "Which of the following is the indication of thoracotomy?",
+      "options": [
+        "500ml of blood in initial chest drain",
+        "1500 ml of blood in initial chest drain",
+        "3 Liter of blood loss following trauma",
+        "5 ribs fracture"
+      ],
+      "correctIndex": 1,
+      "explanation": "Drainage of more than 1,500 mL of blood immediately upon tube thoracostomy (massive hemothorax), or persistent high ongoing hourly bleeding, is a classic trauma indication for emergent thoracotomy.",
+      "distractors": {
+        "0": "500 mL of initial blood drainage is typically managed initially with tube thoracostomy and close monitoring unless heavy ongoing bleeding occurs.",
+        "2": "3 liters of blood loss is not the standard initial chest-drain volume threshold cited here.",
+        "3": "Five rib fractures are generally managed with multimodal analgesia, pulmonary hygiene, and chest drainage if indicated rather than automatic thoracotomy."
+      }
+    },
+    {
+      "id": "IOM2019-q59",
+      "subject": "Surgery",
+      "stem": "Which of the following has best prognosis in immediate surgical intervention:",
+      "options": [
+        "Acute epidural hematoma",
+        "Cerebral Contusion",
+        "Subdural Hematoma",
+        "Intracerebral Hematoma"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acute epidural hematoma typically results from arterial bleeding (often the middle meningeal artery) compressing relatively undamaged underlying brain; rapid surgical decompression before brainstem herniation yields a favorable prognosis.",
+      "distractors": {
+        "1": "Cerebral contusions involve direct bruising and edema of brain parenchyma itself.",
+        "2": "Acute subdural hematomas frequently accompany severe underlying primary brain injury and carry higher mortality.",
+        "3": "Intracerebral hematomas cause direct parenchymal disruption and carry substantial neurologic morbidity."
+      }
+    },
+    {
+      "id": "IOM2019-q60",
+      "subject": "Surgery",
+      "stem": "Amount of blood loss in class II of hemorrhagic shock is:",
+      "options": [
+        "15-30%",
+        "5-10%",
+        "30-40%",
+        ">40%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Class II hemorrhagic shock corresponds to 15–30% loss of circulating blood volume, typically manifesting with tachycardia, tachypnea, narrowed pulse pressure, and subtle anxiety.",
+      "distractors": {
+        "1": "5–10% blood loss is below the Class II hemorrhagic shock range.",
+        "2": "30–40% blood volume loss corresponds to Class III hemorrhagic shock.",
+        "3": ">40% blood volume loss corresponds to Class IV hemorrhagic shock."
+      }
+    },
+    {
+      "id": "IOM2019-q61",
+      "subject": "Biochemistry",
+      "stem": "Ornithine transcarbamylase deficiency is confirmed by:",
+      "options": [
+        "Orotic acid in urine",
+        "Hyperammonemia",
+        "Genetic testing",
+        "Hypokalemia"
+      ],
+      "correctIndex": 0,
+      "explanation": "In ornithine transcarbamylase (OTC) deficiency, blocked conversion of carbamoyl phosphate and ornithine to citrulline shunts excess carbamoyl phosphate into pyrimidine synthesis, elevating urinary orotic acid alongside hyperammonemia.",
+      "distractors": {
+        "1": "Hyperammonemia occurs across urea cycle disorders generally rather than distinguishing OTC deficiency alone.",
+        "2": "Molecular OTC gene sequencing identifies the underlying mutation, whereas urinary orotic acid is the classic biochemical finding highlighted here.",
+        "3": "Hypokalemia is not the characteristic diagnostic abnormality of OTC deficiency."
+      }
+    },
+    {
+      "id": "IOM2019-q62",
+      "subject": "Pediatrics",
+      "stem": "Baby can draw triangle at:",
+      "options": [
+        "2 years",
+        "4 years",
+        "5 years",
+        "7 years"
+      ],
+      "correctIndex": 2,
+      "explanation": "In standard pediatric fine-motor and visual-motor milestones, copying or drawing a triangle typically develops around 5 years of age (following drawing a circle around 3 years and a square around 4 years).",
+      "distractors": {
+        "0": "At 2 years, children typically scribble spontaneously and build towers of several blocks rather than drawing a triangle.",
+        "1": "At 4 years, children commonly copy a square or cross rather than drawing a triangle.",
+        "3": "By 7 years, triangle drawing is well past the typical ~5-year milestone."
+      }
+    },
+    {
+      "id": "IOM2019-q63",
+      "subject": "Community Medicine",
+      "stem": "Provision of organization to not disclose information to others is:",
+      "options": [
+        "Privacy",
+        "Confidentiality",
+        "Accountability",
+        "Regularity"
+      ],
+      "correctIndex": 1,
+      "explanation": "Confidentiality is the obligation and institutional safeguard ensuring that identifiable personal or medical information shared in trust is not disclosed to unauthorized individuals without proper authorization.",
+      "distractors": {
+        "0": "Privacy refers more broadly to an individual's right to personal autonomy and control over access to themselves and their personal data.",
+        "2": "Accountability refers to being answerable and responsible for actions, decisions, and compliance.",
+        "3": "Regularity is not a standard bioethical or health-information confidentiality concept."
+      }
+    },
+    {
+      "id": "IOM2019-q64",
+      "subject": "Pediatrics",
+      "stem": "Which of the following drug is not used in child with Tetralogy of Fallot suffering from cyanosis after crying?",
+      "options": [
+        "Propranolol",
+        "Isoprenaline",
+        "Morphine",
+        "Oxygen"
+      ],
+      "correctIndex": 1,
+      "explanation": "During a hypercyanotic ('Tet') spell, isoprenaline (a beta-agonist) is avoided because beta-2 vasodilation reduces systemic vascular resistance while beta-1 stimulation increases heart rate and infundibular contractility, increasing right-to-left shunting across the VSD.",
+      "distractors": {
+        "0": "Propranolol is a beta-blocker used to relieve right ventricular outflow tract spasm and slow heart rate during Tet spells.",
+        "2": "Morphine helps calm agitation/hyperpnea and relieve right ventricular infundibular spasm.",
+        "3": "Supplemental oxygen is given as supportive therapy during cyanotic episodes."
+      }
+    },
+    {
+      "id": "IOM2019-q65",
+      "subject": "Cardiology",
+      "stem": "Artery responsible to carry blood in lower limb in patient of Coarctation of aorta is:",
+      "options": [
+        "Suprascapular artery",
+        "Posterior Intercostal artery",
+        "Subclavian artery",
+        "Circumflex scapular artery"
+      ],
+      "correctIndex": 1,
+      "explanation": "In coarctation of the aorta, collateral vessels from the subclavian and internal thoracic arteries feed into anterior and posterior intercostal arteries (causing inferior rib notching) to carry blood around the constriction into the descending aorta and lower extremities.",
+      "distractors": {
+        "0": "The suprascapular artery supplies muscles of the posterior scapula rather than serving as the primary intercostal collateral conduit to the descending aorta.",
+        "2": "The subclavian artery originates proximal to typical coarctation and gives rise to collateral branches rather than directly supplying the lower limb.",
+        "3": "The circumflex scapular artery supplies scapular musculature rather than acting as the intercostal aortic collateral pathway."
+      }
+    },
+    {
+      "id": "IOM2019-q66",
+      "subject": "Pediatrics",
+      "stem": "A Child is presented with diminished reflexes and acute onset of quadriparesis along with diminished vision. This is due to:",
+      "options": [
+        "Poliomyelitis",
+        "Diphtheria",
+        "Botulinism",
+        "Porphyria"
+      ],
+      "correctIndex": 3,
+      "explanation": "Acute porphyric neuropathy can cause acute limb weakness or quadriparesis with hyporeflexia/areflexia alongside autonomic and central/visual manifestations (such as visual blurring or posterior reversible encephalopathy during acute attacks).",
+      "distractors": {
+        "0": "Poliomyelitis causes asymmetric lower motor neuron paralysis without primary visual impairment.",
+        "1": "Diphtheritic neuropathy typically causes early bulbar/palatal weakness and peripheral neuropathy rather than this presentation.",
+        "2": "Botulism causes descending symmetric flaccid paralysis with prominent cranial nerve palsies (diplopia, ptosis, pupillary involvement)."
+      }
+    },
+    {
+      "id": "IOM2019-q67",
+      "subject": "Pediatrics",
+      "stem": "In HIV positive child, despite antibiotic treatment shortness of breath is not resolved. There is normal finding on auscultation and child is mild hypoxic. Digital Clubbing is present and there is reticulo-nodular pattern in Chest X ray. This is due to:",
+      "options": [
+        "Tuberculosis",
+        "Pneumocystis carinii pneumonia",
+        "JC virus",
+        "Lymphoid interstitial Pneumonia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lymphoid interstitial pneumonia (LIP) is a chronic HIV-associated interstitial lung disease in children characterized by insidious dyspnea, mild hypoxia, digital clubbing, and a reticular or reticulonodular pattern on chest radiograph.",
+      "distractors": {
+        "0": "Tuberculosis more typically presents with fever, weight loss, cough, and focal/cavitary or hilar/mediastinal findings rather than chronic clubbing with a reticulonodular pattern.",
+        "1": "Pneumocystis pneumonia typically causes acute/subacute respiratory distress with marked hypoxia and diffuse interstitial/ground-glass infiltrates rather than chronic clubbing.",
+        "2": "JC virus causes progressive multifocal leukoencephalopathy in the brain rather than chronic interstitial lung disease."
+      }
+    },
+    {
+      "id": "IOM2019-q68",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Most common symptoms of PCOD is:",
+      "options": [
+        "Hirsutism",
+        "Weight Gain",
+        "Menstrual irregularity",
+        "Alopecia"
+      ],
+      "correctIndex": 2,
+      "explanation": "Menstrual irregularity (oligomenorrhea, amenorrhea, or ovulatory dysfunction) is the most common clinical feature of polycystic ovary syndrome/PCOD.",
+      "distractors": {
+        "0": "Hirsutism is a common manifestation of hyperandrogenism, but menstrual irregularity occurs more frequently overall.",
+        "1": "Weight gain is common, though PCOS also occurs in normal-weight women and menstrual irregularity is the classic most common symptom.",
+        "3": "Androgenic scalp hair thinning (alopecia) is less common than menstrual irregularity."
+      }
+    },
+    {
+      "id": "IOM2019-q69",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Pregnancy gingivitis is seen in:",
+      "options": [
+        "1st month",
+        "3rd month",
+        "5th month",
+        "8th month"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pregnancy gingivitis results from heightened gingival vascularity and inflammatory sensitivity to dental plaque driven by rising pregnancy hormones, typically appearing around the second to third month of gestation.",
+      "distractors": {
+        "0": "Onset is generally slightly later than the first month of pregnancy.",
+        "2": "By the fifth month, pregnancy-associated gingival changes have usually already begun.",
+        "3": "Gingival swelling/inflammation often peaks around the eighth month rather than starting then."
+      }
+    },
+    {
+      "id": "IOM2019-q70",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Delivery of head from chin to pubis in breech presentation is by:",
+      "options": [
+        "Piper's forceps",
+        "Burn Marshal's method",
+        "Mauricae technique",
+        "Roberts maneuver"
+      ],
+      "correctIndex": 1,
+      "explanation": "In the Burns-Marshall method for breech delivery, the infant's body is allowed to hang gently and is then swung upward in an arc toward the mother's abdomen as the head is delivered over the perineum.",
+      "distractors": {
+        "0": "Piper's forceps are specialized obstetric forceps applied to the aftercoming head in breech delivery.",
+        "2": "The Mauriceau-Smellie-Veit maneuver uses finger flexion on the fetal jaw/occiput to maintain head flexion and guide delivery.",
+        "3": "The McRoberts maneuver involves hyperflexing the maternal hips/thighs to relieve shoulder dystocia in cephalic deliveries."
+      }
+    },
+    {
+      "id": "IOM2019-q71",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Which of the following is the treatment of molar pregnancy?",
+      "options": [
+        "Dilatation and curettage",
+        "Suction and Evacuation",
+        "Hysterectomy",
+        "Myomectomy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Suction curettage (suction evacuation) is the primary treatment to empty a hydatidiform mole while minimizing uterine trauma and preserving fertility, followed by serial beta-hCG monitoring.",
+      "distractors": {
+        "0": "Suction evacuation is preferred over sharp curettage alone to lower the risk of uterine perforation.",
+        "2": "Hysterectomy is reserved for select older patients who have completed childbearing and carry higher gestational trophoblastic neoplasia risk.",
+        "3": "Myomectomy removes uterine fibroids and is not treatment for a molar pregnancy."
+      }
+    },
+    {
+      "id": "IOM2019-q72",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Which of the following is the indication of expectant management of ectopic pregnancy?",
+      "options": [
+        "HCG < 1000 IU/L",
+        "Ectopic mass < 3.5 cm",
+        "Evidence of bleeding and rupture",
+        "HCG < 5000 IU/L"
+      ],
+      "correctIndex": 0,
+      "explanation": "Expectant management of a tubal ectopic pregnancy is restricted to hemodynamically stable, reliable patients with a low and falling serum beta-hCG (such as <1,000–1,500 IU/L), small unruptured mass, and no fetal cardiac activity.",
+      "distractors": {
+        "1": "Mass size alone is insufficient without low/declining beta-hCG and strict stability criteria.",
+        "2": "Signs of rupture or intra-abdominal bleeding contraindicate expectant management and require urgent surgical intervention.",
+        "3": "Higher beta-hCG levels up to 5,000 IU/L carry a much greater risk of tubal rupture and expectant failure."
+      }
+    },
+    {
+      "id": "IOM2019-q73",
+      "subject": "ENT",
+      "stem": "CSF rhinorrhea results from rupture of:",
+      "options": [
+        "Frontal sinus",
+        "Ethmoidal sinus",
+        "Tegmen tympani",
+        "Cribriform plate"
+      ],
+      "correctIndex": 3,
+      "explanation": "The cribriform plate of the ethmoid bone is thin and tightly adherent to the overlying dura and olfactory filaments, making fractures or defects here a classic source of cerebrospinal fluid rhinorrhea.",
+      "distractors": {
+        "0": "Posterior frontal sinus wall fractures can cause CSF leak, but the cribriform plate is the classic primary site.",
+        "1": "Ethmoid roof injuries can also cause CSF leakage, though the cribriform plate is the classic answer.",
+        "2": "The tegmen tympani forms the roof of the middle ear/mastoid and is associated with CSF otorrhea rather than direct nasal CSF leak."
+      }
+    },
+    {
+      "id": "IOM2019-q74",
+      "subject": "Orthopedics",
+      "stem": "Which of the following property is seen in non vascular fibular graft?",
+      "options": [
+        "Osteoconduction and Osteoinduction",
+        "Osteoinduction and Osteogenesis",
+        "Osteogenesis and Osteoconduction",
+        "Osteoconduction, Osteogenesis and Osteoinduction"
+      ],
+      "correctIndex": 0,
+      "explanation": "A non-vascularized fibular bone graft acts primarily as an osteoconductive structural scaffold while releasing matrix-bound factors that support osteoinduction, whereas living osteogenic cells largely do not survive without immediate microvascular perfusion.",
+      "distractors": {
+        "1": "Non-vascularized grafts lack reliable immediate osteogenesis compared with vascularized grafts and rely on structural osteoconduction.",
+        "2": "Immediate osteogenesis is limited in non-vascularized grafts because transplanted cells undergo ischemia prior to revascularization.",
+        "3": "Combined osteoconduction, osteoinduction, and osteogenesis together characterize fresh autogenous/vascularized bone rather than the non-vascular graft property selected here."
+      }
+    },
+    {
+      "id": "IOM2019-q75",
+      "subject": "Pediatrics",
+      "stem": "In an X ray of elbow, subperiosteal hemorrhage is seen with epiphyseal ring. This is caused by?",
+      "options": [
+        "Vitamin D deficiency",
+        "Hypervitaminosis D",
+        "Vitamin C deficiency",
+        "Calcium deficiency"
+      ],
+      "correctIndex": 2,
+      "explanation": "Vitamin C (ascorbic acid) is essential for prolyl/lysyl hydroxylation in collagen synthesis; deficiency (scurvy) causes capillary fragility, subperiosteal hemorrhages, and a sclerotic rim around ossification centers (Wimberger's ring).",
+      "distractors": {
+        "0": "Vitamin D deficiency causes rickets with metaphyseal cupping, fraying, and splaying rather than scurvy's subperiosteal hemorrhage and Wimberger ring.",
+        "1": "Hypervitaminosis D produces hypercalcemia and dense metaphyseal bands/calcifications rather than subperiosteal bleeding.",
+        "3": "Calcium deficiency contributes to rickets/osteomalacia rather than scurvy."
+      }
+    },
+    {
+      "id": "IOM2019-q76",
+      "subject": "Orthopedics",
+      "stem": "Meralgiaparesthetica results from compression of:",
+      "options": [
+        "Lateral cutaneous nerve of thigh",
+        "Medial cutaneous nerve of thigh",
+        "Femoral nerve",
+        "Ilioinguinal nerve"
+      ],
+      "correctIndex": 0,
+      "explanation": "Meralgia paresthetica is caused by entrapment or compression of the lateral femoral cutaneous nerve (commonly near the inguinal ligament), producing burning pain, tingling, or numbness over the anterolateral thigh.",
+      "distractors": {
+        "1": "The medial cutaneous nerve of the thigh supplies the medial thigh rather than the lateral thigh distribution of meralgia paresthetica.",
+        "2": "The femoral nerve innervates anterior thigh extensors (quadriceps) and mediates the patellar reflex.",
+        "3": "The ilioinguinal nerve supplies sensation to the inguinal region, root of the penis/scrotum or labium majus, and upper medial thigh."
+      }
+    },
+    {
+      "id": "IOM2019-q77",
+      "subject": "Ophthalmology",
+      "stem": "Aqueous humor is produced by:",
+      "options": [
+        "Iris",
+        "Ciliary body",
+        "Sclera",
+        "Choroid"
+      ],
+      "correctIndex": 1,
+      "explanation": "Aqueous humor is secreted into the posterior chamber by the non-pigmented epithelium of the ciliary processes of the ciliary body, circulating through the pupil into the anterior chamber before draining via the trabecular meshwork/Schlemm's canal.",
+      "distractors": {
+        "0": "The iris controls pupillary aperture and light entry rather than secreting aqueous humor.",
+        "2": "The sclera provides the dense fibrous outer protective coat of the globe.",
+        "3": "The choroid is the vascular layer supplying oxygen and nutrients to the outer retina."
+      }
+    },
+    {
+      "id": "IOM2019-q78",
+      "subject": "Dermatology",
+      "stem": "Drug of choice in severe psoriasis is:",
+      "options": [
+        "Usketimumab",
+        "Adalimumab",
+        "Rituximab",
+        "Efalizumab"
+      ],
+      "correctIndex": 1,
+      "explanation": "Adalimumab, a monoclonal anti-TNF-alpha antibody, is a well-established biologic therapy used for moderate-to-severe plaque psoriasis.",
+      "distractors": {
+        "0": "Ustekinumab (spelled 'Usketimumab' in the stem) is an IL-12/23 inhibitor rather than the option selected here.",
+        "2": "Rituximab targets CD20 on B cells and is used mainly in hematologic malignancies and selected autoimmune/vasculitic disorders rather than as a primary psoriasis agent.",
+        "3": "Efalizumab was withdrawn from clinical use due to progressive multifocal leukoencephalopathy."
+      }
+    },
+    {
+      "id": "IOM2019-q79",
+      "subject": "Dermatology",
+      "stem": "Hay fever with dermatitis is an example of:",
+      "options": [
+        "Allergic dermatitis",
+        "Irritant contact dermatitis",
+        "Atopic dermatitis",
+        "Anaphylaxis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Atopic dermatitis frequently coexists with allergic rhinitis ('hay fever') and asthma as part of the atopic triad driven by hereditary atopic predisposition, IgE reactivity, and skin barrier dysfunction.",
+      "distractors": {
+        "0": "Allergic contact dermatitis is a localized Type IV delayed hypersensitivity reaction to a specific exogenous allergen.",
+        "1": "Irritant contact dermatitis results from direct chemical or physical epidermal damage rather than an atopic diathesis with hay fever.",
+        "3": "Anaphylaxis is an acute, systemic, potentially fatal hypersensitivity reaction rather than chronic hay fever with eczema/dermatitis."
+      }
+    },
+    {
+      "id": "IOM2019-q80",
+      "subject": "Anesthesia",
+      "stem": "Paralysing agent of choice in rapid sequence intubation is:",
+      "options": [
+        "Vecuronium",
+        "Atracurium",
+        "Rocuronium",
+        "Suxamethonium"
+      ],
+      "correctIndex": 3,
+      "explanation": "Suxamethonium (succinylcholine) is a depolarizing neuromuscular blocker with rapid onset (within ~1 minute) and short duration of action, making it a classic agent for rapid sequence intubation when no contraindications exist.",
+      "distractors": {
+        "0": "Vecuronium has a slower onset and longer duration than suxamethonium.",
+        "1": "Atracurium has an intermediate onset (~2–3 minutes) and is less rapid than suxamethonium.",
+        "2": "High-dose rocuronium is an alternative non-depolarizing RSI option, whereas suxamethonium is selected here."
+      }
+    },
+    {
+      "id": "IOM2019-q81",
+      "subject": "Anesthesia",
+      "stem": "Local anesthesia act by:",
+      "options": [
+        "Blocking sodium channel",
+        "Blocking sodium potassium pump",
+        "Opening potassium channel",
+        "Blocking ATP synthesis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Local anesthetics reversibly bind voltage-gated sodium channels from the intracellular side, preventing sodium influx, membrane depolarization, and action potential conduction along peripheral nerve fibers.",
+      "distractors": {
+        "1": "Local anesthetics act directly on voltage-gated Na+ channels rather than primarily inhibiting the Na+/K+-ATPase pump.",
+        "2": "Opening potassium channels is not the primary mechanism of local anesthetic nerve blockade.",
+        "3": "Local anesthetics do not act by blocking cellular ATP synthesis."
+      }
+    },
+    {
+      "id": "IOM2019-q82",
+      "subject": "Internal Medicine",
+      "stem": "Non shockable rhythm in advanced cardiac life support is:",
+      "options": [
+        "Ventricular tachycardia with pulse",
+        "Pulseless ventricular tachycardia",
+        "Pulseless electrical activity",
+        "Ventricular fibrillation"
+      ],
+      "correctIndex": 2,
+      "explanation": "In resuscitation algorithms, non-shockable cardiac arrest rhythms are pulseless electrical activity (PEA) and asystole, managed with high-quality CPR and epinephrine rather than defibrillation.",
+      "distractors": {
+        "0": "Ventricular tachycardia with a palpable pulse is a perfusing tachyarrhythmia rather than a cardiac arrest rhythm.",
+        "1": "Pulseless ventricular tachycardia is a shockable cardiac arrest rhythm.",
+        "3": "Ventricular fibrillation is a shockable cardiac arrest rhythm."
+      }
+    },
+    {
+      "id": "IOM2019-q83",
+      "subject": "Radiology",
+      "stem": "Lead pipe appearance in Barium enema is seen in:",
+      "options": [
+        "Ulcerative Colitis",
+        "Crohn's disease",
+        "Diverticulitis",
+        "Carcinoma Colon"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic ulcerative colitis produces continuous mucosal and submucosal inflammation with loss of haustral folds and lumen shortening/narrowing, creating a smooth, rigid 'lead-pipe' colon on barium enema.",
+      "distractors": {
+        "1": "Crohn's disease classically features discontinuous ('skip') lesions, longitudinal ulcers, cobblestone mucosa, strictures, or fistulas.",
+        "2": "Diverticulitis demonstrates colonic diverticula with focal pericolic inflammation or narrowing rather than a uniform lead-pipe colon.",
+        "3": "Colonic carcinoma typically produces an irregular mass or annular 'apple-core' narrowing."
+      }
+    },
+    {
+      "id": "IOM2019-q84",
+      "subject": "Psychiatry",
+      "stem": "Which of the following is the Schneider's first rank symptom?",
+      "options": [
+        "Delusion of grandiosity",
+        "Delusion of control",
+        "Somatic delusion",
+        "Delusional perception"
+      ],
+      "correctIndex": 1,
+      "explanation": "Delusions of control—experiencing one's actions, impulses, or feelings as externally controlled—are one of Kurt Schneider's first-rank symptoms historically described in schizophrenia.",
+      "distractors": {
+        "0": "Delusions of grandiosity are not classified among Schneider's first-rank symptoms.",
+        "2": "Somatic delusions are not part of Schneider's first-rank symptom list.",
+        "3": "Delusional perception is not the option selected here."
+      }
+    },
+    {
+      "id": "IOM2019-q85",
+      "subject": "Psychiatry",
+      "stem": "Acute stress disorder differs from Post traumatic stress disorder in:",
+      "options": [
+        "Trauma",
+        "Sudden onset",
+        "Duration of symptom",
+        "Severity of symptoms"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acute stress disorder and post-traumatic stress disorder follow trauma exposure with overlapping intrusion, negative mood, dissociative, avoidance, and arousal symptoms, but are distinguished by symptom duration (3 days to 1 month for ASD vs. persisting beyond 1 month for PTSD).",
+      "distractors": {
+        "0": "Both acute stress disorder and post-traumatic stress disorder require exposure to traumatic stress.",
+        "1": "Suddenness of onset is not the defining diagnostic boundary between ASD and PTSD.",
+        "3": "Severity varies across individuals and does not define the boundary between ASD and PTSD."
+      }
+    },
+    {
+      "id": "IOM2019-q86",
+      "subject": "Community Medicine",
+      "stem": "Precision of random sample is increased by increasing:",
+      "options": [
+        "Knowledge of researcher",
+        "Sample size",
+        "Variance Number",
+        "Manpower"
+      ],
+      "correctIndex": 1,
+      "explanation": "Increasing the random sample size narrows the standard error of the estimator (which is inversely proportional to the square root of sample size), thereby increasing precision and narrowing confidence intervals.",
+      "distractors": {
+        "0": "Researcher knowledge improves study design and interpretation but does not by itself reduce sampling error of a random sample.",
+        "2": "Greater population variance increases standard error and reduces precision for a fixed sample size.",
+        "3": "Additional manpower can speed data collection but does not directly increase statistical precision."
+      }
+    },
+    {
+      "id": "IOM2019-q87",
+      "subject": "Community Medicine",
+      "stem": "Type I error is when hypothesis is:",
+      "options": [
+        "True but rejected",
+        "True but accepted",
+        "False but accepted",
+        "False but rejected"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Type I error (alpha error) occurs when the null hypothesis is actually true in the population, yet the statistical test rejects it—yielding a false-positive conclusion of an effect or difference.",
+      "distractors": {
+        "1": "Retaining/not rejecting a true null hypothesis is a correct decision (probability = 1 - alpha).",
+        "2": "Failing to reject a false null hypothesis is a Type II error (beta error).",
+        "3": "Rejecting a false null hypothesis is a correct decision corresponding to statistical power (1 - beta)."
+      }
+    },
+    {
+      "id": "IOM2019-q88",
+      "subject": "Community Medicine",
+      "stem": "Richest source of carotene is:",
+      "options": [
+        "Stinging Nettle",
+        "Colocasia",
+        "Spinach",
+        "Radish Leaves"
+      ],
+      "correctIndex": 1,
+      "explanation": "Colocasia (taro) leaves are a dark green leafy vegetable exceptionally rich in beta-carotene (provitamin A carotenoids) in South Asian dietary assessment.",
+      "distractors": {
+        "0": "Stinging nettle contains carotenoids, but colocasia is the specific source selected here.",
+        "2": "Spinach provides carotenoids as well, though colocasia is selected here.",
+        "3": "Radish leaves have lower provitamin A content than the selected choice."
+      }
+    },
+    {
+      "id": "IOM2019-q89",
+      "subject": "Community Medicine",
+      "stem": "The level of prevalence of Bitot's spot above which it is regarded as public health problem is:",
+      "options": [
+        "0.1%",
+        "0.5%",
+        "1%",
+        "10%"
+      ],
+      "correctIndex": 1,
+      "explanation": "In public health nutrition surveillance for vitamin A deficiency, a prevalence of Bitot's spots exceeding 0.5% in children aged 6–59 months is a standard threshold indicating a public health problem.",
+      "distractors": {
+        "0": "0.1% is below the 0.5% Bitot's spot public health threshold.",
+        "2": "1% is above the 0.5% threshold for Bitot's spots.",
+        "3": "10% is far above the threshold for Bitot's spots."
+      }
+    },
+    {
+      "id": "IOM2019-q90",
+      "subject": "Community Medicine",
+      "stem": "Spastic paralysis is caused by:",
+      "options": [
+        "Lathyrus",
+        "Sanguinarine",
+        "Strychnine",
+        "Organophosphorous poisoning"
+      ],
+      "correctIndex": 0,
+      "explanation": "Neurolathyrism—caused by prolonged consumption of Lathyrus sativus (khesari dal) containing the neurotoxin beta-ODAP—damages upper motor/corticospinal pathways and causes irreversible spastic paraparesis/paralysis of the lower limbs.",
+      "distractors": {
+        "1": "Sanguinarine from Argemone mexicana seed oil contamination causes epidemic dropsy with edema, glaucoma, and cardiac failure.",
+        "2": "Strychnine blocks inhibitory glycine receptors in the spinal cord, causing painful extensor spasms and convulsions rather than chronic spastic paralysis.",
+        "3": "Organophosphate poisoning inhibits acetylcholinesterase, causing muscarinic, nicotinic, and central cholinergic toxicity."
+      }
+    },
+    {
+      "id": "IOM2019-q91",
+      "subject": "Community Medicine",
+      "stem": "The level of prevalence of anemia in women aged 15-49 years, according to NDHS, 2016 is:",
+      "options": [
+        "21%",
+        "31%",
+        "41%",
+        "51%"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Nepal Demographic and Health Survey (NDHS) 2016 reported an overall prevalence of 41% for any anemia among women aged 15–49 years.",
+      "distractors": {
+        "0": "21% does not reflect the NDHS 2016 prevalence of any anemia in women aged 15–49.",
+        "1": "31% does not reflect the NDHS 2016 prevalence of any anemia in women aged 15–49.",
+        "3": "51% is higher than the 41% prevalence reported in NDHS 2016."
+      }
+    },
+    {
+      "id": "IOM2019-q92",
+      "subject": "Community Medicine",
+      "stem": "Which of the following has least pregnancy rates per year used:",
+      "options": [
+        "Condom",
+        "IUD",
+        "Spermicidal Cream",
+        "Oral contraceptive pills"
+      ],
+      "correctIndex": 1,
+      "explanation": "Intrauterine devices (IUDs) provide long-acting, user-independent contraception with very low annual pregnancy rates (<1%), substantially lower than condoms, spermicides, or typical daily oral contraceptive pill use.",
+      "distractors": {
+        "0": "Condoms have a higher annual typical-use pregnancy rate than IUDs.",
+        "2": "Spermicidal creams used alone have a relatively high annual failure/pregnancy rate.",
+        "3": "Oral contraceptive pills have a higher typical-use annual pregnancy rate than IUDs due to adherence/missed-pill factors."
+      }
+    },
+    {
+      "id": "IOM2019-q93",
+      "subject": "Community Medicine",
+      "stem": "Target of Maternal Mortality Rate by 2030 is:",
+      "options": [
+        "25/100000 live birth",
+        "50/100000 live birth",
+        "70/100000 live birth",
+        "125/100000 live birth"
+      ],
+      "correctIndex": 2,
+      "explanation": "Under Sustainable Development Goal (SDG) Target 3.1, the global target by 2030 is to reduce the maternal mortality ratio to fewer than 70 per 100,000 live births.",
+      "distractors": {
+        "0": "25 per 100,000 live births is below the 70 per 100,000 live births global SDG 2030 target.",
+        "1": "50 per 100,000 live births is below the 70 per 100,000 live births global SDG 2030 target.",
+        "3": "125 per 100,000 live births is above the 70 per 100,000 live births global SDG 2030 target."
+      }
+    },
+    {
+      "id": "IOM2019-q94",
+      "subject": "Community Medicine",
+      "stem": "Distance of water source and latrine should be maintained at:",
+      "options": [
+        "15 ft",
+        "50 ft",
+        "100 ft",
+        "150 ft"
+      ],
+      "correctIndex": 1,
+      "explanation": "In environmental health and sanitation guidelines commonly referenced in public health curricula, a minimum separation of 50 feet (~15 meters) is recommended between a drinking-water source and a latrine to reduce microbial contamination risk.",
+      "distractors": {
+        "0": "15 feet provides insufficient buffer distance against groundwater and soil pathogen migration.",
+        "2": "100 feet differs from the 50-foot standard specified here.",
+        "3": "150 feet exceeds the 50-foot distance specified here."
+      }
+    },
+    {
+      "id": "IOM2019-q95",
+      "subject": "Microbiology",
+      "stem": "Vector of Scrub Typhus is:",
+      "options": [
+        "Rat Flea",
+        "Sand fly",
+        "Mosquito",
+        "Mites"
+      ],
+      "correctIndex": 3,
+      "explanation": "Scrub typhus, caused by Orientia tsutsugamushi, is transmitted to humans by the bite of larval trombiculid mites (chiggers), particularly Leptotrombidium species.",
+      "distractors": {
+        "0": "Rat fleas transmit Yersinia pestis (plague) and Rickettsia typhi (murine typhus).",
+        "1": "Sand flies transmit Leishmania species (leishmaniasis) and phleboviruses.",
+        "2": "Mosquitoes transmit vector-borne diseases such as malaria, dengue, chikungunya, Zika, and lymphatic filariasis."
+      }
+    },
+    {
+      "id": "IOM2019-q96",
+      "subject": "Obstetrics and Gynecology",
+      "stem": "Vaccine contraindicated in pregnancy is:",
+      "options": [
+        "Rabies",
+        "Hepatitis A",
+        "Varicella",
+        "Tetanus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Varicella vaccine contains live-attenuated varicella-zoster virus and is contraindicated during pregnancy due to theoretical fetal risk from live-attenuated vaccines.",
+      "distractors": {
+        "0": "Rabies vaccine is an inactivated vaccine and is not contraindicated when post-exposure prophylaxis is needed during pregnancy.",
+        "1": "Hepatitis A vaccine is an inactivated vaccine that can be administered during pregnancy when indicated.",
+        "3": "Tetanus toxoid vaccine is routinely given during pregnancy to prevent maternal and neonatal tetanus."
+      }
+    },
+    {
+      "id": "IOM2019-q97",
+      "subject": "Community Medicine",
+      "stem": "Inner subjective though of an individual towards other person is:",
+      "options": [
+        "Attitude",
+        "Belief",
+        "Knowledge",
+        "Values"
+      ],
+      "correctIndex": 0,
+      "explanation": "An attitude reflects an individual's internal evaluative stance, feelings, and thoughts directed toward another person, group, object, or idea.",
+      "distractors": {
+        "1": "A belief represents cognitive acceptance or conviction that a proposition or fact is true.",
+        "2": "Knowledge refers to factual information, concepts, or understanding acquired through learning or experience.",
+        "3": "Values are deep-seated core principles or standards of what is important or desirable."
+      }
+    },
+    {
+      "id": "IOM2019-q98",
+      "subject": "Microbiology",
+      "stem": "Disease caused by tick:",
+      "options": [
+        "Dengue",
+        "Yellow fever",
+        "Relapsing fever",
+        "Jaundice"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tick-borne relapsing fever is caused by spirochetes of the genus Borrelia transmitted by the bite of infected soft ticks (Ornithodoros species), producing recurrent febrile episodes.",
+      "distractors": {
+        "0": "Dengue is transmitted by Aedes mosquitoes rather than ticks.",
+        "1": "Yellow fever is an arboviral disease transmitted by mosquitoes rather than ticks.",
+        "3": "Jaundice is a clinical sign of hyperbilirubinemia rather than a tick-borne infection."
+      }
+    },
+    {
+      "id": "IOM2019-q99",
+      "subject": "Community Medicine",
+      "stem": "Reliability of screening test in community is increased by:",
+      "options": [
+        "Positive predictive value",
+        "Sensitivity",
+        "Specificity",
+        "Negative predictive value"
+      ],
+      "correctIndex": 1,
+      "explanation": "In community screening programs aimed at early case detection without missing affected individuals, high sensitivity increases the proportion of true cases identified and reduces false negatives.",
+      "distractors": {
+        "0": "Positive predictive value varies strongly with disease prevalence in the screened population.",
+        "2": "High specificity reduces false positives and is especially important for confirmatory testing, whereas sensitivity is selected here.",
+        "3": "Negative predictive value depends on both test performance and underlying prevalence."
+      }
+    },
+    {
+      "id": "IOM2019-q100",
+      "subject": "Community Medicine",
+      "stem": "Best method to teach making of ORS in urban slum is:",
+      "options": [
+        "Poster presentation",
+        "Demonstration",
+        "Lecture",
+        "Role play"
+      ],
+      "correctIndex": 1,
+      "explanation": "Practical demonstration—showing exact water measurement, sachet dilution, and mixing step-by-step, ideally followed by caregiver return demonstration—is the most effective way to teach oral rehydration solution (ORS) preparation in urban slum communities.",
+      "distractors": {
+        "0": "Posters serve as visual reminders but are less effective on their own for teaching accurate measurement and mixing steps.",
+        "2": "Lectures are largely passive and less effective than hands-on demonstration for practical household skills.",
+        "3": "Role play is better suited for practicing interpersonal communication or counseling scenarios than teaching step-by-step ORS mixing."
+      }
+    }
+    ]
+  },
+  {
     id: 'iom-2018',
     board: 'IOM',
     year: 2018,
@@ -5419,10 +7227,10 @@ const rawPyqSets = [
     ]
   },
   {
-    id: 'mec-cee-2022',
+    id: 'mec-cee-2026',
     board: 'MEC CEE',
-    year: 2022,
-    label: 'MEC CEE 2022',
+    year: 2026,
+    label: 'MEC CEE 2026 ',
     questions: [
       // Paste your 200 MEC CEE 2022 question objects here
     ]

@@ -153,14 +153,55 @@ export default function PastYearQuestionsTab({
       });
     }
   };
+const clearMissedId = (missedObj, id) => {
+    const target = String(id);
+    const next = { ...missedObj };
+    Object.keys(next).forEach((k) => {
+      if (String(k) === target) delete next[k];
+    });
+    return next;
+  };
 
   const goToPracticeIndex = (nextIdx) => {
+    const mastered =
+      questionFilter === 'missed' &&
+      currentPracticeQ &&
+      practiceSelected === currentPracticeQ.correctIndex;
+
+    if (mastered) {
+      const masteredId = String(currentPracticeQ.id);
+      if (setMissed) {
+        setMissed((m) => clearMissedId(m, masteredId));
+      }
+
+      const remainingPool = shuffledPracticePool.filter(
+        (q) => String(q.id) !== masteredId
+      );
+      setShuffledPracticePool(remainingPool);
+
+      if (remainingPool.length === 0) {
+        setPracticeIdx(0);
+        setPracticeSelected(null);
+        return;
+      }
+
+      const isGoingBack = nextIdx === practiceIdx - 1;
+      const safeIdx = isGoingBack
+        ? Math.max(0, practiceIdx - 1)
+        : practiceIdx % remainingPool.length;
+
+      const targetQ = remainingPool[safeIdx];
+      setPracticeIdx(safeIdx);
+      setPracticeSelected(practiceAnswersMap[targetQ.id] ?? null);
+      return;
+    }
+
     if (nextIdx < 0 || nextIdx >= shuffledPracticePool.length) return;
     const targetQ = shuffledPracticePool[nextIdx];
     setPracticeIdx(nextIdx);
     setPracticeSelected(practiceAnswersMap[targetQ.id] ?? null);
   };
-
+  
   // --- PYQ TIMED STATE (loads filtered questions in selected set in random order) ---
   const [pyqExamNeg, setPyqExamNeg] = useState(0.25);
   const [pyqSecPerQ, setPyqSecPerQ] = useState(54);
